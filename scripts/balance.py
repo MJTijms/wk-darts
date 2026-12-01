@@ -57,6 +57,30 @@ def workbook_rows(sheet):
     return [dict(zip(headers, row)) for row in rows if any(value is not None for value in row)]
 
 
+def historical_series(archive):
+    rows = [row for row in archive if row.get("Bets") is not None and row.get("Saldo 25") is not None]
+    points = sorted([int(row["Bets"]), cents(row["Saldo 25"])] for row in rows)
+    if not points or points[0][0] <= 0 or len({number for number, _ in points}) != len(points):
+        return []
+    if all(row.get("Som winst 25") is not None for row in rows):
+        opening = {cents(row["Saldo 25"]) - cents(row["Som winst 25"]) for row in rows}
+        if len(opening) == 1:
+            points.insert(0, [0, opening.pop()])
+    return points
+
+
+def public_historical_balance(path):
+    from openpyxl import load_workbook
+    book = load_workbook(path, read_only=True, data_only=True)
+    try:
+        points = historical_series(workbook_rows(book["Saldo 2025-26"]))
+    finally:
+        book.close()
+    if not points or points[0][0] != 0:
+        raise ValueError("Het beginsaldo van 2025/26 kan niet uit het archief worden bevestigd.")
+    return points
+
+
 def local_balance(bets_path):
     from openpyxl import load_workbook
     path = Path(bets_path).with_name("FactSaldo.xlsx")
@@ -65,8 +89,7 @@ def local_balance(bets_path):
     book = load_workbook(path, read_only=True, data_only=True)
     try:
         archive = workbook_rows(book["Saldo 2025-26"])
-        historical = sorted([int(row["Bets"]), cents(row["Saldo 25"])]
-                            for row in archive if row.get("Bets") is not None and row.get("Saldo 25") is not None)
+        historical = historical_series(archive)
         current_rows = workbook_rows(book["FactSaldo"])
     finally:
         book.close()

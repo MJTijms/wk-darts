@@ -206,11 +206,15 @@ function cloudAvailable() {
   return !document.querySelector("#snapshot") &&
     (location.origin === "https://mjtijms.github.io" || (location.hostname === "127.0.0.1" && location.port === "8771"));
 }
+function availableBalances() {
+  const historical = data.historicalBalance?.length ? {"2025/26":data.historicalBalance} : {};
+  return {...historical,...localBalances};
+}
 function updateOnline(online) {
   const same = JSON.stringify(cloudInput) === JSON.stringify(online);
   cloudInput = online;
   if (!data || same) return;
-  balances = mergeOnlineInput(data,online,localBalances);
+  balances = mergeOnlineInput(data,online,availableBalances());
   if (route === "invoer") {
     view.querySelector("#input-dashboard")?.dispatchEvent(new CustomEvent("online-input",{detail:online}));
   } else render();
@@ -239,7 +243,8 @@ async function refresh(interactive = false) {
         // Keep the most recent local balance if the Excel source is briefly unavailable.
       }
     }
-    balances = cloudInput ? mergeOnlineInput(data,cloudInput,localBalances) : localBalances;
+    const storedBalances = availableBalances();
+    balances = cloudInput ? mergeOnlineInput(data,cloudInput,storedBalances) : storedBalances;
     render();
     void syncOnline();
     let status = interactive ? "Dashboardgegevens opgehaald." : "";

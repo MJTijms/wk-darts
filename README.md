@@ -30,7 +30,7 @@ De online opslag is de bron voor het dashboard van 2026/27. Het beginsaldo is â‚
 
 Zodra er tickets staan, kun je FactBets en FactSaldo op de invoerpagina als CSV exporteren. De lokale Power BI- en Excel-bronbestanden zijn aparte bestanden.
 
-Het saldo staat alleen in de lokale server en in een lokale voorvertoning die met \`--workbook\` is gemaakt. Voor 2025/26 gebruikt de website de kolom \`Saldo 25\` in ticketvolgorde. De historische nummers zijn geen betrouwbare koppeling met FactBets. Voor 2026/27 kan het lokale dashboard het werkelijk afgerekende nettoresultaat tonen zodra een kolom \`Uitbetaald bedrag\` beschikbaar is in FactSaldo, met nul bij een afgerekend verlies. \`Datum uitbetaling\` is optioneel. Zonder die datum wordt de datum van de laatste selectie gebruikt. Het oorspronkelijke werkboek hoeft voor deze versie niet te worden aangepast.
+De website toont voor 2025/26 het beginsaldo en de kolom `Saldo 25` in ticketvolgorde. De historische nummers zijn geen betrouwbare koppeling met FactBets. De export bevat alleen volgnummers en cumulatieve saldi. Voor een eventuele nieuwe export gebruik je `python scripts/dashboard.py --offline --historical-balance PAD_NAAR_FACTSALDO_XLSX`. Voor 2026/27 gebruikt de openbare website de online invoer. De lokale server kan het nettoresultaat uit het lokale werkboek tonen met de kolom `Uitbetaald bedrag`. De kolom `Datum uitbetaling` is optioneel.
 
 ## GitHub Pages
 

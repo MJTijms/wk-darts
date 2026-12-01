@@ -116,16 +116,19 @@ function balancePanels(balances) {
     (available.length ? available.map(edition => {
       const points = balances[edition];
       const historical = edition === "2025/26";
-      const formatLabel = value => historical ? "Ticket " + value : dates.format(new Date(value));
+      const hasStart = historical && points[0][0] === 0;
+      const formatLabel = value => historical ? (value === 0 ? "Beginsaldo" : "Ticket " + value) : dates.format(new Date(value));
+      const count = nl.format(points.length - Number(hasStart));
       return '<div class="balance-series"><div class="block-head"><div><h3>' + edition + '</h3><p class="fine">' +
-        (historical ? nl.format(points.length) + " saldovermeldingen in ticketvolgorde" : "Beschikbaar saldo, met stortingen, inleg en uitbetalingen") +
+        (historical ? (hasStart ? "Beginsaldo " + euros.format(points[0][1] / 100) + " · " : "") + count + " tickets in volgorde" :
+          "Beschikbaar saldo, met stortingen, inleg en uitbetalingen") +
         '</p></div><strong class="balance-end">' + euros.format(points.at(-1)[1] / 100) + '</strong></div>' +
         '<canvas class="balance-plot" data-balance="' + edition + '" aria-hidden="true"></canvas>' +
         '<details class="balance-details"><summary>Bekijk saldowaarden</summary><table><thead><tr><th scope="col">' + (historical ? "Volgnr." : "Datum") +
-        '</th><th scope="col">' + (historical ? "Saldo" : "Nettoresultaat") + '</th></tr></thead><tbody>' +
+        '</th><th scope="col">Saldo</th></tr></thead><tbody>' +
         points.map(([label, amount]) => '<tr><th scope="row">' + esc(formatLabel(label)) + '</th><td>' + euros.format(amount / 100) + '</td></tr>').join("") +
         '</tbody></table></details></div>';
-    }).join("") : '<p class="fine">' + (balances ? "Voor deze editie zijn nog geen werkelijke uitbetalingen vastgelegd." : "Het saldo is beschikbaar in de lokale versie vanuit FactSaldo.xlsx.") + '</p>') +
+    }).join("") : '<p class="fine">Voor de gekozen editie zijn nog geen saldogegevens beschikbaar.</p>') +
     (balances && available.includes("2025/26") ? '<p class="fine">Het historische saldo is op ticketvolgorde vastgelegd. De betregistratie levert de datums voor het dagdiagram.</p>' : '') +
     (scope.edition === "all" && balances && !available.includes("2026/27") ? '<p class="fine">2026/27 heeft nog geen saldogegevens.</p>' : '') + '</section>';
 }
@@ -172,7 +175,7 @@ function drawBalances(root, balances) {
       if (width < 490 && i !== 0 && i !== labelIndex.length - 1) return;
       ctx.textAlign = i === 0 ? "left" : i === labelIndex.length - 1 ? "right" : "center";
       const label = points[value][0];
-      ctx.fillText(typeof label === "number" ? "#" + label : dates.format(new Date(label)),x(value),bottom+18);
+      ctx.fillText(typeof label === "number" ? (label === 0 ? "Start" : "#" + label) : dates.format(new Date(label)),x(value),bottom+18);
     });
     ctx.beginPath();
     for (const [index,value] of amounts.entries()) {

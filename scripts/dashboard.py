@@ -14,7 +14,7 @@ from time import monotonic
 import unicodedata
 from urllib.request import Request, urlopen
 from zipfile import BadZipFile
-from balance import local_balance
+from balance import local_balance, public_historical_balance
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public" / "data" / "dashboard.json"
@@ -409,6 +409,7 @@ def main():
     parser.add_argument("--workbook", type=Path, help="Pad naar FactBets.xlsx")
     parser.add_argument("--html", type=Path, help="Lokale wedstrijdbron voor verificatie")
     parser.add_argument("--offline", action="store_true", help="Herbereken alleen lokale gegevens")
+    parser.add_argument("--historical-balance", type=Path, help="Voeg het bevestigde saldoverloop 2025/26 uit FactSaldo.xlsx toe aan de website-export")
     parser.add_argument("--serve", action="store_true")
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
@@ -418,6 +419,8 @@ def main():
         serve(args, workbook)
     else:
         data = load_dashboard(workbook, local_html=args.html, no_network=args.offline)
+        if args.historical_balance:
+            data["historicalBalance"] = public_historical_balance(args.historical_balance)
         save(data, OUT)
         print(f"{len(data['sessions'])} sessies · {sum(map(len, data['rounds']))} wedstrijden · {data['status']['scores']}")
 
