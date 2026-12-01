@@ -1668,7 +1668,7 @@
     }
   },
   "status": {
-    "scores": "last-known",
+    "scores": "checked",
     "pool": "snapshot"
   },
   "analytics": {
