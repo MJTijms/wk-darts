@@ -1,0 +1,45 @@
+name: Dartsdashboard bijwerken en publiceren
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * 1-30 12 *'
+    - cron: '17,47 * 1-4 1 *'
+concurrency:
+  group: darts-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Controleer en vernieuw toernooigegevens
+        run: |
+          python3 scripts/dashboard.py
+          if [[ -n "$(git status --porcelain -- public/data/dashboard.json)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data/dashboard.json
+            git commit -m "Werk WK-dartsgegevens bij"
+            git push
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publiceer op GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

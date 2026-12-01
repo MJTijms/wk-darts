@@ -1,0 +1,3002 @@
+{
+  "rounds": [
+    [
+      {
+        "number": 1,
+        "players": [
+          "Luke Littler",
+          "Christian Kist"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 2,
+        "players": [
+          "Maik Kuivenhoven",
+          "Adam Sevada"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 3,
+        "players": [
+          "Joe Cullen",
+          "Tommy Morris"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 4,
+        "players": [
+          "Scott Williams",
+          "Jeffrey de Zwaan"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 5,
+        "players": [
+          "Chris Dobey",
+          "Cor Dekker"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 6,
+        "players": [
+          "Ian White",
+          "Kam Weng Cheng"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 7,
+        "players": [
+          "Kevin Doets",
+          "Dawid Herberg"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 8,
+        "players": [
+          "Connor Scutt",
+          "Carl Wilson"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 9,
+        "players": [
+          "James Wade",
+          "Beau Greaves"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 10,
+        "players": [
+          "Gabriel Clemens",
+          "Mal Cuming"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 11,
+        "players": [
+          "Cameron Menzies",
+          "Jack Drayton"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 12,
+        "players": [
+          "Jeffrey de Graaf",
+          "David Fidler"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 13,
+        "players": [
+          "Nathan Aspinall",
+          "Jimmy van Schie"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 14,
+        "players": [
+          "Callan Rydz",
+          "Kaya Baysal"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 15,
+        "players": [
+          "Rob Cross",
+          "Derek Coulson"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 16,
+        "players": [
+          "Ricardo Pietreczko",
+          "Daniel Klose"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 17,
+        "players": [
+          "Luke Humphries",
+          "Owen Bates"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 18,
+        "players": [
+          "Bradley Brooks",
+          "Paul Krohne"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 19,
+        "players": [
+          "William O’Connor",
+          "Lihao Wen"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 20,
+        "players": [
+          "Ritchie Edhouse",
+          "Darius Labanauskas"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 21,
+        "players": [
+          "Josh Rock",
+          "Adam Gawlas"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 22,
+        "players": [
+          "James Hurrell",
+          "Charlie Manby"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 23,
+        "players": [
+          "Jermaine Wattimena",
+          "Jesus Salate"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 24,
+        "players": [
+          "Ricky Evans",
+          "Darryl Pilgrim"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 25,
+        "players": [
+          "Jonny Clayton",
+          "Joe Hunt"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 26,
+        "players": [
+          "Cristo Reyes",
+          "Archie Self"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 27,
+        "players": [
+          "Andrew Gilding",
+          "Lok Yin Lee"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 28,
+        "players": [
+          "Kim Huybrechts",
+          "Haruki Muramatsu"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 29,
+        "players": [
+          "Martin Schindler",
+          "Mario Vandenbogaerde"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 30,
+        "players": [
+          "Karel Sedlacek",
+          "David Munyua"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 31,
+        "players": [
+          "Krzysztof Ratajski",
+          "Jim Long"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 32,
+        "players": [
+          "Sebastian Bialecki",
+          "Christian Perez"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 33,
+        "players": [
+          "Gian van Veen",
+          "Fred Krueger"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 34,
+        "players": [
+          "Peter Wright",
+          "Henry Coates"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 35,
+        "players": [
+          "Daryl Gurney",
+          "Andras Borbely"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 36,
+        "players": [
+          "Mensur Suljovic",
+          "Stef Kosters"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 37,
+        "players": [
+          "Danny Noppert",
+          "Brayden Hall"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 38,
+        "players": [
+          "Justin Hood",
+          "Daniel Larsson"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 39,
+        "players": [
+          "Gary Anderson",
+          "Jurjen van der Velde"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 40,
+        "players": [
+          "Michael Smith",
+          "Brody Klinge"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 41,
+        "players": [
+          "Ross Smith",
+          "Rusty-Jake Rodriguez"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 42,
+        "players": [
+          "Rob Owen",
+          "David Cameron"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 43,
+        "players": [
+          "Niels Zonneveld",
+          "Gary Mawson"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 44,
+        "players": [
+          "Madars Razma",
+          "Paolo Nebrida"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 45,
+        "players": [
+          "Stephen Bunting",
+          "Motomu Sakai"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 46,
+        "players": [
+          "Lukas Wenig",
+          "Vicky Pruim"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 47,
+        "players": [
+          "Dirk van Duijvenbode",
+          "Rudie van Staden"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 48,
+        "players": [
+          "Raymond van Barneveld",
+          "Gemma Hayter"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 49,
+        "players": [
+          "Gerwyn Price",
+          "Raymond Smith"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 50,
+        "players": [
+          "Alan Soutar",
+          "Alexander Merkx"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 51,
+        "players": [
+          "Niko Springer",
+          "Tom Bissell"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 52,
+        "players": [
+          "Brendan Dolan",
+          "Ryuta Arihara"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 53,
+        "players": [
+          "Ryan Searle",
+          "Tom Sykes"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 54,
+        "players": [
+          "Mickey Mansell",
+          "Cam Crabtree"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 55,
+        "players": [
+          "Luke Woodhouse",
+          "Ben Robb"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 56,
+        "players": [
+          "Richard Veenstra",
+          "Man Lok Leung"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 57,
+        "players": [
+          "Michael van Gerwen",
+          "Jose Marques"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 58,
+        "players": [
+          "Keane Barry",
+          "Fallon Sherrock"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 59,
+        "players": [
+          "Ryan Joyce",
+          "Leon Weber"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 60,
+        "players": [
+          "Mike De Decker",
+          "Nitin Kumar"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 61,
+        "players": [
+          "Wessel Nijman",
+          "Jamai van den Herik"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 62,
+        "players": [
+          "Max Hopp",
+          "Greg Ritchie"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 63,
+        "players": [
+          "Damon Heta",
+          "Anton Ostlund"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 64,
+        "players": [
+          "Dave Chisnall",
+          "Lisa Ashton"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      }
+    ],
+    [
+      {
+        "number": 1,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 2,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 3,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 4,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 5,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 6,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 7,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 8,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 9,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 10,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 11,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 12,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 13,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 14,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 15,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 16,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 17,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 18,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 19,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 20,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 21,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 22,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 23,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 24,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 25,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 26,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 27,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 28,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 29,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 30,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 31,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 32,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      }
+    ],
+    [
+      {
+        "number": 1,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 2,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 3,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 4,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 5,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 6,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 7,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 8,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 9,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 10,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 11,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 12,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 13,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 14,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 15,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 16,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      }
+    ],
+    [
+      {
+        "number": 1,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 2,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 3,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 4,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 5,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 6,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 7,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 8,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      }
+    ],
+    [
+      {
+        "number": 1,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 2,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 3,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 4,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      }
+    ],
+    [
+      {
+        "number": 1,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 2,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      }
+    ],
+    [
+      {
+        "number": 1,
+        "players": [
+          null,
+          null
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      }
+    ]
+  ],
+  "sessions": [
+    {
+      "starts": "2026-12-11T19:00:00+00:00",
+      "rounds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-12T12:30:00+00:00",
+      "rounds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-12T19:00:00+00:00",
+      "rounds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-13T12:30:00+00:00",
+      "rounds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-13T19:00:00+00:00",
+      "rounds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-14T19:00:00+00:00",
+      "rounds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-15T12:30:00+00:00",
+      "rounds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-15T19:00:00+00:00",
+      "rounds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-16T12:30:00+00:00",
+      "rounds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-16T19:00:00+00:00",
+      "rounds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-17T12:30:00+00:00",
+      "rounds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-17T19:00:00+00:00",
+      "rounds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-18T12:30:00+00:00",
+      "rounds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-18T19:00:00+00:00",
+      "rounds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-19T12:30:00+00:00",
+      "rounds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-19T19:00:00+00:00",
+      "rounds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-20T12:30:00+00:00",
+      "rounds": [
+        [
+          2,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-20T19:00:00+00:00",
+      "rounds": [
+        [
+          2,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-21T12:30:00+00:00",
+      "rounds": [
+        [
+          2,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-21T19:00:00+00:00",
+      "rounds": [
+        [
+          2,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-22T12:30:00+00:00",
+      "rounds": [
+        [
+          2,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-22T19:00:00+00:00",
+      "rounds": [
+        [
+          2,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-23T12:30:00+00:00",
+      "rounds": [
+        [
+          2,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-23T19:00:00+00:00",
+      "rounds": [
+        [
+          2,
+          4
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-27T12:30:00+00:00",
+      "rounds": [
+        [
+          3,
+          3
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-27T19:00:00+00:00",
+      "rounds": [
+        [
+          3,
+          3
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-28T12:30:00+00:00",
+      "rounds": [
+        [
+          3,
+          3
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-28T19:00:00+00:00",
+      "rounds": [
+        [
+          3,
+          3
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-29T12:30:00+00:00",
+      "rounds": [
+        [
+          3,
+          3
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-29T19:00:00+00:00",
+      "rounds": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-30T12:30:00+00:00",
+      "rounds": [
+        [
+          4,
+          3
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2026-12-30T19:00:00+00:00",
+      "rounds": [
+        [
+          4,
+          3
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2027-01-01T12:30:00+00:00",
+      "rounds": [
+        [
+          5,
+          2
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2027-01-01T19:00:00+00:00",
+      "rounds": [
+        [
+          5,
+          2
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2027-01-02T19:30:00+00:00",
+      "rounds": [
+        [
+          6,
+          2
+        ]
+      ],
+      "matches": []
+    },
+    {
+      "starts": "2027-01-03T20:00:00+00:00",
+      "rounds": [
+        [
+          7,
+          1
+        ]
+      ],
+      "matches": []
+    }
+  ],
+  "pool": {
+    "2025/26": {
+      "tickets": 46,
+      "selections": 104,
+      "won": 13,
+      "lost": 33,
+      "open": 0
+    },
+    "2026/27": {
+      "tickets": 0,
+      "selections": 0,
+      "won": 0,
+      "lost": 0,
+      "open": 0
+    }
+  },
+  "status": {
+    "scores": "checked",
+    "pool": "snapshot"
+  },
+  "analytics": {
+    "editions": {
+      "2025/26": {
+        "start": "2025-12-11",
+        "tickets": [
+          {
+            "date": "2025-12-11",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Madars Razma",
+                "against": "Jamai van den Herik"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "Min. 1 180'er in elke set",
+                "result": "won",
+                "for": "Luke Littler",
+                "against": "Darius Labanauskas"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Kim Huybrechts",
+                "against": "Arno Merk"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-12",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Niels Zonneveld",
+                "against": "Haupai Puha"
+              },
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Ryan Searle",
+                "against": "Chris Landman"
+              },
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Mervyn King",
+                "against": "Ian White"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-12",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Ross Smith",
+                "against": "Andreas Harrysson"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Damon Heta",
+                "against": "Steve Lennon"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "180's Match Bet",
+                "result": "won",
+                "for": "Gian van Veen",
+                "against": "Cristo Reyes"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-13",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Boris Krcmar",
+                "against": "Luke Woodhouse"
+              },
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Cam Crabtree",
+                "against": "Andrew Gilding"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-13",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "Aantal 180's - Over",
+                "result": "lost",
+                "for": "Wessel Nijman",
+                "against": "Karel Sedlacek"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "1 of meer uitgooi 100 of hoger",
+                "result": "won",
+                "for": "Jeffrey de Graaf",
+                "against": "Paul Lim"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "Min. 1 180'er in elke set",
+                "result": "won",
+                "for": "Luke Humphries",
+                "against": "Ted Evetts"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-13",
+            "result": "won",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "Min. 1 180'er in elke set",
+                "result": "won",
+                "for": "Luke Humphries",
+                "against": "Ted Evetts"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "Hoogste uitgooi en meeste 180ers",
+                "result": "won",
+                "for": "Gabriel Clemens",
+                "against": "Alex Spellman"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-14",
+            "result": "won",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Jonny Tata",
+                "against": "Ritchie Edhouse"
+              },
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Joe Cullen",
+                "against": "Bradley Brooks"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-14",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Stowe Buntz",
+                "against": "James Hurrell"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Dimitri Van den Bergh",
+                "against": "Darren Beveridge"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Wesley Plaisier",
+                "against": "Lukas Wenig"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-15",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "Hoogste uitgooi en meeste 180ers",
+                "result": "lost",
+                "for": "Brendan Dolan",
+                "against": "Tavis Dudeney"
+              },
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Cameron Menzies",
+                "against": "Charlie Manby"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-15",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Dirk van Duijvenbode",
+                "against": "Andy Baetens"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Connor Scutt",
+                "against": "Simon Whitlock"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Martin Lukeman",
+                "against": "Max Hopp"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-16",
+            "result": "won",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Alan Soutar",
+                "against": "Teemu Harju"
+              },
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "Beide spelers min. 1 finish boven 100",
+                "result": "won",
+                "for": "Nick Kenny",
+                "against": "Justin Hood"
+              },
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "180's Match Bet Handicap",
+                "result": "won",
+                "for": "Chris Dobey",
+                "against": "Xiaochen Zong"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-16",
+            "result": "won",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Ricardo Pietreczko",
+                "against": "Jose de Sousa"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "Min. 1 180'er in elke set",
+                "result": "won",
+                "for": "Danny Noppert",
+                "against": "Jurjen van der Velde"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "180's Match Bet",
+                "result": "won",
+                "for": "Gerwyn Price",
+                "against": "Adam Gawlas"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-17",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Stefan Bellmont",
+                "against": "Raymond van Barneveld"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Martin Schindler",
+                "against": "Stephen Burton"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "Hoogste uitgooi en meeste 180ers",
+                "result": "lost",
+                "for": "James Wade",
+                "against": "Ryusei Azemoto"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-18",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "Hoogste uitgooi en meeste 180ers",
+                "result": "lost",
+                "for": "Ryan Joyce",
+                "against": "Owen Bates"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-18",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "180's Match Bet Handicap",
+                "result": "won",
+                "for": "Callan Rydz",
+                "against": "Patrik Kovacs"
+              },
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Thibault Tricole",
+                "against": "Motomu Sakai"
+              },
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "Min. 1 180'er in elke set",
+                "result": "lost",
+                "for": "Mike De Decker",
+                "against": "David Munyua"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-18",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "180's Match Bet",
+                "result": "won",
+                "for": "Jermaine Wattimena",
+                "against": "Dominik Gruellich"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "Aantal 180's - Under",
+                "result": "won",
+                "for": "Dave Chisnall",
+                "against": "Fallon Sherrock"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "Totaal aantal sets over",
+                "result": "lost",
+                "for": "Krzysztof Ratajski",
+                "against": "Alexis Toylo"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-19",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Kevin Doets",
+                "against": "Matthew Dennant"
+              },
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "180's Match Bet Handicap",
+                "result": "lost",
+                "for": "Josh Rock",
+                "against": "Gemma Hayter"
+              },
+              {
+                "session": "Middag",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "Totaal aantal sets over",
+                "result": "won",
+                "for": "Mickey Mansell",
+                "against": "Leonard Gates"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-19",
+            "result": "won",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Daryl Gurney",
+                "against": "Beau Greaves"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Match Specials",
+                "detail": "Hoogste uitgooi en meeste 180ers",
+                "result": "won",
+                "for": "Nathan Aspinall",
+                "against": "Lourence Ilagan"
+              },
+              {
+                "session": "Avond",
+                "round": "1e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Keane Barry",
+                "against": "Tim Pusey"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-20",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "2e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Ryan Searle",
+                "against": "Brendan Dolan"
+              },
+              {
+                "session": "Middag",
+                "round": "2e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Dirk van Duijvenbode",
+                "against": "James Hurrell"
+              },
+              {
+                "session": "Middag",
+                "round": "2e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Motomu Sakai",
+                "against": "Andreas Harrysson"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-20",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "2e ronde",
+                "type": "Match Specials",
+                "detail": "Set 2 Correct Score",
+                "result": "lost",
+                "for": "Dirk van Duijvenbode",
+                "against": "James Hurrell"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-20",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "2e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Chris Dobey",
+                "against": "Andrew Gilding"
+              },
+              {
+                "session": "Avond",
+                "round": "2e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Michael Smith",
+                "against": "Niels Zonneveld"
+              },
+              {
+                "session": "Avond",
+                "round": "2e ronde",
+                "type": "Match Specials",
+                "detail": "Aantal 180's - Over",
+                "result": "lost",
+                "for": "Stephen Bunting",
+                "against": "Nitin Kumar"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-21",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "2e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Ryan Joyce",
+                "against": "Krzysztof Ratajski"
+              },
+              {
+                "session": "Middag",
+                "round": "2e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Joe Cullen",
+                "against": "Mensur Suljovic"
+              },
+              {
+                "session": "Middag",
+                "round": "2e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Luke Woodhouse",
+                "against": "Max Hopp"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-21",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "2e ronde",
+                "type": "Match Specials",
+                "detail": "Min. 1 180'er in elke set",
+                "result": "lost",
+                "for": "Luke Littler",
+                "against": "David Davies"
+              },
+              {
+                "session": "Avond",
+                "round": "2e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Damon Heta",
+                "against": "Stefan Bellmont"
+              },
+              {
+                "session": "Avond",
+                "round": "2e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Martin Schindler",
+                "against": "Keane Barry"
+              },
+              {
+                "session": "Avond",
+                "round": "2e ronde",
+                "type": "Match Specials",
+                "detail": "180's Match Bet",
+                "result": "won",
+                "for": "Gerwyn Price",
+                "against": "Wesley Plaisier"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-22",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "2e ronde",
+                "type": "Match Specials",
+                "detail": "Aantal 180's - Under",
+                "result": "lost",
+                "for": "Kevin Doets",
+                "against": "David Munyua"
+              },
+              {
+                "session": "Middag",
+                "round": "2e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Wessel Nijman",
+                "against": "Gabriel Clemens"
+              },
+              {
+                "session": "Middag",
+                "round": "2e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "James Wade",
+                "against": "Ricky Evans"
+              },
+              {
+                "session": "Middag",
+                "round": "2e ronde",
+                "type": "Match Specials",
+                "detail": "180's Match Bet",
+                "result": "won",
+                "for": "Darren Beveridge",
+                "against": "Madars Razma"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-22",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "2e ronde",
+                "type": "Match Specials",
+                "detail": "Aantal 180 op hele avond",
+                "result": "lost"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-23",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "2e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Jonny Tata",
+                "against": "Ryan Meikle"
+              },
+              {
+                "session": "Middag",
+                "round": "2e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Scott Williams",
+                "against": "Jermaine Wattimena"
+              },
+              {
+                "session": "Middag",
+                "round": "2e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Daryl Gurney",
+                "against": "Callan Rydz"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-23",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "2e ronde",
+                "type": "Match Specials",
+                "detail": "180's Match Bet",
+                "result": "lost",
+                "for": "William O'Connor",
+                "against": "Michael van Gerwen"
+              },
+              {
+                "session": "Avond",
+                "round": "2e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Danny Noppert",
+                "against": "Justin Hood"
+              },
+              {
+                "session": "Avond",
+                "round": "2e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Gary Anderson",
+                "against": "Connor Scutt"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-27",
+            "result": "won",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "3e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Luke Woodhouse",
+                "against": "Andrew Gilding"
+              },
+              {
+                "session": "Middag",
+                "round": "3e ronde",
+                "type": "Match Specials",
+                "detail": "Totaal aantal sets over",
+                "result": "won",
+                "for": "Krzysztof Ratajski",
+                "against": "Wesley Plaisier"
+              },
+              {
+                "session": "Middag",
+                "round": "3e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Jonny Clayton",
+                "against": "Niels Zonneveld"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-27",
+            "result": "won",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "3e ronde",
+                "type": "Match Specials",
+                "detail": "3+ checkouts 100+ per wedstrijd",
+                "result": "won"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-28",
+            "result": "won",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "3e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Ryan Searle",
+                "against": "Martin Schindler"
+              },
+              {
+                "session": "Middag",
+                "round": "3e ronde",
+                "type": "Match Specials",
+                "detail": "Aantal 180's - Over",
+                "result": "won",
+                "for": "Gary Anderson",
+                "against": "Jermaine Wattimena"
+              },
+              {
+                "session": "Middag",
+                "round": "3e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Rob Cross",
+                "against": "Damon Heta"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-28",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "3e ronde",
+                "type": "Match Specials",
+                "detail": "Min. 1 180'er in elke set",
+                "result": "lost",
+                "for": "Gian van Veen",
+                "against": "Madars Razma"
+              },
+              {
+                "session": "Avond",
+                "round": "3e ronde",
+                "type": "Match Specials",
+                "detail": "Min. 1 180'er in elke set",
+                "result": "lost",
+                "for": "Luke Humphries",
+                "against": "Gabriel Clemens"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-28",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "3e ronde",
+                "type": "Match Specials",
+                "detail": "Winst, hoogste uitgooi en meeste 180ers",
+                "result": "lost",
+                "for": "Arno Merk",
+                "against": "Michael van Gerwen"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-29",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "3e ronde",
+                "type": "Match Specials",
+                "detail": "Alle spelers checkout 100+",
+                "result": "lost"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-29",
+            "result": "won",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "3e ronde",
+                "type": "Match Specials",
+                "detail": "Aantal 180's - Under",
+                "result": "won",
+                "for": "Josh Rock",
+                "against": "Callan Rydz"
+              },
+              {
+                "session": "Avond",
+                "round": "4e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Ryan Searle",
+                "against": "James Hurrell"
+              },
+              {
+                "session": "Avond",
+                "round": "4e ronde",
+                "type": "Match Specials",
+                "detail": "Min. 1 180'er in elke set",
+                "result": "won",
+                "for": "Luke Littler",
+                "against": "Rob Cross"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-30",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "4e ronde",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "won",
+                "for": "Krzysztof Ratajski",
+                "against": "Luke Woodhouse"
+              },
+              {
+                "session": "Middag",
+                "round": "4e ronde",
+                "type": "Match Specials",
+                "detail": "Beide spelers min. 1 uitgooi van 120 of hoger",
+                "result": "won",
+                "for": "Jonny Clayton",
+                "against": "Andreas Harrysson"
+              },
+              {
+                "session": "Middag",
+                "round": "4e ronde",
+                "type": "Match Specials",
+                "detail": "Aantal 180's - Over",
+                "result": "lost",
+                "for": "Justin Hood",
+                "against": "Josh Rock"
+              }
+            ]
+          },
+          {
+            "date": "2025-12-30",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "4e ronde",
+                "type": "Match Specials",
+                "detail": "180's Match Bet",
+                "result": "lost",
+                "for": "Charlie Manby",
+                "against": "Gian van Veen"
+              },
+              {
+                "session": "Avond",
+                "round": "4e ronde",
+                "type": "Match Specials",
+                "detail": "Beide spelers min. 2 uitgooien van 100 of hoger",
+                "result": "lost",
+                "for": "Michael van Gerwen",
+                "against": "Gary Anderson"
+              }
+            ]
+          },
+          {
+            "date": "2026-01-01",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Middag",
+                "round": "Kwartfinale",
+                "type": "Wedstrijd",
+                "detail": "Wedstrijd zonder handicap",
+                "result": "lost",
+                "for": "Jonny Clayton",
+                "against": "Ryan Searle"
+              },
+              {
+                "session": "Middag",
+                "round": "Kwartfinale",
+                "type": "Match Specials",
+                "detail": "Aantal 180's - Over",
+                "result": "lost",
+                "for": "Gary Anderson",
+                "against": "Justin Hood"
+              }
+            ]
+          },
+          {
+            "date": "2026-01-01",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "Kwartfinale",
+                "type": "Match Specials",
+                "detail": "Min. 1 180'er in elke set",
+                "result": "lost",
+                "for": "Luke Littler",
+                "against": "Krzysztof Ratajski"
+              },
+              {
+                "session": "Avond",
+                "round": "Kwartfinale",
+                "type": "Match Specials",
+                "detail": "Totaal aantal sets over",
+                "result": "lost",
+                "for": "Luke Humphries",
+                "against": "Gian van Veen"
+              }
+            ]
+          },
+          {
+            "date": "2026-01-02",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "Halve finale",
+                "type": "Match Specials",
+                "detail": "Winst, hoogste uitgooi en meeste 180ers",
+                "result": "lost",
+                "for": "Gian van Veen",
+                "against": "Gary Anderson"
+              }
+            ]
+          },
+          {
+            "date": "2026-01-02",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "Halve finale",
+                "type": "Match Specials",
+                "detail": "Beide spelers min. 1 180'er in elke set",
+                "result": "lost",
+                "for": "Luke Littler",
+                "against": "Ryan Searle"
+              }
+            ]
+          },
+          {
+            "date": "2026-01-03",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "Finale",
+                "type": "Match Specials",
+                "detail": "9-dart finish in partij",
+                "result": "lost",
+                "for": "Luke Littler",
+                "against": "Gian van Veen"
+              }
+            ]
+          },
+          {
+            "date": "2026-01-03",
+            "result": "won",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "Finale",
+                "type": "Match Specials",
+                "detail": "Min. 1 180'er in elke set",
+                "result": "won",
+                "for": "Luke Littler",
+                "against": "Gian van Veen"
+              }
+            ]
+          },
+          {
+            "date": "2026-01-03",
+            "result": "won",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "Finale",
+                "type": "Match Specials",
+                "detail": "Min. 3 uitgooien van 100 of hoger",
+                "result": "won",
+                "for": "Gian van Veen",
+                "against": "Luke Littler"
+              }
+            ]
+          },
+          {
+            "date": "2026-01-03",
+            "result": "won",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "Finale",
+                "type": "Match Specials",
+                "detail": "170 uitgooi in de partij",
+                "result": "won",
+                "for": "Luke Littler",
+                "against": "Gian van Veen"
+              }
+            ]
+          },
+          {
+            "date": "2026-01-03",
+            "result": "lost",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "Finale",
+                "type": "Match Specials",
+                "detail": "170 uitgooi in de partij",
+                "result": "lost",
+                "for": "Gian van Veen",
+                "against": "Luke Littler"
+              }
+            ]
+          },
+          {
+            "date": "2026-01-03",
+            "result": "won",
+            "picks": [
+              {
+                "session": "Avond",
+                "round": "Finale",
+                "type": "Match Specials",
+                "detail": "180's Match Bet Handicap",
+                "result": "won",
+                "for": "Luke Littler",
+                "against": "Gian van Veen"
+              }
+            ]
+          }
+        ]
+      },
+      "2026/27": {
+        "start": "2026-12-11",
+        "tickets": []
+      }
+    },
+    "players": {
+      "Madars Razma": "Rest van Europa",
+      "Jamai van den Herik": "Nederland",
+      "Luke Littler": "Engeland",
+      "Darius Labanauskas": "Rest van Europa",
+      "Kim Huybrechts": "België",
+      "Arno Merk": "Duitsland",
+      "Niels Zonneveld": "Nederland",
+      "Haupai Puha": "Azië/Afrika/Oceanië",
+      "Ryan Searle": "Engeland",
+      "Chris Landman": "Nederland",
+      "Mervyn King": "Engeland",
+      "Ian White": "Engeland",
+      "Ross Smith": "Engeland",
+      "Andreas Harrysson": "Rest van Europa",
+      "Damon Heta": "Azië/Afrika/Oceanië",
+      "Steve Lennon": "Ierland",
+      "Gian van Veen": "Nederland",
+      "Cristo Reyes": "Rest van Europa",
+      "Boris Krcmar": "Rest van Europa",
+      "Luke Woodhouse": "Engeland",
+      "Cam Crabtree": "Engeland",
+      "Andrew Gilding": "Engeland",
+      "Wessel Nijman": "Nederland",
+      "Karel Sedlacek": "Rest van Europa",
+      "Jeffrey de Graaf": "Nederland",
+      "Paul Lim": "Azië/Afrika/Oceanië",
+      "Luke Humphries": "Engeland",
+      "Ted Evetts": "Engeland",
+      "Gabriel Clemens": "Duitsland",
+      "Alex Spellman": "Noord-/Zuid-Amerika",
+      "Jonny Tata": "Azië/Afrika/Oceanië",
+      "Ritchie Edhouse": "Engeland",
+      "Joe Cullen": "Engeland",
+      "Bradley Brooks": "Engeland",
+      "Stowe Buntz": "Noord-/Zuid-Amerika",
+      "James Hurrell": "Engeland",
+      "Dimitri Van den Bergh": "België",
+      "Darren Beveridge": "Schotland",
+      "Wesley Plaisier": "Nederland",
+      "Lukas Wenig": "Duitsland",
+      "Brendan Dolan": "Ierland",
+      "Tavis Dudeney": "Engeland",
+      "Cameron Menzies": "Schotland",
+      "Charlie Manby": "Engeland",
+      "Dirk van Duijvenbode": "Nederland",
+      "Andy Baetens": "België",
+      "Connor Scutt": "Engeland",
+      "Simon Whitlock": "Azië/Afrika/Oceanië",
+      "Martin Lukeman": "Engeland",
+      "Max Hopp": "Duitsland",
+      "Alan Soutar": "Schotland",
+      "Teemu Harju": "Rest van Europa",
+      "Nick Kenny": "Wales",
+      "Justin Hood": "Engeland",
+      "Chris Dobey": "Engeland",
+      "Xiaochen Zong": "Azië/Afrika/Oceanië",
+      "Ricardo Pietreczko": "Duitsland",
+      "Jose de Sousa": "Rest van Europa",
+      "Danny Noppert": "Nederland",
+      "Jurjen van der Velde": "Nederland",
+      "Gerwyn Price": "Wales",
+      "Adam Gawlas": "Rest van Europa",
+      "Stefan Bellmont": "Rest van Europa",
+      "Raymond van Barneveld": "Nederland",
+      "Martin Schindler": "Duitsland",
+      "Stephen Burton": "Engeland",
+      "James Wade": "Engeland",
+      "Ryusei Azemoto": "Azië/Afrika/Oceanië",
+      "Ryan Joyce": "Engeland",
+      "Owen Bates": "Engeland",
+      "Callan Rydz": "Engeland",
+      "Patrik Kovacs": "Rest van Europa",
+      "Thibault Tricole": "Rest van Europa",
+      "Motomu Sakai": "Azië/Afrika/Oceanië",
+      "Mike De Decker": "België",
+      "David Munyua": "Rest van Europa",
+      "Jermaine Wattimena": "Nederland",
+      "Dominik Gruellich": "Duitsland",
+      "Dave Chisnall": "Engeland",
+      "Fallon Sherrock": "Engeland",
+      "Krzysztof Ratajski": "Rest van Europa",
+      "Alexis Toylo": "Azië/Afrika/Oceanië",
+      "Kevin Doets": "Nederland",
+      "Matthew Dennant": "Engeland",
+      "Josh Rock": "Ierland",
+      "Gemma Hayter": "Engeland",
+      "Mickey Mansell": "Ierland",
+      "Leonard Gates": "Noord-/Zuid-Amerika",
+      "Daryl Gurney": "Ierland",
+      "Beau Greaves": "Engeland",
+      "Nathan Aspinall": "Engeland",
+      "Lourence Ilagan": "Azië/Afrika/Oceanië",
+      "Keane Barry": "Ierland",
+      "Tim Pusey": "Azië/Afrika/Oceanië",
+      "Michael Smith": "Engeland",
+      "Stephen Bunting": "Engeland",
+      "Nitin Kumar": "Azië/Afrika/Oceanië",
+      "Mensur Suljovic": "Rest van Europa",
+      "David Davies": "Wales",
+      "Ricky Evans": "Engeland",
+      "Ryan Meikle": "Engeland",
+      "Scott Williams": "Engeland",
+      "William O'Connor": "Ierland",
+      "Michael van Gerwen": "Nederland",
+      "Gary Anderson": "Schotland",
+      "Jonny Clayton": "Wales",
+      "Rob Cross": "Engeland"
+    }
+  }
+}

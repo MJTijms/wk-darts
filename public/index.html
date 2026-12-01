@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15362d">
+  <meta name="description" content="De WK-dartspoule van DBDI, met speelprogramma en afvalschema.">
+  <title>DBDI · WK Darts</title>
+  <link rel="icon" href="assets/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#inhoud">Naar inhoud</a>
+  <header class="masthead">
+    <div class="wrap top">
+      <a class="brand" href="#overzicht" aria-label="DBDI Darts, overzicht">
+        <img src="assets/logo.webp" alt="" width="44" height="44">
+        <span><strong>DBDI<span class="brand-dot">.</span></strong><small>WK Darts</small></span>
+      </a>
+      <nav aria-label="Hoofdnavigatie">
+        <a href="#overzicht">Overzicht</a>
+        <a href="#programma">Speelprogramma</a>
+        <a href="#afvalschema">Afvalschema</a>
+        <a href="#statistieken">Statistieken</a>
+      </nav>
+      <button id="refresh" class="refresh" type="button" aria-label="Gegevens verversen" title="Gegevens verversen">
+        <span aria-hidden="true">↻</span><span class="refresh-text">Verversen</span>
+      </button>
+    </div>
+  </header>
+  <main class="wrap" id="inhoud" tabindex="-1">
+    <div id="view"><p class="loading">Dashboard laden…</p></div>
+    <p id="notification" class="notice" role="status" hidden></p>
+  </main>
+  <footer class="wrap footer">
+    <span>DBDI · WK Darts 2026/27</span>
+    <span><a href="https://identity.pdc.tv/wcfaq">PDC-programma</a><a href="https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-draw-schedule-betting-odds-results-and-live-sky-sports-tv-coverage-for-the-ally-pally-showpiece/235778">Wedstrijdbron</a></span>
+  </footer>
+</body>
+</html>
