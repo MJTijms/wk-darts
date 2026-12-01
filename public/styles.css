@@ -208,7 +208,8 @@ select, input[type=search] { border-radius:8px; border:1px solid #cbd6ca; color:
 .receipt-pick { min-width:0; border:1px solid var(--line); border-radius:9px; margin:10px 0; padding:9px 12px }
 .receipt-pick legend { padding-inline:5px; font-weight:750; font-size:14px }
 .receipt-pick .entry-fields { margin-top:2px }
-.entry-check { display:flex; align-items:center; gap:4px; font-size:14px }
+.entry-category { grid-column:1/-1 }
+.entry-session-note { align-self:center; margin:0 }
 .entry-reading { margin-top:12px; font-size:14px }
 .entry-reading pre { color:var(--muted); white-space:pre-wrap; overflow-wrap:anywhere; max-height:220px; overflow:auto }
 .entry-reading summary { cursor:pointer }

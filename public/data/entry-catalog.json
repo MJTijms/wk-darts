@@ -1,0 +1,548 @@
+{
+  "edition": "2026/27",
+  "players": [
+    "Adam Gawlas",
+    "Adam Sevada",
+    "Alan Soutar",
+    "Alexander Merkx",
+    "Andras Borbely",
+    "Andrew Gilding",
+    "Anton Ostlund",
+    "Archie Self",
+    "Beau Greaves",
+    "Ben Robb",
+    "Bradley Brooks",
+    "Brayden Hall",
+    "Brendan Dolan",
+    "Brody Klinge",
+    "Callan Rydz",
+    "Cam Crabtree",
+    "Cameron Menzies",
+    "Carl Wilson",
+    "Charlie Manby",
+    "Chris Dobey",
+    "Christian Kist",
+    "Christian Perez",
+    "Connor Scutt",
+    "Cor Dekker",
+    "Cristo Reyes",
+    "Damon Heta",
+    "Daniel Klose",
+    "Daniel Larsson",
+    "Danny Noppert",
+    "Darius Labanauskas",
+    "Darryl Pilgrim",
+    "Daryl Gurney",
+    "Dave Chisnall",
+    "David Cameron",
+    "David Fidler",
+    "David Munyua",
+    "Dawid Herberg",
+    "Derek Coulson",
+    "Dirk van Duijvenbode",
+    "Fallon Sherrock",
+    "Fred Krueger",
+    "Gabriel Clemens",
+    "Gary Anderson",
+    "Gary Mawson",
+    "Gemma Hayter",
+    "Gerwyn Price",
+    "Gian van Veen",
+    "Greg Ritchie",
+    "Haruki Muramatsu",
+    "Henry Coates",
+    "Ian White",
+    "Jack Drayton",
+    "Jamai van den Herik",
+    "James Hurrell",
+    "James Wade",
+    "Jeffrey de Graaf",
+    "Jeffrey de Zwaan",
+    "Jermaine Wattimena",
+    "Jesus Salate",
+    "Jim Long",
+    "Jimmy van Schie",
+    "Joe Cullen",
+    "Joe Hunt",
+    "Jonny Clayton",
+    "Jose Marques",
+    "Josh Rock",
+    "Jurjen van der Velde",
+    "Justin Hood",
+    "Kam Weng Cheng",
+    "Karel Sedlacek",
+    "Kaya Baysal",
+    "Keane Barry",
+    "Kevin Doets",
+    "Kim Huybrechts",
+    "Krzysztof Ratajski",
+    "Leon Weber",
+    "Lihao Wen",
+    "Lisa Ashton",
+    "Lok Yin Lee",
+    "Lukas Wenig",
+    "Luke Humphries",
+    "Luke Littler",
+    "Luke Woodhouse",
+    "Madars Razma",
+    "Maik Kuivenhoven",
+    "Mal Cuming",
+    "Man Lok Leung",
+    "Mario Vandenbogaerde",
+    "Martin Schindler",
+    "Max Hopp",
+    "Mensur Suljovic",
+    "Michael Smith",
+    "Michael van Gerwen",
+    "Mickey Mansell",
+    "Mike De Decker",
+    "Motomu Sakai",
+    "Nathan Aspinall",
+    "Niels Zonneveld",
+    "Niko Springer",
+    "Nitin Kumar",
+    "Owen Bates",
+    "Paolo Nebrida",
+    "Paul Krohne",
+    "Peter Wright",
+    "Raymond Smith",
+    "Raymond van Barneveld",
+    "Ricardo Pietreczko",
+    "Richard Veenstra",
+    "Ricky Evans",
+    "Ritchie Edhouse",
+    "Rob Cross",
+    "Rob Owen",
+    "Ross Smith",
+    "Rudie van Staden",
+    "Rusty-Jake Rodriguez",
+    "Ryan Joyce",
+    "Ryan Searle",
+    "Ryuta Arihara",
+    "Scott Williams",
+    "Sebastian Bialecki",
+    "Stef Kosters",
+    "Stephen Bunting",
+    "Tom Bissell",
+    "Tom Sykes",
+    "Tommy Morris",
+    "Vicky Pruim",
+    "Wessel Nijman",
+    "William O'Connor"
+  ],
+  "fixtures": [
+    [
+      "Luke Littler",
+      "Christian Kist"
+    ],
+    [
+      "Maik Kuivenhoven",
+      "Adam Sevada"
+    ],
+    [
+      "Joe Cullen",
+      "Tommy Morris"
+    ],
+    [
+      "Scott Williams",
+      "Jeffrey de Zwaan"
+    ],
+    [
+      "Chris Dobey",
+      "Cor Dekker"
+    ],
+    [
+      "Ian White",
+      "Kam Weng Cheng"
+    ],
+    [
+      "Kevin Doets",
+      "Dawid Herberg"
+    ],
+    [
+      "Connor Scutt",
+      "Carl Wilson"
+    ],
+    [
+      "James Wade",
+      "Beau Greaves"
+    ],
+    [
+      "Gabriel Clemens",
+      "Mal Cuming"
+    ],
+    [
+      "Cameron Menzies",
+      "Jack Drayton"
+    ],
+    [
+      "Jeffrey de Graaf",
+      "David Fidler"
+    ],
+    [
+      "Nathan Aspinall",
+      "Jimmy van Schie"
+    ],
+    [
+      "Callan Rydz",
+      "Kaya Baysal"
+    ],
+    [
+      "Rob Cross",
+      "Derek Coulson"
+    ],
+    [
+      "Ricardo Pietreczko",
+      "Daniel Klose"
+    ],
+    [
+      "Luke Humphries",
+      "Owen Bates"
+    ],
+    [
+      "Bradley Brooks",
+      "Paul Krohne"
+    ],
+    [
+      "William O'Connor",
+      "Lihao Wen"
+    ],
+    [
+      "Ritchie Edhouse",
+      "Darius Labanauskas"
+    ],
+    [
+      "Josh Rock",
+      "Adam Gawlas"
+    ],
+    [
+      "James Hurrell",
+      "Charlie Manby"
+    ],
+    [
+      "Jermaine Wattimena",
+      "Jesus Salate"
+    ],
+    [
+      "Ricky Evans",
+      "Darryl Pilgrim"
+    ],
+    [
+      "Jonny Clayton",
+      "Joe Hunt"
+    ],
+    [
+      "Cristo Reyes",
+      "Archie Self"
+    ],
+    [
+      "Andrew Gilding",
+      "Lok Yin Lee"
+    ],
+    [
+      "Kim Huybrechts",
+      "Haruki Muramatsu"
+    ],
+    [
+      "Martin Schindler",
+      "Mario Vandenbogaerde"
+    ],
+    [
+      "Karel Sedlacek",
+      "David Munyua"
+    ],
+    [
+      "Krzysztof Ratajski",
+      "Jim Long"
+    ],
+    [
+      "Sebastian Bialecki",
+      "Christian Perez"
+    ],
+    [
+      "Gian van Veen",
+      "Fred Krueger"
+    ],
+    [
+      "Peter Wright",
+      "Henry Coates"
+    ],
+    [
+      "Daryl Gurney",
+      "Andras Borbely"
+    ],
+    [
+      "Mensur Suljovic",
+      "Stef Kosters"
+    ],
+    [
+      "Danny Noppert",
+      "Brayden Hall"
+    ],
+    [
+      "Justin Hood",
+      "Daniel Larsson"
+    ],
+    [
+      "Gary Anderson",
+      "Jurjen van der Velde"
+    ],
+    [
+      "Michael Smith",
+      "Brody Klinge"
+    ],
+    [
+      "Ross Smith",
+      "Rusty-Jake Rodriguez"
+    ],
+    [
+      "Rob Owen",
+      "David Cameron"
+    ],
+    [
+      "Niels Zonneveld",
+      "Gary Mawson"
+    ],
+    [
+      "Madars Razma",
+      "Paolo Nebrida"
+    ],
+    [
+      "Stephen Bunting",
+      "Motomu Sakai"
+    ],
+    [
+      "Lukas Wenig",
+      "Vicky Pruim"
+    ],
+    [
+      "Dirk van Duijvenbode",
+      "Rudie van Staden"
+    ],
+    [
+      "Raymond van Barneveld",
+      "Gemma Hayter"
+    ],
+    [
+      "Gerwyn Price",
+      "Raymond Smith"
+    ],
+    [
+      "Alan Soutar",
+      "Alexander Merkx"
+    ],
+    [
+      "Niko Springer",
+      "Tom Bissell"
+    ],
+    [
+      "Brendan Dolan",
+      "Ryuta Arihara"
+    ],
+    [
+      "Ryan Searle",
+      "Tom Sykes"
+    ],
+    [
+      "Mickey Mansell",
+      "Cam Crabtree"
+    ],
+    [
+      "Luke Woodhouse",
+      "Ben Robb"
+    ],
+    [
+      "Richard Veenstra",
+      "Man Lok Leung"
+    ],
+    [
+      "Michael van Gerwen",
+      "Jose Marques"
+    ],
+    [
+      "Keane Barry",
+      "Fallon Sherrock"
+    ],
+    [
+      "Ryan Joyce",
+      "Leon Weber"
+    ],
+    [
+      "Mike De Decker",
+      "Nitin Kumar"
+    ],
+    [
+      "Wessel Nijman",
+      "Jamai van den Herik"
+    ],
+    [
+      "Max Hopp",
+      "Greg Ritchie"
+    ],
+    [
+      "Damon Heta",
+      "Anton Ostlund"
+    ],
+    [
+      "Dave Chisnall",
+      "Lisa Ashton"
+    ]
+  ],
+  "sessionPlayer": "Sessie Bet",
+  "markets": [
+    {
+      "type": "Wedstrijd",
+      "detail": "Wedstrijd zonder handicap",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "1 of meer uitgooi 100 of hoger",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "170 uitgooi in de partij",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "180 in elke set van elke wedstrijd",
+      "scopes": [
+        "session"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "180's Match Bet",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "180's Match Bet Handicap",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "3+ checkouts 100+ per wedstrijd",
+      "scopes": [
+        "session"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "9-dart finish in partij",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "Aantal 180 op hele avond",
+      "scopes": [
+        "session"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "Aantal 180's - Over",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "Aantal 180's - Under",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "Alle spelers checkout 100+",
+      "scopes": [
+        "session"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "Beide spelers min. 1 180'er in elke set",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "Beide spelers min. 1 finish boven 100",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "Beide spelers min. 1 uitgooi van 120 of hoger",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "Beide spelers min. 2 uitgooien van 100 of hoger",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "Hoogste uitgooi en meeste 180ers",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "Min. 1 180'er in elke set",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "Min. 3 uitgooien van 100 of hoger",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "Set 2 Correct Score",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "Totaal aantal sets over",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "Winst, hoogste uitgooi en meeste 180ers",
+      "scopes": [
+        "match"
+      ]
+    }
+  ]
+}

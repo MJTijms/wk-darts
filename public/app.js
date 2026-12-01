@@ -167,8 +167,20 @@ function render() {
       root.innerHTML = '<p class="card">Open de <a href="https://mjtijms.github.io/wk-darts/#invoer">online invoerpagina</a> om samen gegevens toe te voegen.</p>';
       return;
     }
-    const players = [...new Set(data.rounds.flatMap(round => round.flatMap(match => match.players)).filter(Boolean))].sort((a,b) => a.localeCompare(b,"nl"));
-    mountInput(root,players,updateOnline,cloudInput);
+    async function openEntry() {
+      root.innerHTML = '<p class="card">Spelers en bettypes laden…</p>';
+      try {
+        const reply = await fetch("data/entry-catalog.json",{cache:"no-store"});
+        if (!reply.ok) throw new Error("Onbeschikbare invoerlijst");
+        const catalog = await reply.json();
+        if (!catalog.players?.length || !catalog.markets?.length) throw new Error("Onvolledige invoerlijst");
+        if (root.isConnected) mountInput(root,catalog,updateOnline,cloudInput);
+      } catch {
+        root.innerHTML = '<div class="card"><p>De spelerslijst en bettypes konden niet worden geladen.</p><button class="entry-primary" type="button">Probeer opnieuw</button></div>';
+        root.querySelector("button").addEventListener("click",openEntry);
+      }
+    }
+    void openEntry();
     return;
   }
   const oldBoard = route === "afvalschema" ? view.querySelector(".bracket") : null;

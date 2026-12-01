@@ -3,7 +3,7 @@ const euro = new Intl.NumberFormat("nl-NL",{style:"currency",currency:"EUR"});
 const amsterdamDay = () => new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Amsterdam"}).format(new Date());
 const safe = value => String(value ?? "").replace(/[&<>"']/g,char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const amounts = line => Array.from(line.matchAll(/€\s*([\d.]+[,.]\d{2})/g),match => match[1]);
-const blankPick = () => ({type:"Match Specials",detail:"",for:"",against:"",round:"",session:"",result:"open",winner:false});
+const blankPick = () => ({detail:"",for:"",against:"",round:"",session:"",result:"open",source:""});
 const blankTicket = () => ({date:"",stake:"",gross:"",external:"",picks:[blankPick()]});
 const keyText = text => String(text).normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\d]/gu,"");
 let codeMemo = "";
@@ -32,7 +32,7 @@ export function mergeOnlineInput(dashboard,online,localBalances) {
   if (online?.edition !== "2026/27" || !Array.isArray(online.tickets) || !Array.isArray(online.deposits)) return localBalances;
   const totals = {tickets:online.tickets.length,selections:0,won:0,lost:0,open:0};
   const players = dashboard.analytics.players;
-  const roster = new Map((dashboard.rounds[0] || []).flatMap(match => match.players).map(name => [keyText(name),name]));
+  const roster = new Map(Object.keys(players).map(name => [keyText(name),name]));
   dashboard.analytics.editions[online.edition] = {
     start:"2026-12-11",
     tickets:online.tickets.map(ticket => {
@@ -42,6 +42,7 @@ export function mergeOnlineInput(dashboard,online,localBalances) {
         const adjusted = {...pick};
         for (const role of ["for","against"]) {
           if (!pick[role]) continue;
+          if (pick[role] === "Sessie Bet") { adjusted[role] = ""; continue; }
           adjusted[role] = roster.get(keyText(pick[role])) || pick[role];
           if (!Object.hasOwn(players,adjusted[role])) Object.defineProperty(players,adjusted[role],{value:"Onbekend land of gebied",enumerable:true,configurable:true});
         }
@@ -73,20 +74,72 @@ function dateFromText(text) {
   const month = found[2].toLowerCase() === "december";
   return (month ? "2026-12-" : "2027-01-") + found[1].padStart(2,"0");
 }
-function matchNames(line,players) {
-  const parts = line.split(/\s+(?:v|vs\.?|tegen)\s+/i);
-  if (parts.length !== 2) return [];
-  const find = value => players.find(name => keyText(name) === keyText(value)) || value.trim();
-  return parts.map(find);
+function nameAliases(name) {
+  const [first, ...others] = name.split(/\s+/);
+  const family = others.join(" ");
+  return [name,family,first[0] + " " + family].filter(value => keyText(value).length >= 4).map(keyText);
 }
-function parseBlock(lines,context,players) {
+function recognizedPlayer(value,players) {
+  const key = keyText(value);
+  const exact = players.find(name => keyText(name) === key);
+  if (exact) return exact;
+  const matches = players.filter(name => nameAliases(name).includes(key));
+  return matches.length === 1 ? matches[0] : "";
+}
+function matchNames(line,players) {
+  const parts = line.replace(/^\s*\(|\)\s*$/g,"").split(/\s+(?:v|vs\.?|tegen)\s+/i);
+  if (parts.length !== 2) return [];
+  const match = parts.map(value => recognizedPlayer(value,players));
+  return match[0] && match[1] && match[0] !== match[1] ? match : [];
+}
+function mentionedPlayer(text,players) {
+  const padded = " " + text.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\d]+/gu," ").trim() + " ";
+  const tokens = padded.trim().split(" ");
+  const hits = new Set();
+  for (let first=0; first<tokens.length; first++) {
+    for (let size=1; size<=5 && first+size<=tokens.length; size++) {
+      const name = recognizedPlayer(tokens.slice(first,first+size).join(" "),players);
+      if (name) hits.add(name);
+    }
+  }
+  return hits.size === 1 ? [...hits][0] : "";
+}
+function classify(selection,market,catalog) {
+  const text = (selection + " " + market).toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").trim();
+  const exact = catalog.markets.find(entry => [selection,market,text].some(value => keyText(value) === keyText(entry.detail)));
+  if (exact) return exact.detail;
+  const both = /beide spelers|both players/.test(text);
+  const rules = [
+    [/elke set.*elke wedstr|elke wedstr.*elke set/, "180 in elke set van elke wedstrijd"],
+    [/(alle spelers|each player).*checkout|alle spelers.*uitgooi/, "Alle spelers checkout 100+"],
+    [/(3\+|3 of meer|minimaal 3).*100.*per wedstrijd/, "3+ checkouts 100+ per wedstrijd"],
+    [/(hele avond|hele sessie).*180|180.*(hele avond|hele sessie)/, "Aantal 180 op hele avond"],
+    [/9[- ]?dart/, "9-dart finish in partij"],
+    [/\b170\b.*(?:uitgooi|checkout|finish)/, "170 uitgooi in de partij"],
+    [/hoogste uitgooi.*meeste 180/, /wint|winst/.test(text) ? "Winst, hoogste uitgooi en meeste 180ers" : "Hoogste uitgooi en meeste 180ers"],
+    [/180.*handicap|handicap.*180/, "180's Match Bet Handicap"],
+    [/180.*(?:elke set|iedere set)|(?:elke set|iedere set).*180/, both ? "Beide spelers min. 1 180'er in elke set" : "Min. 1 180'er in elke set"],
+    [/set 2.*correct score|correct score.*set 2/, "Set 2 Correct Score"],
+    [/totaal aantal sets|total sets/, /^over\b|meer dan/.test(text) ? "Totaal aantal sets over" : ""],
+    [/180.*(?:over\/under|aantal|total)|(?:aantal|total).*180/, /^under\b|minder dan/.test(text) ? "Aantal 180's - Under" : /^over\b|meer dan/.test(text) ? "Aantal 180's - Over" : ""],
+    [/180.*match bet|meeste 180/, "180's Match Bet"],
+    [/\b120\b.*(?:of hoger|\+)|uitgooi.*\b120\b/, both ? "Beide spelers min. 1 uitgooi van 120 of hoger" : ""],
+    [/100|100\+/, both && /meer dan 1|min(?:imaal|\.)?\s*2/.test(text) ? "Beide spelers min. 2 uitgooien van 100 of hoger" :
+      both && /finish|uitgooi|checkout/.test(text) ? "Beide spelers min. 1 finish boven 100" :
+      /3 of meer|min(?:imaal|\.)?\s*3|3\+/.test(text) ? "Min. 3 uitgooien van 100 of hoger" :
+      /1 of meer|(?:minimaal|ten minste) (?:1|een)/.test(text) ? "1 of meer uitgooi 100 of hoger" : ""]
+  ];
+  const detail = rules.find(([pattern]) => pattern.test(text))?.[1] || "";
+  return catalog.markets.some(entry => entry.detail === detail) ? detail : "";
+}
+function parseBlock(lines,catalog) {
+  const {players,fixtures} = catalog;
   const ticket = blankTicket();
   ticket.date = dateFromText(lines.join(" "));
   const headers = lines.find(line => /\b(single|double|treble|combo|combi|accumulator)\b/i.test(line) && amounts(line).length);
   const range = amounts(headers || "");
   ticket.stake = range[0] || "";
-  const gross = lines.find(line => /je maakt kans op|mogelijke uitbetaling/i.test(line)) ||
-    context.find(line => /je maakt kans op|mogelijke uitbetaling/i.test(line));
+  const gross = lines.find(line => /je maakt kans op|mogelijke uitbetaling/i.test(line));
   ticket.gross = range[1] || amounts(gross || "")[0] || "";
   const id = lines.join("\n").match(/Bet\s*(?:Id|nummer)\s*[:.]?\s*([A-Z0-9]+(?:\s*\/\s*[A-Z0-9]+){1,2})/i);
   ticket.external = id ? id[1].replace(/\s/g,"") : "";
@@ -97,31 +150,51 @@ function parseBlock(lines,context,players) {
     const market = lines[i-1] || "";
     const selection = lines[i-2] || "";
     const pick = blankPick();
-    const isWinner = /^wedstrijd$/i.test(market) && pair.some(name => keyText(name) === keyText(selection));
-    const chosen = pair.find(name => keyText(selection).includes(keyText(name)) ||
-      (selection.includes(".") && keyText(selection).includes(keyText(name.split(" ").slice(1).join(" ")))));
-    pick.for = chosen || (isWinner ? selection : "");
-    pick.against = chosen ? pair.find(name => name !== chosen) : "";
-    pick.winner = isWinner;
-    pick.type = isWinner ? "Wedstrijd" : "Match Specials";
-    pick.detail = isWinner ? "Wedstrijd zonder handicap" :
-      [selection,/^match specials|^checkout specials$/i.test(market) ? "" : market].filter(Boolean).join(" · ").slice(0,140);
-    if (!chosen && !isWinner) pick.detail = (pick.detail + " (" + pair.join(" – ") + ")").slice(0,140);
+    const chosen = mentionedPlayer(selection,pair) || mentionedPlayer(market,pair);
+    const isWinner = /^wedstrijd$/i.test(market) && !!chosen;
+    pick.detail = isWinner ? "Wedstrijd zonder handicap" : classify(selection,market,catalog);
+    if (catalog.markets.find(entry => entry.detail === pick.detail)?.scopes.includes("session")) pick.detail = "";
+    if (chosen || !isWinner) {
+      pick.for = chosen || pair[0];
+      pick.against = pair.find(name => name !== pick.for);
+    }
+    if (fixtures.some(fixture => pair.every(name => fixture.includes(name)))) pick.round = "1e ronde";
+    pick.source = [selection,market].filter(Boolean).join(" · ").slice(0,180);
     const time = (lines[i+1] || "").match(/\b(\d{1,2})[:.]\d{2}\b/);
     if (time) pick.session = Number(time[1]) >= 18 ? "Avond" : "Middag";
     recognized.push(pick);
+  }
+  if (!recognized.length) {
+    const footer = /(?:sluiten|uitbetalen|bet id|maximaal te winnen|succesvol geplaatst|je maakt kans op|vandaag)/i;
+    const candidates = lines.filter(line => !footer.test(line) && !amounts(line).length && !/^match specials|^checkout specials$/i.test(line));
+    for (const [i,line] of candidates.entries()) {
+      const detail = classify(line,"",catalog);
+      if (!detail) continue;
+      const market = catalog.markets.find(entry => entry.detail === detail);
+      if (market.scopes.includes("session")) {
+        const time = lines.join(" ").match(/\b(\d{1,2})[:.]\d{2}\b/);
+        const session = /hele avond/i.test(line) || (time && Number(time[1]) >= 18) ? "Avond" : time ? "Middag" : "";
+        recognized.push({...blankPick(),detail,session,source:line.slice(0,160)});
+      } else {
+        const sides = line.match(/^(.*?)\s*\(\s*vs\.?\s+([^)]*)\)/i);
+        const other = sides && recognizedPlayer(sides[2],players);
+        const player = other && mentionedPlayer(sides[1] + " " + candidates.slice(i+1,i+3).join(" "),players.filter(name => name !== other));
+        if (player && other) recognized.push({...blankPick(),detail,for:player,against:other,source:line.slice(0,160)});
+        else recognized.push({...blankPick(),detail,source:line.slice(0,160)});
+      }
+    }
   }
   const expected = ({single:1,double:2,treble:3})[(headers || "").match(/\b(single|double|treble)\b/i)?.[1]?.toLowerCase()] || 1;
   while (recognized.length < expected) recognized.push(blankPick());
   ticket.picks = recognized;
   return ticket;
 }
-export function parseReceipt(text,players) {
+export function parseReceipt(text,catalog) {
   const lines = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
   const starts = lines.map((line,index) => ({line,index})).filter(({line}) =>
     /\b(single|double|treble|combo|combi|accumulator)\b/i.test(line) && amounts(line).length);
-  if (starts.length <= 1) return [parseBlock(lines,[],players)];
-  return starts.map(({index},position) => parseBlock(lines.slice(index,starts[position+1]?.index),[],players));
+  if (starts.length <= 1) return [parseBlock(lines,catalog)];
+  return starts.map(({index},position) => parseBlock(lines.slice(index,starts[position+1]?.index),catalog));
 }
 async function imageHash(file) {
   const bytes = await file.arrayBuffer();
@@ -147,42 +220,58 @@ function option(value,label,current) {
 function input(label,name,value,extra="") {
   return '<label>' + label + '<input name="' + name + '" value="' + safe(value) + '" ' + extra + '></label>';
 }
-function select(label,name,items,current) {
-  return '<label>' + label + '<select name="' + name + '">' + items.map(([value,caption]) => option(value,caption,current)).join("") + '</select></label>';
+function select(label,name,items,current,required=false) {
+  return '<label>' + label + '<select name="' + name + '"' + (required ? " required" : "") + '>' +
+    items.map(([value,caption]) => option(value,caption,current)).join("") + '</select></label>';
 }
-function formPick(pick,i) {
+function formPick(pick,i,catalog) {
   const label = name => "p" + i + "-" + name;
+  const market = catalog.markets.find(entry => entry.detail === pick.detail);
+  const sessionMarket = market?.scopes.length === 1 && market.scopes[0] === "session";
+  const types = ["Wedstrijd","Match Specials"];
+  const scopes = [["match","Bij een wedstrijd"],["session","Over een hele sessie"]];
+  const categories = types.map(type => scopes.map(([key,caption]) => {
+    const options = catalog.markets.filter(entry => entry.type === type && entry.scopes.includes(key));
+    return options.length ? '<optgroup label="' + safe(type + (type === "Match Specials" ? " · " + caption : "")) + '">' +
+      options.map(entry => option(entry.detail,entry.detail,pick.detail)).join("") + '</optgroup>' : "";
+  }).join("")).join("");
+  const availableOpponents = pick.round === "1e ronde" && pick.for ?
+    catalog.fixtures.find(pair => pair.includes(pick.for))?.filter(name => name !== pick.for) || [] :
+    catalog.players.filter(name => name !== pick.for);
+  const choose = list => [["","Kies een speler"],...list.map(name => [name,name])];
+  const playerFields = sessionMarket ? '<p class="fine entry-session-note">Hele sessie. Kies het dagdeel.</p>' :
+    select("Ingezet op (speler)",label("for"),choose(catalog.players),pick.for,true) +
+    select("Ingezet tegen (tegenstander)",label("against"),choose(availableOpponents),pick.against,true);
   return '<fieldset class="receipt-pick"><legend>Selectie ' + (i+1) + '</legend><div class="entry-fields">' +
-    select("Type bet",label("type"),[["Wedstrijd","Wedstrijd"],["Match Specials","Match Specials"]],pick.type) +
-    input("Selectie of speciale markt",label("detail"),pick.detail,'required maxlength="140" placeholder="Bijv. Wedstrijd zonder handicap"') +
-    input("Ingezet op (optioneel)",label("for"),pick.for,'list="entry-players" maxlength="90"') +
-    input("Ingezet tegen (optioneel)",label("against"),pick.against,'list="entry-players" maxlength="90"') +
+    '<label class="entry-category">Bettype<select name="' + label("detail") + '" required>' +
+    option("","Kies een bestaand bettype",pick.detail) + categories + '</select></label>' + playerFields +
     select("Ronde",label("round"),[["","Onbekend"],...["1e ronde","2e ronde","3e ronde","4e ronde","Kwartfinale","Halve finale","Finale"].map(x=>[x,x])],pick.round) +
-    select("Dagdeel",label("session"),[["","Onbekend"],["Middag","Middag"],["Avond","Avond"]],pick.session) +
+    select("Dagdeel",label("session"),[["",sessionMarket ? "Kies een dagdeel" : "Onbekend"],["Middag","Middag"],["Avond","Avond"]],pick.session,sessionMarket) +
     select("Uitslag selectie",label("result"),[["open","Open"],["won","Gewonnen"],["lost","Verloren"]],pick.result) +
-    '</div><div class="entry-pick-actions"><label class="entry-check"><input type="checkbox" name="' + label("winner") + '"' +
-    (pick.winner ? ' checked' : '') + '> Wedstrijdwinnaar automatisch afrekenen</label>' +
+    '</div>' + (pick.source ? '<p class="fine">Uit het screenshot · ' + safe(pick.source) + '</p>' : '') + '<div class="entry-pick-actions">' +
     '<button class="text-button" type="button" data-remove-pick="' + i + '">Verwijder selectie</button></div></fieldset>';
 }
 function bindValues(form,ticket) {
   const values = new FormData(form);
   return {...ticket,date:values.get("date") || "",stake:values.get("stake") || "",gross:values.get("gross") || "",external:values.get("external") || "",
-    picks:ticket.picks.map((_,i) => Object.fromEntries(Object.keys(blankPick()).map(field =>
-      [field,field === "winner" ? values.has("p"+i+"-"+field) : values.get("p"+i+"-"+field)])))};
+    picks:ticket.picks.map((pick,i) => ({...pick,...Object.fromEntries(["detail","for","against","round","session","result"].map(field =>
+      [field,values.get("p"+i+"-"+field) || ""]))}))};
 }
-function normalizedTicket(ticket,players) {
+function normalizedTicket(ticket,catalog) {
   const stake = cents(ticket.stake), gross = cents(ticket.gross);
   if (stake === null || gross === null || gross < stake) throw new Error("Controleer de inleg en de mogelijke uitbetaling.");
-  const byName = new Map(players.map(name => [keyText(name),name]));
-  return {...ticket,stake,gross,picks:ticket.picks.map(pick => {
-    const result = {...pick};
-    for (const role of ["for","against"]) {
-      if (!pick[role]?.trim()) { result[role] = ""; continue; }
-      const match = byName.get(keyText(pick[role]));
-      if (players.length && !match) throw new Error("Kies bij „Ingezet op” of „Ingezet tegen” een speler uit de lijst, of maak het veld leeg.");
-      if (match) result[role] = match;
+  return {...ticket,stake,gross,picks:ticket.picks.map(({source,...pick},index) => {
+    const market = catalog.markets.find(entry => entry.detail === pick.detail);
+    if (!market) throw new Error("Kies een bestaand bettype bij selectie " + (index+1) + ".");
+    const scope = market.scopes.length === 1 ? market.scopes[0] : pick.for || pick.against ? "match" : "session";
+    if (scope === "session") {
+      if (!pick.session) throw new Error("Kies het dagdeel bij selectie " + (index+1) + ".");
+      return {...pick,type:market.type,scope,for:"",against:""};
     }
-    return result;
+    if (pick.for === pick.against || !catalog.players.includes(pick.for) || !catalog.players.includes(pick.against)) {
+      throw new Error("Kies twee verschillende spelers uit de lijst bij selectie " + (index+1) + ".");
+    }
+    return {...pick,type:market.type,scope};
   })};
 }
 function totalsMarkup(online) {
@@ -214,7 +303,7 @@ function exportFacts(online, table) {
   setTimeout(() => URL.revokeObjectURL(url),1000);
 }
 
-export function mountInput(root,players,onSaved,seed) {
+export function mountInput(root,catalog,onSaved,seed) {
   let online = seed;
   let revision = 0;
   let pending = null;
@@ -235,8 +324,7 @@ export function mountInput(root,players,onSaved,seed) {
     '<button type="button" class="text-button" id="entry-manual">Ticket handmatig invoeren</button></div>' +
     '<p class="entry-notice" data-receipt-notice role="status"></p><div id="entry-review"></div><div class="entry-actions" data-facts hidden>' +
     '<button class="text-button" type="button" data-export="FactBets">FactBets exporteren</button>' +
-    '<button class="text-button" type="button" data-export="FactSaldo">FactSaldo exporteren</button></div></section></div>' +
-    '<datalist id="entry-players">' + players.map(name => '<option value="' + safe(name) + '"></option>').join("") + '</datalist>';
+    '<button class="text-button" type="button" data-export="FactSaldo">FactSaldo exporteren</button></div></section></div>';
   const review = root.querySelector("#entry-review");
   const receiptNotice = root.querySelector("[data-receipt-notice]");
   const depositNotice = root.querySelector("[data-deposit-notice]");
@@ -265,7 +353,7 @@ export function mountInput(root,players,onSaved,seed) {
       '<div class="entry-fields">' + input("Wedstrijddatum","date",ticket.date,'type="date" min="2026-12-11" max="2027-01-03" required') +
       input("Inleg (€)","stake",ticket.stake,'inputmode="decimal" required') + input("Mogelijke uitbetaling (€)","gross",ticket.gross,'inputmode="decimal" required') +
       input("TOTO-ticketnummer (optioneel)","external",ticket.external,'maxlength="40"') + '</div>' +
-      ticket.picks.map(formPick).join("") + '<button type="button" class="text-button" data-add-pick>Voeg selectie toe</button>' +
+      ticket.picks.map((pick,index) => formPick(pick,index,catalog)).join("") + '<button type="button" class="text-button" data-add-pick>Voeg selectie toe</button>' +
       (item.text ? '<details class="entry-reading"><summary>Uitgelezen tekst bekijken</summary><pre>' + safe(item.text) + '</pre></details>' : '') +
       '<div class="entry-actions"><button type="submit" class="entry-primary">Controleer invoer en dubbelen</button>' +
       '<button type="button" class="text-button" data-skip-ticket>' + (queue.length > 1 ? "Sla dit ticket over" : "Verwijder concept") +
@@ -311,7 +399,7 @@ export function mountInput(root,players,onSaved,seed) {
         let text = "";
         try { if (engine) text = (await engine.recognize(file)).data.text; } catch { /* Show an editable blank ticket. */ }
         if (!text.trim()) unreadable++;
-        parseReceipt(text,players).forEach((ticket,index) => queue.push({ticket:{...ticket,imageKey:hash+":"+index},text}));
+        parseReceipt(text,catalog).forEach((ticket,index) => queue.push({ticket:{...ticket,imageKey:hash+":"+index},text}));
       }
       active = 0;
       showReview();
@@ -337,7 +425,23 @@ export function mountInput(root,players,onSaved,seed) {
     if (event.target.closest("#entry-deposit")) depositId = "";
   });
   root.addEventListener("change",event => {
-    if (event.target === files) extract([...files.files]);
+    if (event.target === files) {
+      void extract([...files.files]);
+      return;
+    }
+    const changed = event.target.name?.match(/^p(\d+)-(detail|for|round)$/);
+    if (!changed) return;
+    const [field,index,key] = changed;
+    const current = queue[active];
+    current.ticket = bindValues(review.querySelector("form"),current.ticket);
+    const pick = current.ticket.picks[Number(index)];
+    if (pick.round === "1e ronde" && pick.for && (key === "for" || key === "round")) {
+      pick.against = catalog.fixtures.find(pair => pair.includes(pick.for))?.find(name => name !== pick.for) || "";
+    } else if (pick.for === pick.against) {
+      pick.against = "";
+    }
+    showReview();
+    review.querySelector('[name="' + field + '"]')?.focus({preventScroll:true});
   });
   root.addEventListener("online-input",event => {
     online = event.detail;
@@ -367,7 +471,7 @@ export function mountInput(root,players,onSaved,seed) {
         const stamp = revision;
         const item = queue[active];
         item.ticket = bindValues(form,item.ticket);
-        const ticket = normalizedTicket(item.ticket,players);
+        const ticket = normalizedTicket(item.ticket,catalog);
         const answer = await request("/api/check",{ticket});
         if (stamp !== revision || queue[active] !== item) return;
         pending = {ticket,mode:answer.duplicate ? "settle" : "new"};

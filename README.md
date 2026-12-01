@@ -24,6 +24,8 @@ Op **Type bet** is het succespercentage het aandeel gewonnen onder de afgehandel
 
 Open [Invoer](https://mjtijms.github.io/wk-darts/#invoer) om geregistreerde stortingen en tickets toe te voegen. De groepscode is nodig voor elke schrijfactie. De screenshotlezer draait in de browser. Bij onleesbare velden kan de uploader de tekst corrigeren. De server valideert voor opslag opnieuw en houdt dubbele TOTO-tickets, screenshots en overeenkomende tickets tegen. De browser stuurt alleen bevestigde velden en een afbeeldingsvingerafdruk.
 
+Ticketinvoer gebruikt uitsluitend de namen van de deelnemers uit DimPlayers en de betcategorieën van 2025/26. Bij een wedstrijd zijn beide spelers verplicht. Bij een historische sessiecategorie gebruikt FactBets de bestaande waarde Sessie Bet. De screenshotlezer stelt een categorie uit de lijst voor bij een herkenbare omschrijving. Een onbekende omschrijving moet voor opslag worden gekoppeld aan een categorie uit de lijst.
+
 De online opslag is de bron voor het dashboard van 2026/27. Het beginsaldo is € 0. Stortingen verhogen het saldo, inleg verlaagt het, en een gewonnen ticket voegt de op het ticket getoonde bruto uitbetaling toe. Een verloren ticket betaalt € 0 uit. Een normale wedstrijdbet kan op basis van de uitslag worden afgehandeld. Specials kunnen bij een bestaand ticket worden aangevuld met bevestigde uitslagen.
 
 Zodra er tickets staan, kun je FactBets en FactSaldo op de invoerpagina als CSV exporteren. De lokale Power BI- en Excel-bronbestanden zijn aparte bestanden.
