@@ -1,4 +1,5 @@
 import { mountStatistics } from "./statistics.js";
+import { mountInput, readOnlineInput, mergeOnlineInput } from "./input.js";
 const names = ["Ronde 1", "Ronde 2", "Ronde 3", "Achtste finales", "Kwartfinales", "Halve finales", "Finale"];
 const view = document.querySelector("#view");
 const notice = document.querySelector("#notification");
@@ -12,6 +13,8 @@ const searchKey = value => String(value).normalize("NFD").replace(/\p{Diacritic}
 const escape = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
 let data;
 let balances;
+let cloudInput;
+let localBalances;
 let route;
 let season = "2026/27";
 let scheduleRound = "all";
@@ -146,7 +149,7 @@ function bracket() {
 }
 function render() {
   const anchor = location.hash.slice(1);
-  const pages = ["programma", "afvalschema", "statistieken", "statistieken-type", "statistieken-speler"];
+  const pages = ["programma", "afvalschema", "statistieken", "statistieken-type", "statistieken-speler", "invoer"];
   if (anchor !== "inhoud" || !route) route = pages.includes(anchor) ? anchor : "overzicht";
   const isStats = route.startsWith("statistieken");
   for (const link of nav) {
@@ -155,7 +158,19 @@ function render() {
   }
   if (!data) return;
   document.title = ({ overzicht:"Overzicht", programma:"Speelprogramma", afvalschema:"Afvalschema", statistieken:"Saldo en dagresultaten",
-    "statistieken-type":"Statistieken per bettype", "statistieken-speler":"Spelersstatistieken" }[route]) + " · DBDI WK Darts";
+    "statistieken-type":"Statistieken per bettype", "statistieken-speler":"Spelersstatistieken", invoer:"Invoer" }[route]) + " · DBDI WK Darts";
+  if (route === "invoer") {
+    if (view.querySelector("#input-dashboard")) return;
+    view.innerHTML = section("Invoer", "Registreer de inleg van de groep en voeg geplaatste tickets toe.") + '<div id="input-dashboard"></div>';
+    const root = view.querySelector("#input-dashboard");
+    if (!cloudAvailable()) {
+      root.innerHTML = '<p class="card">Open de <a href="https://mjtijms.github.io/wk-darts/#invoer">online invoerpagina</a> om samen gegevens toe te voegen.</p>';
+      return;
+    }
+    const players = [...new Set(data.rounds.flatMap(round => round.flatMap(match => match.players)).filter(Boolean))].sort((a,b) => a.localeCompare(b,"nl"));
+    mountInput(root,players,updateOnline,cloudInput);
+    return;
+  }
   const oldBoard = route === "afvalschema" ? view.querySelector(".bracket") : null;
   const offset = oldBoard ? [oldBoard.scrollLeft, oldBoard.scrollTop] : null;
   view.innerHTML = isStats ?
@@ -175,6 +190,24 @@ function message(string) {
   notice.textContent = string;
   notice.hidden = !string;
 }
+function cloudAvailable() {
+  return !document.querySelector("#snapshot") &&
+    (location.origin === "https://mjtijms.github.io" || (location.hostname === "127.0.0.1" && location.port === "8771"));
+}
+function updateOnline(online) {
+  const same = JSON.stringify(cloudInput) === JSON.stringify(online);
+  cloudInput = online;
+  if (!data || same) return;
+  balances = mergeOnlineInput(data,online,localBalances);
+  if (route === "invoer") {
+    view.querySelector("#input-dashboard")?.dispatchEvent(new CustomEvent("online-input",{detail:online}));
+  } else render();
+}
+async function syncOnline() {
+  if (!cloudAvailable()) return;
+  try { updateOnline(await readOnlineInput()); }
+  catch { /* The public dashboard also works with the last exported data. */ }
+}
 async function refresh(interactive = false) {
   refreshButton.disabled = true;
   try {
@@ -185,16 +218,18 @@ async function refresh(interactive = false) {
     if (fresh.rounds?.length !== 7 || !fresh.sessions?.length || !fresh.pool) throw new Error("Dashboardgegevens onvolledig");
     data = fresh;
     const balanceSnapshot = document.querySelector("#balance-snapshot");
-    if (balanceSnapshot) balances = JSON.parse(balanceSnapshot.textContent);
+    if (balanceSnapshot) localBalances = JSON.parse(balanceSnapshot.textContent);
     if (!snapshot && ["127.0.0.1", "localhost"].includes(location.hostname)) {
       try {
         const reply = await fetch("data/local-balance.json", { cache:"no-store" });
-        if (reply.ok) balances = await reply.json();
+        if (reply.ok) localBalances = await reply.json();
       } catch {
         // Keep the most recent local balance if the Excel source is briefly unavailable.
       }
     }
+    balances = cloudInput ? mergeOnlineInput(data,cloudInput,localBalances) : localBalances;
     render();
+    void syncOnline();
     let status = interactive ? "Dashboardgegevens opgehaald." : "";
     if (data.status?.scores === "last-known") status = "De uitslagenbron was niet bereikbaar of leverde onvolledige gegevens. Je ziet de laatst bevestigde gegevens.";
     if (data.status?.pool === "last-known") status += " De poulegegevens komen uit de laatst leesbare export.";
@@ -234,5 +269,6 @@ document.addEventListener("click", event => {
 });
 window.addEventListener("hashchange", render);
 refreshButton.addEventListener("click", () => refresh(true));
+if (cloudAvailable()) setInterval(() => { if (!document.hidden) void syncOnline(); },30000);
 render();
 refresh();

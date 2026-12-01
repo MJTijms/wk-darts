@@ -15,7 +15,8 @@ page = (PUBLIC / "index.html").read_text(encoding="utf-8")
 css = (PUBLIC / "styles.css").read_text(encoding="utf-8")
 code = (PUBLIC / "app.js").read_text(encoding="utf-8")
 analytics = (PUBLIC / "statistics.js").read_text(encoding="utf-8").replace("export function mountStatistics", "function mountStatistics")
-code = analytics + "\n" + code.split("\n", 1)[1]
+input_code = (PUBLIC / "input.js").read_text(encoding="utf-8").replace("export ", "")
+code = analytics + "\n" + input_code + "\n" + "\n".join(line for line in code.splitlines() if not line.startswith("import "))
 snapshot = (PUBLIC / "data" / "dashboard.json").read_text(encoding="utf-8")
 snapshot = snapshot.replace("<", "\\u003c")
 balance_markup = ""

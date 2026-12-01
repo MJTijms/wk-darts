@@ -261,7 +261,7 @@ def pool_summary(workbook):
     book = load_workbook(workbook, read_only=True, data_only=True)
     seasons = {"2025/26": {}, "2026/27": {}}
     selections = dict.fromkeys(seasons, 0)
-    players = {}
+    players = {name:region or "Onbekend land of gebied" for name,region in regions.values()}
     try:
         lines = book["Bets"].values
         headers = next(lines)

@@ -118,7 +118,7 @@ function balancePanels(balances) {
       const historical = edition === "2025/26";
       const formatLabel = value => historical ? "Ticket " + value : dates.format(new Date(value));
       return '<div class="balance-series"><div class="block-head"><div><h3>' + edition + '</h3><p class="fine">' +
-        (historical ? nl.format(points.length) + " saldovermeldingen in ticketvolgorde" : "Cumulatief nettoresultaat op basis van werkelijke uitbetalingen") +
+        (historical ? nl.format(points.length) + " saldovermeldingen in ticketvolgorde" : "Beschikbaar saldo, met stortingen, inleg en uitbetalingen") +
         '</p></div><strong class="balance-end">' + euros.format(points.at(-1)[1] / 100) + '</strong></div>' +
         '<canvas class="balance-plot" data-balance="' + edition + '" aria-hidden="true"></canvas>' +
         '<details class="balance-details"><summary>Bekijk saldowaarden</summary><table><thead><tr><th scope="col">' + (historical ? "Volgnr." : "Datum") +

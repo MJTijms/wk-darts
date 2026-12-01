@@ -20,6 +20,14 @@ Bij **Afvalschema** bepaalt de gekozen ronde het startpunt van de flowchart. Bij
 
 Op **Type bet** is het succespercentage het aandeel gewonnen onder de afgehandelde tickets of selecties. De verdeling toont standaard alle tickettypes. Klik op een tickettype om het uit te lichten of kies een dagdeel om het hele dashboard te filteren. Op **Spelers** filtert een land of gebied de tabel. Een klik op een speler toont de tegenstanders binnen de actieve filters, met alleen de selecties tussen die twee spelers.
 
+## Invoer 2026/27
+
+Open [Invoer](https://mjtijms.github.io/wk-darts/#invoer) om geregistreerde stortingen en tickets toe te voegen. De groepscode is nodig voor elke schrijfactie. De screenshotlezer draait in de browser. Bij onleesbare velden kan de uploader de tekst corrigeren. De server valideert voor opslag opnieuw en houdt dubbele TOTO-tickets, screenshots en overeenkomende tickets tegen. De browser stuurt alleen bevestigde velden en een afbeeldingsvingerafdruk.
+
+De online opslag is de bron voor het dashboard van 2026/27. Het beginsaldo is € 0. Stortingen verhogen het saldo, inleg verlaagt het, en een gewonnen ticket voegt de op het ticket getoonde bruto uitbetaling toe. Een verloren ticket betaalt € 0 uit. Een normale wedstrijdbet kan op basis van de uitslag worden afgehandeld. Specials kunnen bij een bestaand ticket worden aangevuld met bevestigde uitslagen.
+
+Zodra er tickets staan, kun je FactBets en FactSaldo op de invoerpagina als CSV exporteren. De lokale Power BI- en Excel-bronbestanden zijn aparte bestanden.
+
 Het saldo staat alleen in de lokale server en in een lokale voorvertoning die met \`--workbook\` is gemaakt. Voor 2025/26 gebruikt de website de kolom \`Saldo 25\` in ticketvolgorde. De historische nummers zijn geen betrouwbare koppeling met FactBets. Voor 2026/27 kan het lokale dashboard het werkelijk afgerekende nettoresultaat tonen zodra een kolom \`Uitbetaald bedrag\` beschikbaar is in FactSaldo, met nul bij een afgerekend verlies. \`Datum uitbetaling\` is optioneel. Zonder die datum wordt de datum van de laatste selectie gebruikt. Het oorspronkelijke werkboek hoeft voor deze versie niet te worden aangepast.
 
 ## GitHub Pages
