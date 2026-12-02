@@ -1294,7 +1294,44 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "players": [
+            "Joe Cullen",
+            "Tommy Morris"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Max Hopp",
+            "Greg Ritchie"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Luke Littler",
+            "Christian Kist"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Jeffrey de Graaf",
+            "David Fidler"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        }
+      ]
     },
     {
       "starts": "2026-12-12T12:30:00+00:00",
