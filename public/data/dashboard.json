@@ -1341,7 +1341,44 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "players": [
+            "Scott Williams",
+            "Jeffrey de Zwaan"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Cameron Menzies",
+            "Jack Drayton"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Callan Rydz",
+            "Kaya Baysal"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Wessel Nijman",
+            "Jamai van den Herik"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        }
+      ]
     },
     {
       "starts": "2026-12-12T19:00:00+00:00",
@@ -1351,7 +1388,44 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "players": [
+            "Maik Kuivenhoven",
+            "Adam Sevada"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Niels Zonneveld",
+            "Gary Mawson"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "James Wade",
+            "Beau Greaves"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Gabriel Clemens",
+            "Mal Cuming"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        }
+      ]
     },
     {
       "starts": "2026-12-13T12:30:00+00:00",
@@ -1361,7 +1435,44 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "players": [
+            "Ian White",
+            "Kam Weng Cheng"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Connor Scutt",
+            "Carl Wilson"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Andrew Gilding",
+            "Lok Yin Lee"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Chris Dobey",
+            "Cor Dekker"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        }
+      ]
     },
     {
       "starts": "2026-12-13T19:00:00+00:00",
@@ -1371,7 +1482,44 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "players": [
+            "Madars Razma",
+            "Paolo Nebrida"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Lukas Wenig",
+            "Vicky Pruim"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Gian van Veen",
+            "Fred Krueger"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Gary Anderson",
+            "Jurjen van der Velde"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        }
+      ]
     },
     {
       "starts": "2026-12-14T19:00:00+00:00",
@@ -1381,7 +1529,44 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "players": [
+            "Justin Hood",
+            "Daniel Larsson"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Daryl Gurney",
+            "Andras Borbely"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Alan Soutar",
+            "Alexander Merkx"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Ryan Searle",
+            "Tom Sykes"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        }
+      ]
     },
     {
       "starts": "2026-12-15T12:30:00+00:00",
@@ -1391,7 +1576,44 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "players": [
+            "Cristo Reyes",
+            "Archie Self"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "James Hurrell",
+            "Charlie Manby"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Jonny Clayton",
+            "Joe Hunt"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Damon Heta",
+            "Anton Ostlund"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        }
+      ]
     },
     {
       "starts": "2026-12-15T19:00:00+00:00",
@@ -1401,7 +1623,44 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "players": [
+            "Sebastian Bialecki",
+            "Christian Perez"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Rob Owen",
+            "David Cameron"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Kevin Doets",
+            "Dawid Herberg"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Josh Rock",
+            "Adam Gawlas"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        }
+      ]
     },
     {
       "starts": "2026-12-16T12:30:00+00:00",
@@ -1411,7 +1670,44 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "players": [
+            "Karel Sedlacek",
+            "David Munyua"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Raymond van Barneveld",
+            "Gemma Hayter"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Luke Humphries",
+            "Owen Bates"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Niko Springer",
+            "Tom Bissell"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        }
+      ]
     },
     {
       "starts": "2026-12-16T19:00:00+00:00",
@@ -1421,7 +1717,44 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "players": [
+            "Mensur Suljovic",
+            "Stef Kosters"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Ritchie Edhouse",
+            "Darius Labanauskas"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Dirk van Duijvenbode",
+            "Rudie van Staden"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Stephen Bunting",
+            "Motomu Sakai"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        }
+      ]
     },
     {
       "starts": "2026-12-17T12:30:00+00:00",
@@ -1441,7 +1774,44 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "players": [
+            "Bradley Brooks",
+            "Paul Krohne"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Jermaine Wattimena",
+            "Jesus Salate"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Gerwyn Price",
+            "Raymond Smith"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Ricky Evans",
+            "Darryl Pilgrim"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        }
+      ]
     },
     {
       "starts": "2026-12-18T12:30:00+00:00",
@@ -1451,7 +1821,44 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "players": [
+            "Brendan Dolan",
+            "Ryuta Arihara"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Ryan Joyce",
+            "Leon Weber"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Peter Wright",
+            "Henry Coates"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Martin Schindler",
+            "Mario Vandenbogaerde"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        }
+      ]
     },
     {
       "starts": "2026-12-18T19:00:00+00:00",
@@ -1461,7 +1868,44 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "players": [
+            "Mickey Mansell",
+            "Cam Crabtree"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Keane Barry",
+            "Fallon Sherrock"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Michael van Gerwen",
+            "Jose Marques"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "William O’Connor",
+            "Lihao Wen"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        }
+      ]
     },
     {
       "starts": "2026-12-19T12:30:00+00:00",
@@ -1471,7 +1915,44 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "players": [
+            "Richard Veenstra",
+            "Man Lok Leung"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Dave Chisnall",
+            "Lisa Ashton"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Krzysztof Ratajski",
+            "Jim Long"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Danny Noppert",
+            "Brayden Hall"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        }
+      ]
     },
     {
       "starts": "2026-12-19T19:00:00+00:00",
@@ -1481,7 +1962,44 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "players": [
+            "Mike De Decker",
+            "Nitin Kumar"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Ricardo Pietreczko",
+            "Daniel Klose"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Nathan Aspinall",
+            "Jimmy van Schie"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Luke Woodhouse",
+            "Ben Robb"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        }
+      ]
     },
     {
       "starts": "2026-12-20T12:30:00+00:00",
