@@ -1,6 +1,7 @@
 const onlineBase = "https://dbdi-wk-darts-invoer.mark-tijms.chatgpt.site";
 const euro = new Intl.NumberFormat("nl-NL",{style:"currency",currency:"EUR"});
 const setHandicapMarket = "Wedstrijd met sethandicap";
+const session180Market = "Aantal 180 op hele avond";
 const amsterdamDay = () => new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Amsterdam"}).format(new Date());
 const safe = value => String(value ?? "").replace(/[&<>"']/g,char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const amounts = line => Array.from(line.matchAll(/€\s*([\d.]+[,.]\d{2})/g),match => match[1]);
@@ -114,7 +115,7 @@ function classify(selection,market,catalog) {
     [/elke set.*elke wedstr|elke wedstr.*elke set/, "180 in elke set van elke wedstrijd"],
     [/(alle spelers|each player).*checkout|alle spelers.*uitgooi/, "Alle spelers checkout 100+"],
     [/(3\+|3 of meer|minimaal 3).*100.*per wedstrijd/, "3+ checkouts 100+ per wedstrijd"],
-    [/(hele avond|hele sessie).*180|180.*(hele avond|hele sessie)/, "Aantal 180 op hele avond"],
+    [/(hele avond|hele sessie).*180|180.*(hele avond|hele sessie)|meeste 180.*(?:van|in) de sessie/, session180Market],
     [/9[- ]?dart/, "9-dart finish in partij"],
     [/\b170\b.*(?:uitgooi|checkout|finish)/, "170 uitgooi in de partij"],
     [/hoogste uitgooi.*meeste 180/, /wint|winst/.test(text) ? "Winst, hoogste uitgooi en meeste 180ers" : "Hoogste uitgooi en meeste 180ers"],
@@ -177,9 +178,11 @@ function parseBlock(lines,catalog) {
       if (!detail) continue;
       const market = catalog.markets.find(entry => entry.detail === detail);
       if (market.scopes.includes("session")) {
-        const time = lines.join(" ").match(/\b(\d{1,2})[:.]\d{2}\b/);
-        const session = /hele avond/i.test(line) || (time && Number(time[1]) >= 18) ? "Avond" : time ? "Middag" : "";
-        recognized.push({...blankPick(),detail,session,source:line.slice(0,160)});
+        const timeLine = lines.find(text => /(?:^vandaag|wk darts).*\d{1,2}[:.]\d{2}\b/i.test(text));
+        const time = (timeLine || lines.join(" ")).match(/\b(\d{1,2})[:.]\d{2}\b/);
+        const session = /avond/i.test(lines.join(" ")) || (time && Number(time[1]) >= 18) ? "Avond" : time ? "Middag" : "";
+        const most180sPlayer = detail === session180Market && /meeste 180/i.test(line) ? mentionedPlayer(line,players) : "";
+        recognized.push({...blankPick(),detail,session,most180sPlayer,source:line.slice(0,160)});
       } else {
         const sides = line.match(/^(.*?)\s*\(\s*vs\.?\s+([^)]*)\)/i);
         const other = sides && recognizedPlayer(sides[2],players);
@@ -250,6 +253,8 @@ function formPick(pick,i,catalog) {
   return '<fieldset class="receipt-pick"><legend>Selectie ' + (i+1) + '</legend><div class="entry-fields">' +
     '<label class="entry-category">Bettype<select name="' + label("detail") + '" required>' +
     option("","Kies een bestaand bettype",pick.detail) + categories + '</select></label>' + playerFields +
+    (pick.detail === session180Market ? select("Speler met meeste 180’ers",label("most180sPlayer"),
+      [["","Geen speler gekozen"],...catalog.players.filter(name => name !== catalog.sessionPlayer).map(name => [name,name])],pick.most180sPlayer) : "") +
     (pick.detail === setHandicapMarket ? input("Sethandicap",label("handicap"),pick.handicap,'required inputmode="decimal" placeholder="-2,5"') : "") +
     select("Ronde",label("round"),[["","Onbekend"],...["1e ronde","2e ronde","3e ronde","4e ronde","Kwartfinale","Halve finale","Finale"].map(x=>[x,x])],pick.round) +
     select("Dagdeel",label("session"),[["",sessionMarket ? "Kies een dagdeel" : "Onbekend"],["Middag","Middag"],["Avond","Avond"]],pick.session,sessionMarket) +
@@ -260,19 +265,20 @@ function formPick(pick,i,catalog) {
 function bindValues(form,ticket) {
   const values = new FormData(form);
   return {...ticket,date:values.get("date") || "",stake:values.get("stake") || "",gross:values.get("gross") || "",external:values.get("external") || "",
-    picks:ticket.picks.map((pick,i) => ({...pick,...Object.fromEntries(["detail","for","against","round","session","result","handicap"].map(field =>
+    picks:ticket.picks.map((pick,i) => ({...pick,...Object.fromEntries(["detail","for","against","round","session","result","handicap","most180sPlayer"].map(field =>
       [field,values.get("p"+i+"-"+field) || ""]))}))};
 }
 function normalizedTicket(ticket,catalog) {
   const stake = cents(ticket.stake), gross = cents(ticket.gross);
   if (stake === null || gross === null || gross < stake) throw new Error("Controleer de inleg en de mogelijke uitbetaling.");
-  return {...ticket,stake,gross,picks:ticket.picks.map(({source,handicap,...pick},index) => {
+  return {...ticket,stake,gross,picks:ticket.picks.map(({source,handicap,most180sPlayer,...pick},index) => {
     const market = catalog.markets.find(entry => entry.detail === pick.detail);
     if (!market) throw new Error("Kies een bestaand bettype bij selectie " + (index+1) + ".");
     const scope = market.scopes.length === 1 ? market.scopes[0] : pick.for || pick.against ? "match" : "session";
     if (scope === "session") {
       if (!pick.session) throw new Error("Kies het dagdeel bij selectie " + (index+1) + ".");
-      return {...pick,type:market.type,scope,for:"",against:""};
+      return {...pick,type:market.type,scope,for:"",against:"",
+        ...(pick.detail === session180Market && most180sPlayer ? {most180sPlayer} : {})};
     }
     if (pick.for === pick.against || !catalog.players.includes(pick.for) || !catalog.players.includes(pick.against)) {
       throw new Error("Kies twee verschillende spelers uit de lijst bij selectie " + (index+1) + ".");
@@ -337,7 +343,8 @@ export function mountInput(root,catalog,onSaved,seed) {
     '<button type="button" class="text-button" id="entry-manual">Ticket handmatig invoeren</button></div>' +
     '<p class="entry-notice" data-receipt-notice role="status"></p><div id="entry-review"></div><div class="entry-actions" data-facts hidden>' +
     '<button class="text-button" type="button" data-export="FactBets">FactBets exporteren</button>' +
-    '<button class="text-button" type="button" data-export="FactSaldo">FactSaldo exporteren</button></div></section></div>';
+    '<button class="text-button" type="button" data-export="FactSaldo">FactSaldo exporteren</button></div>' +
+    '<div data-session-predictions></div></section></div>';
   const review = root.querySelector("#entry-review");
   const receiptNotice = root.querySelector("[data-receipt-notice]");
   const depositNotice = root.querySelector("[data-deposit-notice]");
@@ -351,6 +358,11 @@ export function mountInput(root,catalog,onSaved,seed) {
     root.querySelector("[data-deposits]").innerHTML = latest.length ? '<h3>Laatste stortingen</h3><ul class="entry-deposits">' +
       latest.map(item => '<li><time datetime="' + safe(item.date) + '">' + safe(item.date.split("-").reverse().join("-")) +
       '</time><strong>' + cash(item.amount) + '</strong></li>').join("") + '</ul>' : "";
+    const predictions = (online?.tickets || []).slice().reverse().flatMap(ticket => ticket.picks
+      .filter(pick => pick.most180sPlayer).map(pick => '<li><strong>' + safe(pick.most180sPlayer) +
+        ' gooit de meeste 180’ers van de sessie</strong> <span class="fine">(ticket ' + safe(ticket.id) + ')</span></li>'));
+    root.querySelector("[data-session-predictions]").innerHTML = predictions.length ?
+      '<h3>Opgeslagen sessievoorspellingen</h3><ul>' + predictions.join("") + '</ul>' : "";
   }
   async function refreshEntry() {
     online = await readOnlineInput();
@@ -493,7 +505,7 @@ export function mountInput(root,catalog,onSaved,seed) {
           "Inhoud gecontroleerd. De controle heeft geen bestaand ticket gevonden.","success");
         const confirm = review.querySelector("#entry-confirm");
         confirm.innerHTML = other && !other.canUpdate ? "" :
-          '<button class="entry-primary" type="button" data-save-ticket>' + (other ? "Uitslagen bij bestaand ticket opslaan" : "Ticket opslaan") + '</button>';
+          '<button class="entry-primary" type="button" data-save-ticket>' + (other ? "Bestaand ticket bijwerken" : "Ticket opslaan") + '</button>';
         if (other && !other.canUpdate) pending = null;
       }
     } catch (error) {
@@ -532,7 +544,7 @@ export function mountInput(root,catalog,onSaved,seed) {
         say(receiptNotice,"Dit ticket is intussen toegevoegd. Er is geen tweede regel opgeslagen.","error");
         return;
       }
-      say(receiptNotice,(saved.updated ? "Uitslagen bijgewerkt bij ticket " : "Ticket opgeslagen als ") + saved.id + ".","success");
+      say(receiptNotice,(saved.updated ? "Bijgewerkt ticket " : "Ticket opgeslagen als ") + saved.id + ".","success");
       next();
       try { await refreshEntry(); } catch { say(receiptNotice,"Ticket opgeslagen. Ververs de pagina om de cijfers te laden.","success"); }
     } catch (error) {
