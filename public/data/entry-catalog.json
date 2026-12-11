@@ -398,6 +398,13 @@
       ]
     },
     {
+      "type": "Wedstrijd",
+      "detail": "Wedstrijd met sethandicap",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
       "type": "Match Specials",
       "detail": "1 of meer uitgooi 100 of hoger",
       "scopes": [
