@@ -2,14 +2,11 @@ name: WK Darts afrekenen
 
 on:
   schedule:
-    - cron: '25 16 12 12 *'
-      timezone: Europe/Amsterdam
-    - cron: '55 0,1,16,17,18,23 11-31 12 *'
-      timezone: Europe/Amsterdam
-    - cron: '55 0,1,16,17,18,23 1-4 1 *'
-      timezone: Europe/Amsterdam
-    - cron: '55 0,1 5 1 *'
-      timezone: Europe/Amsterdam
+    - cron: '23 16 12 12 *'
+    # The tournament is played in CET (UTC+1), including over New Year.
+    - cron: '55 0,15,16,17,22,23 11-31 12 *'
+    - cron: '55 0,15,16,17,22,23 1-4 1 *'
+    - cron: '55 0 5 1 *'
   workflow_dispatch:
 
 permissions:
