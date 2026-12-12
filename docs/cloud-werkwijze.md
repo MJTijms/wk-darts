@@ -62,3 +62,11 @@ python3 scripts/cloud_ticket.py settle /tmp/ticket.json --id 49
 `state` en `check` zijn alleen-lezen. `save` registreert één nieuw ticket en meldt een bestaand ticket zonder het opnieuw te boeken. `settle` wijzigt uitsluitend een eenduidig gematcht bestaand ticket. Beide schrijfopdrachten lezen na afloop de online status terug. Deel geen screenshots, ruwe ticketnummers of JSON-invoer via publieke commits of issues. Bij ontbrekende toegang blijft de invoer een concept.
 
 Een opdracht aan Dot kan luiden: ‘Verwerk deze screenshots als WK-dartstickets. Start een taak in mijn Codex Cloud-omgeving WKDarts en gebruik `docs/cloud-werkwijze.md` uit `MJTijms/wk-darts`. Verifieer de invoer online en geef de BetID’s terug.’
+
+## Geplande afrekening via GitHub Actions
+
+De workflow **WK Darts afrekenen** controleert de bestaande tickets op de gebruikelijke Nederlandse controlemomenten. Een geplande run schrijft alleen als het programma een volledige sessie bevestigt en de bestaande ticketidentiteit klopt. Een handmatig gestarte workflow controleert alleen. De toegang staat als omgevingsgeheim in de GitHub Actions-omgeving `wk-darts-afrekening` voor `main`.
+
+De workflow gebruikt het gepubliceerde speelschema en de definitieve wedstrijdstatistieken van DartScores. Hij herkent wedstrijdwinnaars, sethandicaps, een aantal bekende checkout- en 180-markten en de speler met de meeste 180’ers in een sessie als het bewijs daarvoor toereikend is. Ontbrekende marktparameters, onbesliste gelijke standen en markten die volledige informatie per set of leg vereisen blijven open. Werk deze zo nodig via een cloudtaak af zodra het bewijs er is.
+
+Het afrekenrapport van een run bevat alleen aantallen en, waar nodig, het BetID, selectienummer en een korte foutcategorie. De database bewaart eerdere definitieve resultaten. Een tweede run kan alleen nog openstaande selecties afrekenen.

@@ -1,0 +1,60 @@
+name: WK Darts afrekenen
+
+on:
+  schedule:
+    - cron: '25 16 12 12 *'
+      timezone: Europe/Amsterdam
+    - cron: '55 0,1,16,17,18,23 11-31 12 *'
+      timezone: Europe/Amsterdam
+    - cron: '55 0,1,16,17,18,23 1-4 1 *'
+      timezone: Europe/Amsterdam
+    - cron: '55 0,1 5 1 *'
+      timezone: Europe/Amsterdam
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wk-darts-afrekening
+  cancel-in-progress: false
+
+jobs:
+  settle:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: wk-darts-afrekening
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Controleer en verwerk bevestigde selecties
+        env:
+          WK_DARTS_GROUP_CODE: ${{ secrets.WK_DARTS_GROUP_CODE }}
+          SETTLE_MODE: ${{ github.event_name == 'schedule' && 'apply' || 'check' }}
+        run: python3 scripts/settle_sessions.py --mode "$SETTLE_MODE" --report "$RUNNER_TEMP/afrekenrapport.json"
+      - name: Controleer op onduidelijke resultaten
+        if: always()
+        id: review
+        run: |
+          python3 - "$RUNNER_TEMP/afrekenrapport.json" <<'PY'
+          import json, os, sys
+          from pathlib import Path
+
+          path = Path(sys.argv[1])
+          count = len(json.loads(path.read_text(encoding="utf-8"))["aandacht"]) if path.is_file() else 1
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print(f"count={count}", file=output)
+          PY
+      - name: Onduidelijke afrekening gevonden
+        if: always() && steps.review.outputs.count != '0'
+        run: echo '::warning::De afrekening heeft open punten. Zie het afrekenrapport.'
+      - name: Bewaar afrekenrapport
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wk-darts-afrekenrapport
+          path: ${{ runner.temp }}/afrekenrapport.json
+          if-no-files-found: warn
+          retention-days: 7
