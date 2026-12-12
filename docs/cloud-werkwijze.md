@@ -1,0 +1,60 @@
+# WK Darts vanuit Codex Cloud of Dot
+
+Gebruik deze werkwijze voor de dartspoule van DBDI. De actieve editie is 2026/27. Lees voor iedere taak de actuele online stand en werk de administratie bij op verzoek van de gebruiker. De website staat op [GitHub Pages](https://mjtijms.github.io/wk-darts/). De bestaande [invoerpagina](https://mjtijms.github.io/wk-darts/#invoer) gebruikt dezelfde online opslag als het dashboard.
+
+## Bronnen en model
+
+- `public/data/entry-catalog.json` bevat de geldige spelling uit DimPlayers, de eerste-rondekoppelingen en de toegestane basiscategorieën, detailcategorieën en toepassingsgebieden. `public/data/dashboard.json` bevat het programma en de laatst bevestigde uitslagen. Controleer gepubliceerde PDC-uitslagen als de export achterloopt.
+- De online invoer-API beheert de tickets en stortingen voor 2026/27. Eén BetID hoort bij één ticketbedrag in FactSaldo en bij één of meer selecties in FactBets. Tel de inzet op een combi één keer. De lokale Excel- en Power BI-bestanden zijn een aparte kopie. De openbare invoerpagina exporteert FactBets en FactSaldo als CSV.
+- Het saldo van deze editie begint op nul vóór de eerste storting. Stortingen verhogen het beschikbare saldo, alle geplaatste inzetten verlagen het en bevestigde uitbetalingen verhogen het. Gerealiseerde winst is uitbetaald bedrag min de inzetten op afgerekende tickets. De grafiek rekent het verschil ten opzichte van ingelegd kapitaal uit en toont het effect van open inzetten op het saldo. De historische saldoreeks van 2025/26 gebruikt ticketvolgorde. Historische volgnummers vormen geen betrouwbare BetID-koppeling met FactBets.
+
+## Tickets uit screenshots
+
+1. Lees alle bijlagen samen. Eén combinatie kan over meerdere screenshots lopen. Gebruik het TOTO-ticketnummer als het zichtbaar is. Vergelijk verder de datum, inzet, mogelijke bruto-uitbetaling en de volledige combinatie. Gebruik `state` en `check` om eerdere invoer te vergelijken. Als de identiteit bij ontbrekende ticketnummers onduidelijk is, vraag om bevestiging.
+2. Gebruik de op het ticket getoonde inleg en de mogelijke bruto-uitbetaling, bijvoorbeeld het bedrag bij ‘Je maakt kans op’. Gebruik het zichtbare bedrag wanneer dit door afgeronde quoteringen afwijkt van een vermenigvuldiging. Een knop ‘Uitbetalen’ bij een open ticket is een cash-outaanbod. Het rekeningsaldo in de bovenbalk is geen ticketbedrag. Vraag om een volledige afbeelding of bevestiging als een verplicht bedrag of de selectie niet uit de bron blijkt. Lees de wedstrijddatum en het dagdeel uit het officiële programma als de screenshot alleen ‘Vandaag’ toont of geen datum bevat.
+3. Gebruik per partij de exacte speler en tegenstander uit de catalogus. Gebruik bij een gewone winnaar `Wedstrijd` met `Wedstrijd zonder handicap`. Gebruik voor een sethandicap `Wedstrijd` met `Wedstrijd met sethandicap` en geef de getoonde waarde op als `handicap`, bijvoorbeeld `-2.5`. Een handicap op het aantal 180’ers valt in een andere bestaande detailcategorie. Behoud de exacte markt en maak geen nieuwe categorie aan voor andere schrijfwijzen.
+4. Gebruik bij ‘meeste 180’ers van de sessie’ `Match Specials`, `Aantal 180 op hele avond`, scope `session` en `most180sPlayer` met een naam uit DimPlayers. Laat `for` en `against` bij sessiemarkten leeg. De server gebruikt daarvoor de bestaande aanduiding `Sessie Bet`. Vermeld bij wedstrijdmarkten scope `match` en vul beide spelers in.
+5. Maak een tijdelijke JSON-invoer buiten de bestanden die naar Git gaan. Registreer een nieuw ticket als `open`, voer de online controle uit en bewaar pas na een eenduidige uitslag van die controle. Meld daarna het BetID, de status, de inleg, de mogelijke uitbetaling en het actuele dashboardsaldo. Benoem expliciet iedere noodzakelijke aanname die wel voldoende is onderbouwd.
+
+Voorbeeld met fictieve bedragen en één selectie. Bedragen worden in hele eurocenten vastgelegd. `external` is optioneel en bevat alleen het zichtbare TOTO-ticketnummer.
+
+```json
+{
+  "date": "2026-12-11",
+  "stake": 1250,
+  "gross": 2500,
+  "picks": [
+    {
+      "type": "Wedstrijd",
+      "detail": "Wedstrijd zonder handicap",
+      "scope": "match",
+      "for": "Luke Littler",
+      "against": "Christian Kist",
+      "round": "1e ronde",
+      "session": "Avond",
+      "result": "open"
+    }
+  ]
+}
+```
+
+## Afrekenen
+
+Zoek het bestaande ticket op en onderbouw iedere aangepaste uitkomst afzonderlijk. Controleer de eindstand bij de PDC. Gebruik voor specials een wedstrijdregistratie met de relevante statistiek. Voor minstens één 180 per set zijn gegevens per set nodig, of een sluitende berekening uit tussentotalen en het eindtotaal. Voor de meeste 180’ers van een sessie is bewijs over de sessie nodig. Een aantoonbaar hogere score van een andere speler sluit winst uit. Beoordeel een gelijke stand of walkover pas wanneer de afrekenregel is bevestigd. Laat ontbrekende of tegenstrijdige gegevens open.
+
+Behoud de datum, bedragen, spelers en volledige combinatie. Geef bij `settle` expliciet het BetID op. Zet alleen de onderbouwde selecties op `won` of `lost` en laat de andere `open`. De server bewaart eerdere zekerheden. Bij een bevestigde winst gebruikt de site de bruto-uitbetaling op dit ticket. Bij verlies is de uitbetaling nul. Signaleer afwijkingen tussen de geregistreerde stand en een getoond TOTO-saldo apart.
+
+## Uitvoeren vanuit de cloud
+
+Open een Codex Cloud-omgeving met deze repository (`MJTijms/wk-darts`). Laat de omgeving `WK_DARTS_GROUP_CODE` als HTTP secret aanbieden voor `dbdi-wk-darts-invoer.mark-tijms.chatgpt.site`. Dit is de bestaande groepscode van de invoerpagina. Voeg `mjtijms.github.io` toe aan de toegestane internetdomeinen om de openbare export te kunnen lezen. Gebruik de persoonlijke kluis of de besloten omgevingsinstellingen voor de code. Voer de code uitsluitend via die instelling in.
+
+```sh
+python3 scripts/cloud_ticket.py state
+python3 scripts/cloud_ticket.py check /tmp/ticket.json
+python3 scripts/cloud_ticket.py save /tmp/ticket.json
+python3 scripts/cloud_ticket.py settle /tmp/ticket.json --id 49
+```
+
+`state` en `check` zijn alleen-lezen. `save` registreert één nieuw ticket en meldt een bestaand ticket zonder het opnieuw te boeken. `settle` wijzigt uitsluitend een eenduidig gematcht bestaand ticket. Beide schrijfopdrachten lezen na afloop de online status terug. Deel geen screenshots, ruwe ticketnummers of JSON-invoer via publieke commits of issues. Bij ontbrekende toegang blijft de invoer een concept.
+
+Een opdracht aan Dot kan luiden: ‘Verwerk deze screenshots als WK-dartstickets. Start een taak in mijn Codex Cloud-omgeving WKDarts en gebruik `docs/cloud-werkwijze.md` uit `MJTijms/wk-darts`. Verifieer de invoer online en geef de BetID’s terug.’
