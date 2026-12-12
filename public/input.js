@@ -3,6 +3,9 @@ import { currentEdition, onlineBalance } from "./balance-chart.js";
 const onlineBase = "https://dbdi-wk-darts-invoer.mark-tijms.chatgpt.site";
 const euro = new Intl.NumberFormat("nl-NL",{style:"currency",currency:"EUR"});
 const setHandicapMarket = "Wedstrijd met sethandicap";
+const lineMarkets = new Set(["Aantal 180's - Over","Aantal 180's - Under","Totaal aantal sets over","180's Match Bet Handicap"]);
+const scoreMarket = "Set 2 Correct Score";
+const countMarkets = new Set(["Aantal 180's - Over","Aantal 180's - Under"]);
 const session180Market = "Aantal 180 op hele avond";
 const amsterdamDay = () => new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Amsterdam"}).format(new Date());
 const safe = value => String(value ?? "").replace(/[&<>"']/g,char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -156,6 +159,15 @@ function parseBlock(lines,catalog) {
     if (pick.detail === setHandicapMarket) {
       pick.handicap = (market + " " + selection).match(/[+\-−]\s*\d+[.,]5\b/)?.[0].replace(/[−\s]/g,character => character === "−" ? "-" : "") || "";
     }
+    if (lineMarkets.has(pick.detail)) {
+      const pattern = pick.detail === "180's Match Bet Handicap" ? /[+−-]\s*\d+(?:[.,]\d+)?\s*$/ : /\b(?:over|under)\s+(\d+(?:[.,]\d+)?)\s*$/i;
+      const parsed = selection.match(pattern);
+      pick.line = (parsed?.[1] || parsed?.[0] || "").replace(/\s/g,"").replace("−","-");
+    }
+    if (countMarkets.has(pick.detail)) {
+      pick.statScope = mentionedPlayer(market,pair) ? "player" : /^aantal\s+180/i.test(market) ? "match" : "";
+    }
+    if (pick.detail === scoreMarket) pick.setScore = selection.match(/\b[0-3]\s*[-–]\s*[0-3]\s*$/)?.[0].replace(/\s/g,"").replace("–","-") || "";
     if (chosen || !isWinner) {
       pick.for = chosen || pair[0];
       pick.against = pair.find(name => name !== pick.for);
@@ -252,6 +264,11 @@ function formPick(pick,i,catalog) {
     (pick.detail === session180Market ? select("Speler met meeste 180’ers",label("most180sPlayer"),
       [["","Geen speler gekozen"],...catalog.players.filter(name => name !== catalog.sessionPlayer).map(name => [name,name])],pick.most180sPlayer) : "") +
     (pick.detail === setHandicapMarket ? input("Sethandicap",label("handicap"),pick.handicap,'required inputmode="decimal" placeholder="-2,5"') : "") +
+    (lineMarkets.has(pick.detail) ? input(pick.detail === "180's Match Bet Handicap" ? "180-handicap" : "Grens",label("line"),pick.line ?? "",'required inputmode="decimal"') : "") +
+    (countMarkets.has(pick.detail) ? select("180’s tellen voor",label("statScope"),
+      [["","Kies een totaal"],["match","Beide spelers samen"],["player","Gekozen speler"]],pick.statScope,true) : "") +
+    (pick.detail === scoreMarket ? select("Setstand (speler–tegenstander)",label("setScore"),
+      [["","Kies een setstand"],...["3-0","3-1","3-2","0-3","1-3","2-3"].map(score => [score,score])],pick.setScore,true) : "") +
     select("Ronde",label("round"),[["","Onbekend"],...["1e ronde","2e ronde","3e ronde","4e ronde","Kwartfinale","Halve finale","Finale"].map(x=>[x,x])],pick.round) +
     select("Dagdeel",label("session"),[["",sessionMarket ? "Kies een dagdeel" : "Onbekend"],["Middag","Middag"],["Avond","Avond"]],pick.session,sessionMarket) +
     select("Uitslag selectie",label("result"),[["open","Open"],["won","Gewonnen"],["lost","Verloren"]],pick.result) +
@@ -261,13 +278,13 @@ function formPick(pick,i,catalog) {
 function bindValues(form,ticket) {
   const values = new FormData(form);
   return {...ticket,date:values.get("date") || "",stake:values.get("stake") || "",gross:values.get("gross") || "",external:values.get("external") || "",
-    picks:ticket.picks.map((pick,i) => ({...pick,...Object.fromEntries(["detail","for","against","round","session","result","handicap","most180sPlayer"].map(field =>
+    picks:ticket.picks.map((pick,i) => ({...pick,...Object.fromEntries(["detail","for","against","round","session","result","handicap","most180sPlayer","line","setScore","statScope"].map(field =>
       [field,values.get("p"+i+"-"+field) || ""]))}))};
 }
 function normalizedTicket(ticket,catalog) {
   const stake = cents(ticket.stake), gross = cents(ticket.gross);
   if (stake === null || gross === null || gross < stake) throw new Error("Controleer de inleg en de mogelijke uitbetaling.");
-  return {...ticket,stake,gross,picks:ticket.picks.map(({source,handicap,most180sPlayer,...pick},index) => {
+  return {...ticket,stake,gross,picks:ticket.picks.map(({source,handicap,most180sPlayer,line,setScore,statScope,...pick},index) => {
     const market = catalog.markets.find(entry => entry.detail === pick.detail);
     if (!market) throw new Error("Kies een bestaand bettype bij selectie " + (index+1) + ".");
     const scope = market.scopes.length === 1 ? market.scopes[0] : pick.for || pick.against ? "match" : "session";
@@ -286,6 +303,22 @@ function normalizedTicket(ticket,catalog) {
       }
       return {...pick,type:market.type,scope,handicap:twice/2};
     }
+    if (lineMarkets.has(pick.detail)) {
+      const value = Number(String(line || "").trim().replace(",","."));
+      if (!String(line || "").trim() || !Number.isInteger(value * 2) || Math.abs(value) > 200 ||
+          (pick.detail !== "180's Match Bet Handicap" && value < 0)) {
+        throw new Error("Controleer de grens of handicap bij selectie " + (index+1) + ".");
+      }
+      if (countMarkets.has(pick.detail)) {
+        if (!["match","player"].includes(statScope)) throw new Error("Kies voor wie de 180’s tellen bij selectie " + (index+1) + ".");
+        return {...pick,type:market.type,scope,line:value,statScope};
+      }
+      return {...pick,type:market.type,scope,line:value};
+    }
+    if (pick.detail === scoreMarket) {
+      if (!/^(3-[0-2]|[0-2]-3)$/.test(setScore || "")) throw new Error("Kies de setstand bij selectie " + (index+1) + ".");
+      return {...pick,type:market.type,scope,setScore};
+    }
     return {...pick,type:market.type,scope};
   })};
 }
@@ -299,10 +332,11 @@ function exportFacts(online, table) {
   const decimal = value => value == null ? "" : (value/100).toFixed(2).replace(".",",");
   let sub = 105;
   const rows = table === "FactBets" ?
-    [["BetID","SubBetID","BetVoor","BetTegen","Datum","Dagdeel","Ronde","Type Bet Categorie","Type Bet Categorie Detail","BetWon","BetWonCategorie","SubBetWon"],
+    [["BetID","SubBetID","BetVoor","BetTegen","Datum","Dagdeel","Ronde","Type Bet Categorie","Type Bet Categorie Detail","BetWon","BetWonCategorie","SubBetWon","Grens","Sethandicap","Exacte setstand","Sessievoorspelling","Totaal voor"],
       ...online.tickets.flatMap(ticket => ticket.picks.map(pick =>
         [ticket.id,++sub,pick.for,pick.against,ticket.date,pick.session,pick.round,pick.type,pick.detail,flag(ticket.result),
-          ticket.picks.some(item => item.result === "open") ? "" : ticket.picks.filter(item => item.result === "won").length + "/" + ticket.picks.length,flag(pick.result)]))] :
+          ticket.picks.some(item => item.result === "open") ? "" : ticket.picks.filter(item => item.result === "won").length + "/" + ticket.picks.length,flag(pick.result),
+          String(pick.line ?? "").replace(".",","),pick.handicap,pick.setScore,pick.most180sPlayer,pick.statScope]))] :
     [["BetID","Inleg","Te winnen bedrag","Uitbetaald bedrag"],...online.tickets.map(ticket =>
       [ticket.id,decimal(ticket.stake),decimal(ticket.gross),decimal(ticket.payout)])];
   const quote = value => {
@@ -359,6 +393,13 @@ export function mountInput(root,catalog,onSaved,seed) {
         ' gooit de meeste 180’ers van de sessie</strong> <span class="fine">(ticket ' + safe(ticket.id) + ')</span></li>'));
     root.querySelector("[data-session-predictions]").innerHTML = predictions.length ?
       '<h3>Opgeslagen sessievoorspellingen</h3><ul>' + predictions.join("") + '</ul>' : "";
+    const details = (online?.tickets || []).slice().reverse().flatMap(ticket => ticket.picks
+      .filter(pick => pick.line != null || pick.setScore).map(pick => '<li>' + safe(pick.for) + ' – ' + safe(pick.against) +
+        ' · ' + safe(pick.detail) + ' <strong>' + safe(pick.setScore || String(pick.line).replace(".",",")) +
+        '</strong>' + (pick.statScope === "match" ? ' voor beide spelers samen' : pick.statScope === "player" ? ' voor ' + safe(pick.for) : '') +
+        ' <span class="fine">(ticket ' + safe(ticket.id) + ')</span></li>'));
+    if (details.length) root.querySelector("[data-session-predictions]").insertAdjacentHTML("beforeend",
+      '<h3>Opgeslagen grenzen en setstanden</h3><ul>' + details.join("") + '</ul>');
   }
   async function refreshEntry() {
     online = await readOnlineInput();

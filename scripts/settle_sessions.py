@@ -131,6 +131,21 @@ def match_outcome(pick, result):
         return all_conditions((comparison(high, other_high), most_180s))
     if detail == "180's Match Bet":
         return most_180s
+    line = pick.get("line")
+    if type(line) in (float, int) and math.isfinite(line):
+        if detail == "Totaal aantal sets over":
+            return comparison(player["sets"] + opponent["sets"], line)
+        first, second = player.get("180s"), opponent.get("180s")
+        stat_scope = pick.get("statScope")
+        total = first if stat_scope == "player" else first + second if (
+            stat_scope == "match" and first is not None and second is not None) else None
+        if detail == "Aantal 180's - Over":
+            return comparison(total, line)
+        if detail == "Aantal 180's - Under":
+            return comparison(line, total)
+        if first is not None and second is not None:
+            if detail == "180's Match Bet Handicap":
+                return comparison(first + line, second)
     if detail == "170 uitgooi in de partij":
         return at_least(high, 170) if high is None or high <= 170 else None
     if detail == "1 of meer uitgooi 100 of hoger":

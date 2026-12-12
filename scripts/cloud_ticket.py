@@ -81,6 +81,9 @@ def verify(current, ticket_id, source, check_results=False):
         for field in ("round", "session", "most180sPlayer"):
             if candidate.get(field) and key(existing.get(field)) != key(candidate[field]):
                 raise TicketError(f"Het teruggelezen ticket wijkt af in {field}.")
+        for field in ("line", "setScore", "statScope"):
+            if field in candidate and candidate[field] != existing.get(field):
+                raise TicketError(f"Het teruggelezen ticket wijkt af in {field}.")
         outcome = candidate.get("result", "open")
         if check_results and outcome != "open" and existing.get("result") != outcome:
             raise TicketError("Een opgegeven uitslag is niet bevestigd.")

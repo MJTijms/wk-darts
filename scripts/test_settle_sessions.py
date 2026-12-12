@@ -61,6 +61,13 @@ class SessionSettlementTests(unittest.TestCase):
         self.pick["detail"] = "180's Match Bet"
         self.assertIsNone(settlement.match_outcome(self.pick, result))
 
+    def test_under_distinguishes_match_total_from_player_total(self):
+        result = settlement.match_result(self.fixture, "2026-12-12", settlement.final_results(self.result))
+        pick = {**self.pick, "detail": "Aantal 180's - Under", "line": 7.5}
+        self.assertIsNone(settlement.match_outcome(pick, result))
+        self.assertFalse(settlement.match_outcome({**pick, "statScope": "match"}, result))
+        self.assertTrue(settlement.match_outcome({**pick, "statScope": "player"}, result))
+
     def test_checks_api_without_writing_already_processed_ticket(self):
         self.ticket["result"] = self.pick["result"] = "lost"
         with (patch.object(settlement, "state", return_value={"tickets": [self.ticket]}),
