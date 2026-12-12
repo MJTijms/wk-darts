@@ -2247,7 +2247,7 @@
     }
   },
   "status": {
-    "scores": "checked",
+    "scores": "last-known",
     "pool": "snapshot"
   },
   "analytics": {
