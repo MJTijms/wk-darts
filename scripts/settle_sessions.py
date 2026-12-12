@@ -194,7 +194,7 @@ def index_sessions(program, results, now):
     return sessions, fixtures
 
 
-def prepare(ticket, sessions, fixtures, review):
+def prepare(ticket, sessions, fixtures, review, pending=None):
     picks = []
     for position, pick in enumerate(ticket["picks"], 1):
         picks.append(dict(pick))
@@ -209,6 +209,8 @@ def prepare(ticket, sessions, fixtures, review):
             continue
         matches, complete, delayed = session
         if not complete or (not session_pick and opponents not in matches):
+            if pending is not None:
+                pending.add(session_id)
             if delayed:
                 review.append({"ticket": ticket["id"], "selectie": position, "reden": "sessiegegevens onvolledig"})
             continue
@@ -223,7 +225,7 @@ def prepare(ticket, sessions, fixtures, review):
 
 
 def run(now, mode):
-    report = {"editie": EDITION, "modus": mode, "apiGecontroleerd": False,
+    report = {"editie": EDITION, "modus": mode, "apiGecontroleerd": False, "sessiesInAfwachting": [],
               "bijgewerkt": [], "controle": [], "aandacht": []}
     if not START <= now < END:
         return report
@@ -239,8 +241,9 @@ def run(now, mode):
         if not check or check["id"] != ticket["id"]:
             raise TicketError("De voorbereidingscontrole herkende het bestaande ticket niet.")
         report["apiGecontroleerd"] = True
+    pending = set()
     for ticket in tickets:
-        candidate = prepare(ticket, sessions, fixtures, report["aandacht"])
+        candidate = prepare(ticket, sessions, fixtures, report["aandacht"], pending)
         if not candidate:
             continue
         try:
@@ -255,6 +258,7 @@ def run(now, mode):
                 report["controle"].append({"ticket": ticket["id"], "kanBijwerken": check["canUpdate"]})
         except TicketError:
             report["aandacht"].append({"ticket": ticket["id"], "reden": "servercontrole vereist"})
+    report["sessiesInAfwachting"] = [f"{date} {part}" for date, part in sorted(pending)]
     return report
 
 

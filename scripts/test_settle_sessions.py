@@ -48,7 +48,9 @@ class SessionSettlementTests(unittest.TestCase):
     def test_does_not_settle_incomplete_session(self):
         self.program["sessions"][0]["rounds"] = [[1, 2]]
         sessions, fixtures = settlement.index_sessions(self.program, settlement.final_results(self.result), self.now)
-        self.assertIsNone(settlement.prepare(self.ticket, sessions, fixtures, []))
+        pending = set()
+        self.assertIsNone(settlement.prepare(self.ticket, sessions, fixtures, [], pending))
+        self.assertEqual(pending, {("2026-12-12", "Middag")})
 
     def test_rejects_live_and_disagreeing_results(self):
         live = match(self.names, [0, 3], match_class="is-live")
