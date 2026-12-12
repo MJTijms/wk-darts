@@ -1,9 +1,11 @@
+import { balancePanels, currentEdition, mountBalanceCharts } from "./balance-chart.js";
+
 const nl = new Intl.NumberFormat("nl-NL");
-const euros = new Intl.NumberFormat("nl-NL", { style:"currency", currency:"EUR" });
 const dates = new Intl.DateTimeFormat("nl-NL", { day:"numeric", month:"short", timeZone:"UTC" });
 const compare = new Intl.Collator("nl-NL", { numeric:true });
 const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
 const scope = { edition:"all", session:"all", round:"all", type:"all", detail:"all", player:"all" };
+let chosenEdition;
 const fields = [["edition","Editie"], ["session","Dagdeel"], ["round","Ronde"], ["type","Type bet"], ["detail","Detailtype"], ["player","Speler"]];
 const subpages = [["statistieken","Saldo en dagresultaten"],["statistieken-type","Type bet"],["statistieken-speler","Spelers"]];
 let region = "all";
@@ -51,7 +53,7 @@ function field(key, label, options) {
 }
 function filters(editions) {
   const active = Object.values(editions).flatMap(value => value.tickets.flatMap(ticket => ticket.picks));
-  const options = { edition:Object.keys(editions).sort(compare.compare).reverse(),
+  const options = { edition:ordered([currentEdition,...Object.keys(editions)]).reverse(),
     player:ordered(active.flatMap(pick => [pick.for, pick.against])),
     detail:ordered(active.filter(pick => scope.type === "all" || pick.type === scope.type).map(pick => pick.detail)) };
   for (const key of ["session","round","type"]) options[key] = ordered(active.map(pick => pick[key]));
@@ -107,95 +109,6 @@ function daily(tickets) {
       '<span class="daily-stack"><span class="bar-won" style="--part:' + row.won / top + '"></span><span class="bar-lost" style="--part:' + row.lost / top +
       '"></span></span><span class="daily-label">' + esc(label(row)) + '</span></button>').join("") + '</div></div>' +
     '<p class="fine day-detail" role="status">' + (chosen ? esc(label(chosen) + ' · ' + figureLabel(chosen) + ' · ' + total(chosen) + ' tickets') : "Klik op een staaf om de aantallen van die dag te zien.") + '</p></section>';
-}
-
-function balancePanels(balances) {
-  const visible = scope.edition === "all" ? Object.keys(balances || {}).sort(compare.compare) : [scope.edition];
-  const available = visible.filter(edition => balances?.[edition]?.length);
-  return '<section class="card balance-card">' + heading("Saldoverloop", "Het saldo geldt voor de hele editie. De andere filters werken door in de bet- en spelersgrafieken.") +
-    (available.length ? available.map(edition => {
-      const points = balances[edition];
-      const historical = edition === "2025/26";
-      const hasStart = historical && points[0][0] === 0;
-      const formatLabel = value => historical ? (value === 0 ? "Beginsaldo" : "Ticket " + value) : dates.format(new Date(value));
-      const count = nl.format(points.length - Number(hasStart));
-      return '<div class="balance-series"><div class="block-head"><div><h3>' + edition + '</h3><p class="fine">' +
-        (historical ? (hasStart ? "Beginsaldo " + euros.format(points[0][1] / 100) + " · " : "") + count + " tickets in volgorde" :
-          "Beschikbaar saldo, met stortingen, inleg en uitbetalingen") +
-        '</p></div><strong class="balance-end">' + euros.format(points.at(-1)[1] / 100) + '</strong></div>' +
-        '<canvas class="balance-plot" data-balance="' + edition + '" aria-hidden="true"></canvas>' +
-        '<details class="balance-details"><summary>Bekijk saldowaarden</summary><table><thead><tr><th scope="col">' + (historical ? "Volgnr." : "Datum") +
-        '</th><th scope="col">Saldo</th></tr></thead><tbody>' +
-        points.map(([label, amount]) => '<tr><th scope="row">' + esc(formatLabel(label)) + '</th><td>' + euros.format(amount / 100) + '</td></tr>').join("") +
-        '</tbody></table></details></div>';
-    }).join("") : '<p class="fine">Voor de gekozen editie zijn nog geen saldogegevens beschikbaar.</p>') +
-    (balances && available.includes("2025/26") ? '<p class="fine">Het historische saldo is op ticketvolgorde vastgelegd. De betregistratie levert de datums voor het dagdiagram.</p>' : '') +
-    (scope.edition === "all" && balances && !available.includes("2026/27") ? '<p class="fine">2026/27 heeft nog geen saldogegevens.</p>' : '') + '</section>';
-}
-let resizeObserver;
-function drawBalances(root, balances) {
-  resizeObserver?.disconnect();
-  const charts = [...root.querySelectorAll("canvas[data-balance]")];
-  const eurosWhole = new Intl.NumberFormat("nl-NL", { style:"currency", currency:"EUR", maximumFractionDigits:0 });
-  function draw(canvas) {
-    const points = balances[canvas.dataset.balance];
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    if (!width || !height) return;
-    const scale = window.devicePixelRatio || 1;
-    canvas.width = width * scale;
-    canvas.height = height * scale;
-    const ctx = canvas.getContext("2d");
-    ctx.scale(scale,scale);
-    const amounts = points.map(([,value]) => value / 100);
-    const min = Math.min(0,...amounts);
-    const max = Math.max(min + 1,...amounts);
-    const span = max - min;
-    const left = width < 400 ? 72 : 80;
-    const right = width - 18;
-    const top = 13;
-    const bottom = height - 31;
-    const x = index => left + (right-left) * (points.length === 1 ? .5 : index / (points.length - 1));
-    const y = value => bottom - (bottom-top) * (value - min) / span;
-    ctx.font = "12px Segoe UI, sans-serif";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = "#52645a";
-    ctx.strokeStyle = "#dce1d7";
-    ctx.textAlign = "right";
-    for (let index = 0; index <= 4; index++) {
-      const value = min + span * index / 4;
-      ctx.fillText(eurosWhole.format(value),left-8,y(value));
-      ctx.beginPath();
-      ctx.moveTo(left,y(value));
-      ctx.lineTo(right,y(value));
-      ctx.stroke();
-    }
-    const labelIndex = [...new Set([0, ...[1,2,3,4].map(i => Math.round(i*(points.length-1)/4))])];
-    labelIndex.forEach((value,i) => {
-      if (width < 490 && i !== 0 && i !== labelIndex.length - 1) return;
-      ctx.textAlign = i === 0 ? "left" : i === labelIndex.length - 1 ? "right" : "center";
-      const label = points[value][0];
-      ctx.fillText(typeof label === "number" ? (label === 0 ? "Start" : "#" + label) : dates.format(new Date(label)),x(value),bottom+18);
-    });
-    ctx.beginPath();
-    for (const [index,value] of amounts.entries()) {
-      if (index === 0) ctx.moveTo(x(index),y(value));
-      else ctx.lineTo(x(index),y(value));
-    }
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = "#406750";
-    ctx.stroke();
-    ctx.fillStyle = "#406750";
-    ctx.beginPath();
-    ctx.arc(x(points.length-1),y(amounts.at(-1)),3.6,0,Math.PI*2);
-    ctx.fill();
-  }
-  if (!charts.length) return;
-  resizeObserver = new ResizeObserver(items => items.forEach(item => draw(item.target)));
-  charts.forEach(canvas => {
-    draw(canvas);
-    resizeObserver.observe(canvas);
-  });
 }
 
 function statRows(rows, attributes, { scale, resultLabels = ["goed", "fout"], showRate = false } = {}) {
@@ -310,6 +223,8 @@ function playersPanels(picks, players) {
 
 export function mountStatistics(root, analytics, balances, page) {
   const { editions = {}, players = {} } = analytics || {};
+  const defaultEdition = page === "statistieken" ? currentEdition : "all";
+  scope.edition = chosenEdition ?? defaultEdition;
   function display(focus = "") {
     const filterMarkup = filters(editions);
     const tickets = selectedTickets(editions);
@@ -317,10 +232,10 @@ export function mountStatistics(root, analytics, balances, page) {
     const menu = '<nav class="analytics-nav rounds" aria-label="Statistiekpagina’s">' + subpages.map(([key,label]) =>
       '<a href="#' + key + '"' + (page === key ? ' aria-current="page"' : '') + '>' + label + '</a>').join("") + '</nav>';
     const dashboards = page === "statistieken" ?
-      '<div class="analytics-stack">' + balancePanels(balances) + daily(tickets) + '</div>' :
+      '<div class="analytics-stack">' + balancePanels(balances,scope.edition) + daily(tickets) + '</div>' :
       page === "statistieken-type" ? typePanels(tickets,picks) : playersPanels(picks,players);
     root.innerHTML = menu + filterMarkup + kpis(tickets,picks,page) + dashboards;
-    drawBalances(root,balances);
+    mountBalanceCharts(root,balances);
     if (focus) root.querySelector(focus)?.focus({ preventScroll:true });
   }
   root.addEventListener("change", event => {
@@ -328,7 +243,10 @@ export function mountStatistics(root, analytics, balances, page) {
     if (!key) return;
     scope[key] = event.target.value;
     if (key === "type") scope.detail = "all";
-    if (key === "edition") inspectedDay = "";
+    if (key === "edition") {
+      chosenEdition = event.target.value;
+      inspectedDay = "";
+    }
     display("#" + event.target.id);
   });
   root.addEventListener("click", event => {
@@ -338,6 +256,8 @@ export function mountStatistics(root, analytics, balances, page) {
     const css = value => CSS.escape(value);
     if (button.hasAttribute("data-reset")) {
       for (const key of Object.keys(scope)) scope[key] = "all";
+      chosenEdition = undefined;
+      scope.edition = defaultEdition;
       region = "all";
       opponentOf = "";
       comboCount = 0;

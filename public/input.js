@@ -1,3 +1,5 @@
+import { currentEdition, onlineBalance } from "./balance-chart.js";
+
 const onlineBase = "https://dbdi-wk-darts-invoer.mark-tijms.chatgpt.site";
 const euro = new Intl.NumberFormat("nl-NL",{style:"currency",currency:"EUR"});
 const setHandicapMarket = "Wedstrijd met sethandicap";
@@ -31,7 +33,7 @@ export async function readOnlineInput() {
   return request("/api/state");
 }
 export function mergeOnlineInput(dashboard,online,localBalances) {
-  if (online?.edition !== "2026/27" || !Array.isArray(online.tickets) || !Array.isArray(online.deposits)) return localBalances;
+  if (online?.edition !== currentEdition || !Array.isArray(online.tickets) || !Array.isArray(online.deposits)) return localBalances;
   const totals = {tickets:online.tickets.length,selections:0,won:0,lost:0,open:0};
   const players = dashboard.analytics.players;
   const roster = new Map(Object.keys(players).map(name => [keyText(name),name]));
@@ -54,13 +56,7 @@ export function mergeOnlineInput(dashboard,online,localBalances) {
     })
   };
   dashboard.pool[online.edition] = totals;
-  const flows = new Map();
-  const add = (day,value) => flows.set(day,(flows.get(day) || 0) + value);
-  online.deposits.forEach(deposit => add(deposit.date,deposit.amount));
-  online.tickets.forEach(ticket => add(ticket.date,(ticket.payout || 0) - ticket.stake));
-  let subtotal = 0;
-  const series = [...flows].sort(([a],[b]) => a.localeCompare(b)).map(([day,amount]) => [day,subtotal += amount]);
-  return {...localBalances,[online.edition]:series};
+  return {...localBalances,[online.edition]:onlineBalance(online)};
 }
 
 function cents(value) {

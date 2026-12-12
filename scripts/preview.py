@@ -13,10 +13,24 @@ args = parser.parse_args()
 PUBLIC = Path(__file__).resolve().parents[1] / "public"
 page = (PUBLIC / "index.html").read_text(encoding="utf-8")
 css = (PUBLIC / "styles.css").read_text(encoding="utf-8")
-code = (PUBLIC / "app.js").read_text(encoding="utf-8")
-analytics = (PUBLIC / "statistics.js").read_text(encoding="utf-8").replace("export function mountStatistics", "function mountStatistics")
-input_code = (PUBLIC / "input.js").read_text(encoding="utf-8").replace("export ", "")
-code = analytics + "\n" + input_code + "\n" + "\n".join(line for line in code.splitlines() if not line.startswith("import "))
+
+
+def script_body(filename):
+    script = (PUBLIC / filename).read_text(encoding="utf-8")
+    return "\n".join(line.removeprefix("export ") for line in script.splitlines() if not line.startswith("import "))
+
+
+def inline_module(filename, exports):
+    names = ", ".join(exports)
+    return "const { " + names + " } = (() => {\n" + script_body(filename) + "\nreturn { " + names + " };\n})();"
+
+
+code = "\n\n".join([
+    inline_module("balance-chart.js", ["balancePanels", "currentEdition", "onlineBalance", "mountBalanceCharts", "unmountBalanceCharts"]),
+    inline_module("statistics.js", ["mountStatistics"]),
+    inline_module("input.js", ["mountInput", "readOnlineInput", "mergeOnlineInput"]),
+    script_body("app.js"),
+])
 snapshot = (PUBLIC / "data" / "dashboard.json").read_text(encoding="utf-8")
 snapshot = snapshot.replace("<", "\\u003c")
 balance_markup = ""

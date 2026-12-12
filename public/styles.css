@@ -135,11 +135,27 @@ select, input[type=search] { border-radius:8px; border:1px solid #cbd6ca; color:
 .analytics-stack, .analytics-split { display:grid; gap:15px; align-items:start }
 .analytics-stack { grid-template-columns:minmax(0,1fr) }
 .analytics-split { grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr) }
-.balance-series { border-top:1px solid var(--line); margin-top:7px; padding-top:12px }
-.balance-series h3 { margin:0 }
-.balance-series .fine { margin-top:2px }
-.balance-end { font-size:clamp(16px,3vw,24px); white-space:nowrap }
-.balance-plot { width:100%; height:clamp(170px,25vw,245px); display:block }
+.home-balance { margin-bottom:22px }
+.balance-series { margin-top:14px }
+.balance-series + .balance-series { border-top:1px solid var(--line); margin-top:22px; padding-top:16px }
+.balance-head { display:flex; justify-content:space-between; align-items:start; gap:12px }
+.balance-head h3 { margin:0; color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums }
+.balance-series .fine { margin-top:3px }
+.balance-current { margin:7px 0 0; font-size:13px }
+.balance-kpi { background:var(--soft); border-radius:11px; color:var(--muted); text-align:right; min-width:max-content; padding:9px 14px }
+.balance-kpi.gain { color:#286447; background:#dcecdf }
+.balance-kpi.loss { color:#983c30; background:#f3ded7 }
+.balance-kpi span { display:block; font-size:12px; font-weight:700 }
+.balance-kpi strong { display:block; font-size:clamp(19px,3vw,27px); line-height:1.2; font-variant-numeric:tabular-nums }
+.balance-plot { width:100%; height:clamp(190px,29vw,305px); display:block; margin-top:6px }
+.balance-foot, .balance-legend { display:flex; flex-wrap:wrap; align-items:baseline; gap:5px 14px }
+.balance-foot { justify-content:space-between }
+.balance-legend { color:var(--muted); font-size:12px }
+.balance-legend span::before { content:""; display:inline-block; width:12px; margin-right:5px; vertical-align:middle }
+.balance-legend span:not(.balance-guide)::before { border-radius:2px; height:7px }
+.balance-guide::before { border-top:2px dashed #5d675d }
+.balance-key-gain::before { background:#2d7253 }
+.balance-key-loss::before { background:#a54436 }
 .balance-details summary { cursor:pointer; font-size:13px; font-weight:700; color:#315649; margin:8px 0 }
 .balance-details table { max-width:440px }
 .daily-scroll { overflow-x:auto; padding-bottom:3px }

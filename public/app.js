@@ -1,5 +1,6 @@
 import { mountStatistics } from "./statistics.js";
 import { mountInput, readOnlineInput, mergeOnlineInput } from "./input.js";
+import { balancePanels, currentEdition, mountBalanceCharts, unmountBalanceCharts } from "./balance-chart.js";
 const names = ["Ronde 1", "Ronde 2", "Ronde 3", "Achtste finales", "Kwartfinales", "Halve finales", "Finale"];
 const view = document.querySelector("#view");
 const notice = document.querySelector("#notification");
@@ -56,6 +57,7 @@ function overview() {
     '<div class="hero-art"><img src="assets/hero.webp" alt="Cartoon van Dennis die zijn laatste pijl in de trippel 20 gooit" width="1440" height="960"></div></section>' +
     '<div class="stats" aria-label="Toernooicijfers">' + metric("◎", data.rounds[0].length * 2, "Spelers") + metric("▤", data.sessions.length, "Speelsessies") +
     metric("✓", results + " / " + data.rounds.flat().length, "Wedstrijden beslist") + '</div>' +
+    balancePanels(balances,currentEdition,{home:true}) +
     '<div class="grid"><section class="card"><div class="block-head"><h2>' + (upcoming.length ? "Eerstvolgende sessies" : "Laatste sessies met uitslagen") +
     '</h2><a class="more" href="#programma">Alle sessies →</a></div>' + (sessions.length ? sessions.map(session =>
       '<div class="line-item"><div><strong>' + shortDate.format(new Date(session.starts)) + '</strong><small>' + groupLabel(session) +
@@ -157,6 +159,7 @@ function render() {
     else link.removeAttribute("aria-current");
   }
   if (!data) return;
+  unmountBalanceCharts();
   document.title = ({ overzicht:"Overzicht", programma:"Speelprogramma", afvalschema:"Afvalschema", statistieken:"Saldo en dagresultaten",
     "statistieken-type":"Statistieken per bettype", "statistieken-speler":"Spelersstatistieken", invoer:"Invoer" }[route]) + " · DBDI WK Darts";
   if (route === "invoer") {
@@ -189,6 +192,7 @@ function render() {
     '<section class="page-heading"><p class="kicker">DBDI · WK Darts</p><h1>Statistieken</h1></section><div id="statistics-dashboard"></div>' :
     ({ overzicht:overview, programma:program, afvalschema:bracket }[route])();
   if (isStats) mountStatistics(view.querySelector("#statistics-dashboard"), data.analytics, balances, route);
+  if (route === "overzicht") mountBalanceCharts(view,balances);
   if (route === "programma") {
     document.querySelector("#schedule-round").value = scheduleRound;
     document.querySelector("#schedule-state").value = scheduleState;
