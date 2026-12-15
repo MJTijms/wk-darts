@@ -203,6 +203,13 @@ def update_scores(html, draw, previous=None, year=2026):
     if {pair_key(item["players"]) for item in records.get(1, [])} != set(map(pair_key, draw)):
         raise ValueError("Openingsronde komt niet overeen met de officiële loting")
     rounds = make_bracket(draw, records, sessions)
+    # A fixture-only snapshot can correct the calendar without erasing confirmed scores.
+    if previous and not any(m["winner"] for stage in rounds for m in stage):
+        opening = [m for slot in sessions if slot["rounds"] == [(1, 4)] for m in slot["matches"]]
+        if (len(opening) == len(draw) and {pair_key(m["players"]) for m in opening} == set(map(pair_key, draw))
+                and all(len(slot["matches"]) == 4 for slot in sessions if slot["rounds"] == [(1, 4)])
+                and [m["players"] for m in previous["rounds"][0]] == draw):
+            rounds = previous["rounds"]
     lookup = {pair_key(match["players"]): (i, match) for i, stage in enumerate(rounds, 1) for match in stage if all(match["players"])}
     seen = set()
     for session in sessions:

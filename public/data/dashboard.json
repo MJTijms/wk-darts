@@ -1556,6 +1556,53 @@
       "matches": [
         {
           "players": [
+            "Kim Huybrechts",
+            "Haruki Muramatsu"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Rob Cross",
+            "Derek Coulson"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Ross Smith",
+            "Rusty-Jake Rodriguez"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        },
+        {
+          "players": [
+            "Michael Smith",
+            "Brody Klinge"
+          ],
+          "score": null,
+          "round": 1,
+          "walkover": false
+        }
+      ]
+    },
+    {
+      "starts": "2026-12-15T12:30:00+00:00",
+      "rounds": [
+        [
+          1,
+          4
+        ]
+      ],
+      "matches": [
+        {
+          "players": [
             "Justin Hood",
             "Daniel Larsson"
           ],
@@ -1593,7 +1640,7 @@
       ]
     },
     {
-      "starts": "2026-12-15T12:30:00+00:00",
+      "starts": "2026-12-15T19:00:00+00:00",
       "rounds": [
         [
           1,
@@ -1640,7 +1687,7 @@
       ]
     },
     {
-      "starts": "2026-12-15T19:00:00+00:00",
+      "starts": "2026-12-16T12:30:00+00:00",
       "rounds": [
         [
           1,
@@ -1687,7 +1734,7 @@
       ]
     },
     {
-      "starts": "2026-12-16T12:30:00+00:00",
+      "starts": "2026-12-16T19:00:00+00:00",
       "rounds": [
         [
           1,
@@ -1734,7 +1781,7 @@
       ]
     },
     {
-      "starts": "2026-12-16T19:00:00+00:00",
+      "starts": "2026-12-17T12:30:00+00:00",
       "rounds": [
         [
           1,
@@ -1779,16 +1826,6 @@
           "walkover": false
         }
       ]
-    },
-    {
-      "starts": "2026-12-17T12:30:00+00:00",
-      "rounds": [
-        [
-          1,
-          4
-        ]
-      ],
-      "matches": []
     },
     {
       "starts": "2026-12-17T19:00:00+00:00",
