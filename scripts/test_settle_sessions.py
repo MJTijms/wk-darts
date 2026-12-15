@@ -18,6 +18,23 @@ def match(names, scores, stats=None, match_class="is-final", date="Sat 12 Dec"):
 
 
 class SessionSettlementTests(unittest.TestCase):
+    def test_session_minimum(self):
+        pick = {"detail":"Checkouts 100+ per wedstrijd", "line":2}
+        matches = {i: {"a":{"checkout_100_plus":1},"b":{"checkout_100_plus":1}} for i in range(4)}
+        self.assertIs(settlement.session_outcome(pick, matches), True)
+        self.assertIs(settlement.session_outcome(dict(pick, line=3), matches), False)
+        matches[3]["a"]["checkout_100_plus"] = 0
+        self.assertIs(settlement.session_outcome(pick, matches), False)
+        del matches[0]["a"]["checkout_100_plus"]
+        self.assertIsNone(settlement.session_outcome(pick, matches))
+
+    def test_exact_sets(self):
+        pick = {"detail":"Correct Score (Sets)", "for":"A", "against":"B", "setScore":"3-0"}
+        result = {"b":{"sets":0},"a":{"sets":3}}
+        self.assertIs(settlement.match_outcome(pick, result), True)
+        self.assertIs(settlement.match_outcome(dict(pick,setScore="3-1"), result), False)
+        self.assertIsNone(settlement.match_outcome(dict(pick,setScore=""), result))
+
     def setUp(self):
         self.names = ["Cameron Menzies", "Jack Drayton"]
         self.fixture = {"players": self.names, "round": 1, "score": None}

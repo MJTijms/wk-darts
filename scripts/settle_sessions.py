@@ -119,6 +119,13 @@ def match_outcome(pick, result):
     won = player["sets"] > opponent["sets"]
     high, other_high = player.get("high_checkout"), opponent.get("high_checkout")
     most_180s = comparison(player.get("180s"), opponent.get("180s"))
+    if detail == "Correct Score (Sets)":
+        score = pick.get("setScore") or ""
+        if None in (player.get("sets"), opponent.get("sets")) or not re.fullmatch(r"[0-7]-[0-7]", score):
+            return None
+        if max(map(int, score.split("-"))) != max(player["sets"], opponent["sets"]) or score[0] == score[2]:
+            return None
+        return score == f"{player['sets']}-{opponent['sets']}"
     if detail == "Wedstrijd zonder handicap":
         return won
     if detail == "Wedstrijd met sethandicap":
@@ -162,6 +169,18 @@ def match_outcome(pick, result):
 
 
 def session_outcome(pick, matches):
+    if pick["detail"] in ("Checkouts 100+ per wedstrijd", "3+ checkouts 100+ per wedstrijd"):
+        minimum = 3 if pick["detail"].startswith("3+") else pick.get("line")
+        if type(minimum) is not int or minimum < 1 or not matches:
+            return None
+        for match in matches.values():
+            if not match or len(match) != 2:
+                return None
+            counts = [stats.get("checkout_100_plus") for stats in match.values()]
+            if any(type(n) is not int or n < 0 for n in counts):
+                return None
+        return all(sum(stats["checkout_100_plus"] for stats in match.values()) >= minimum
+                   for match in matches.values())
     only_players = [stats for match in matches.values() for stats in match.values()]
     if pick["detail"] == "Aantal 180 op hele avond" and pick.get("most180sPlayer"):
         totals = {name: stat.get("180s") for match in matches.values() for name, stat in match.items()}

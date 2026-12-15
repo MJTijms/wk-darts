@@ -441,7 +441,7 @@
     },
     {
       "type": "Match Specials",
-      "detail": "3+ checkouts 100+ per wedstrijd",
+      "detail": "Checkouts 100+ per wedstrijd",
       "scopes": [
         "session"
       ]
@@ -529,6 +529,11 @@
       "scopes": [
         "match"
       ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "Correct Score (Sets)",
+      "scopes": ["match"]
     },
     {
       "type": "Match Specials",

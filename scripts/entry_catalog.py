@@ -47,6 +47,9 @@ def catalog(directory, draw):
             continue
         sides = (row["BetVoor"], row["BetTegen"])
         market_scopes[market].add("session" if session_player in sides else "match")
+    market_scopes.pop(("Match Specials", "3+ checkouts 100+ per wedstrijd"), None)
+    market_scopes[("Match Specials", "Checkouts 100+ per wedstrijd")].add("session")
+    market_scopes[("Match Specials", "Correct Score (Sets)")].add("match")
     if len(players) != 128 or not market_scopes:
         raise ValueError("De actuele loting of historische categorieën zijn onvolledig.")
     if len({detail for _, detail in market_scopes}) != len(market_scopes):
