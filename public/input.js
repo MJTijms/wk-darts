@@ -145,7 +145,7 @@ function parseBlock(lines,catalog) {
   const {players,fixtures} = catalog;
   const ticket = blankTicket();
   ticket.date = dateFromText(lines.join(" "));
-  const headers = lines.find(line => /\b(single|double|treble|combo|combi|accumulator)\b/i.test(line) && amounts(line).length);
+  const headers = lines.find(line => /\b(single|double|treble|\d{1,2}[- ]fold|combo|combi|accumulator)\b/i.test(line) && amounts(line).length);
   const range = amounts(headers || "");
   ticket.stake = range[0] || "";
   const gross = lines.find(line => /je maakt kans op|mogelijke uitbetaling/i.test(line));
@@ -207,7 +207,7 @@ function parseBlock(lines,catalog) {
       }
     }
   }
-  const expected = ({single:1,double:2,treble:3})[(headers || "").match(/\b(single|double|treble)\b/i)?.[1]?.toLowerCase()] || 1;
+  const expected = Math.min(20,Number(headers?.match(/\b(\d{1,2})[- ]fold/i)?.[1])) || ({single:1,double:2,treble:3})[(headers || "").match(/\b(single|double|treble)\b/i)?.[1]?.toLowerCase()] || 1;
   while (recognized.length < expected) recognized.push(blankPick());
   ticket.picks = recognized;
   return ticket;
@@ -215,7 +215,7 @@ function parseBlock(lines,catalog) {
 export function parseReceipt(text,catalog) {
   const lines = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
   const starts = lines.map((line,index) => ({line,index})).filter(({line}) =>
-    /\b(single|double|treble|combo|combi|accumulator)\b/i.test(line) && amounts(line).length);
+    /\b(single|double|treble|\d{1,2}[- ]fold|combo|combi|accumulator)\b/i.test(line) && amounts(line).length);
   if (starts.length <= 1) return [parseBlock(lines,catalog)];
   return starts.map(({index},position) => parseBlock(lines.slice(index,starts[position+1]?.index),catalog));
 }
