@@ -929,8 +929,11 @@
           "Rob Cross",
           "Ricardo Pietreczko"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Rob Cross",
         "walkover": false
       },
       {
@@ -1224,7 +1227,7 @@
         "number": 4,
         "players": [
           null,
-          null
+          "Rob Cross"
         ],
         "score": null,
         "winner": null,
@@ -2646,7 +2649,10 @@
             "Rob Cross",
             "Ricardo Pietreczko"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "winner": null,
           "walkover": false,
           "round": 2
