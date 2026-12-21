@@ -48,7 +48,7 @@ function poolPanel() {
 }
 function overview() {
   const now = new Date();
-  const upcoming = data.sessions.filter(session => new Date(session.starts) >= now);
+  const upcoming = data.sessions.filter(session => new Date(session.starts) >= now || (now-new Date(session.starts)<5*3600000 && session.matches.some(m=>!played(m))));
   const recent = [...data.sessions].reverse().filter(session => session.matches.some(played)).slice(0, 3);
   const sessions = (upcoming.length ? upcoming : recent).slice(0, 3);
   const results = data.rounds.flat().filter(match => match.winner).length;
@@ -78,7 +78,7 @@ function sessionCard(session) {
 function programResults() {
   const sessions = data.sessions.filter(session =>
     (scheduleRound === "all" || session.rounds.some(([round]) => round === Number(scheduleRound))) &&
-    (scheduleState === "all" || (scheduleState === "results" ? session.matches.some(played) : new Date(session.starts) >= new Date())));
+    (scheduleState === "all" || (scheduleState === "results" ? session.matches.some(played) : (new Date(session.starts) >= new Date() || session.matches.some(m=>!played(m)))));
   return sessions.length ? sessions.map(sessionCard).join("") : '<p class="card muted">Geen sessies voor deze selectie.</p>';
 }
 function program() {
@@ -228,6 +228,37 @@ async function syncOnline() {
   try { updateOnline(await readOnlineInput()); }
   catch { /* The public dashboard also works with the last exported data. */ }
 }
+const liveProgram = "https://dbdi-wk-darts-invoer.mark-tijms.chatgpt.site/api/program";
+const canUpdate = () => ["overzicht","programma","afvalschema"].includes(route);
+let refreshingScores;
+function preservesResults(before,after) {
+  return after.rounds?.length===7 && after.rounds.flat().length===127 && after.sessions?.length===before.sessions.length &&
+    before.rounds.every((round,i)=>round.every((m,j)=>!m.winner || m.winner===after.rounds[i]?.[j]?.winner));
+}
+async function syncProgram(interactive=false) {
+  if (!data || !cloudAvailable()) return;
+  if (refreshingScores) return refreshingScores;
+  refreshingScores=(async()=>{
+    try {
+      const response=await fetch(liveProgram,{cache:"no-store",signal:AbortSignal.timeout(10000)});
+      if(!response.ok) throw Error();
+      const next=await response.json();
+      if(!next.confirmed || !preservesResults(data,next)) throw Error();
+      const changed=JSON.stringify(data.rounds)!==JSON.stringify(next.rounds) ||
+        JSON.stringify(data.sessions)!==JSON.stringify(next.sessions);
+      data.rounds=next.rounds;
+      data.sessions=next.sessions;
+      data.status.scores=next.warnings.length?"incomplete":"checked";
+      if(changed && canUpdate()) render();
+      if(canUpdate()) message(next.warnings.length ? "Enkele uitslagen wachten op bevestiging." :
+        interactive ? "Uitslagen gecontroleerd om "+timeLabel.format(new Date(next.checkedAt))+"." : "");
+    } catch {
+      if(canUpdate()) message("Live uitslagen tijdelijk niet bereikbaar. De laatst bevestigde standen blijven zichtbaar.");
+    }
+  })().finally(()=>{refreshingScores=null});
+  return refreshingScores;
+}
+
 async function refresh(interactive = false) {
   refreshButton.disabled = true;
   try {
@@ -236,6 +267,10 @@ async function refresh(interactive = false) {
     if (response && !response.ok) throw new Error("Dashboardgegevens niet beschikbaar");
     const fresh = snapshot ? JSON.parse(snapshot.textContent) : await response.json();
     if (fresh.rounds?.length !== 7 || !fresh.sessions?.length || !fresh.pool) throw new Error("Dashboardgegevens onvolledig");
+    if(data && !preservesResults(data,fresh)) {
+      fresh.rounds=data.rounds;
+      fresh.sessions=data.sessions;
+    }
     data = fresh;
     const balanceSnapshot = document.querySelector("#balance-snapshot");
     if (balanceSnapshot) localBalances = JSON.parse(balanceSnapshot.textContent);
@@ -255,7 +290,8 @@ async function refresh(interactive = false) {
     if (data.status?.scores === "incomplete") status = "De uitslagen of het programma zijn nog onvolledig. Alleen bevestigde standen zijn verwerkt.";
     if (data.status?.scores === "last-known") status = "De uitslagenbron was niet bereikbaar of leverde onvolledige gegevens. Je ziet de laatst bevestigde gegevens.";
     if (data.status?.pool === "last-known") status += " De poulegegevens komen uit de laatst leesbare export.";
-    message(status.trim());
+    message(cloudAvailable() && canUpdate() ? '' : status.trim());
+    await syncProgram(interactive);
   } catch {
     if (!data) view.innerHTML = '<p class="card">Het dashboard kon de gegevens niet laden. Gebruik Verversen om opnieuw te proberen.</p>';
     else message("Verversen is niet gelukt. Je ziet de laatst geladen gegevens.");
@@ -291,7 +327,12 @@ document.addEventListener("click", event => {
 });
 window.addEventListener("hashchange", render);
 refreshButton.addEventListener("click", () => refresh(true));
-setInterval(() => { if (!document.hidden && !refreshButton.disabled && ["overzicht","programma","afvalschema"].includes(route)) void refresh(); },300000);
+function refreshVisible() {
+  if(!document.hidden && !refreshButton.disabled && canUpdate()) void syncProgram();
+}
+setInterval(refreshVisible,60000);
+document.addEventListener("visibilitychange",refreshVisible);
+window.addEventListener("hashchange",refreshVisible);
 if (cloudAvailable()) setInterval(() => { if (!document.hidden) void syncOnline(); },30000);
 render();
 refresh();
