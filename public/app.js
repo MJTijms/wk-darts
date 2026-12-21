@@ -76,9 +76,12 @@ function sessionCard(session) {
     (resultCount ? '<p class="fine">' + resultCount + ' ' + (resultCount === 1 ? 'uitslag' : 'uitslagen') + '</p>' : '') + '</div></article>';
 }
 function programResults() {
-  const sessions = data.sessions.filter(session =>
-    (scheduleRound === "all" || session.rounds.some(([round]) => round === Number(scheduleRound))) &&
-    (scheduleState === "all" || (scheduleState === "results" ? session.matches.some(played) : (new Date(session.starts) >= new Date() || session.matches.some(m=>!played(m)))));
+  const sessions = data.sessions.filter(session => {
+    if (scheduleRound !== "all" && !session.rounds.some(([round]) => round === Number(scheduleRound))) return false;
+    if (scheduleState === "all") return true;
+    if (scheduleState === "results") return session.matches.some(played);
+    return new Date(session.starts) >= new Date() || session.matches.some(m => !played(m));
+  });
   return sessions.length ? sessions.map(sessionCard).join("") : '<p class="card muted">Geen sessies voor deze selectie.</p>';
 }
 function program() {
