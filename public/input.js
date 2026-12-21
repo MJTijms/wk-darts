@@ -61,7 +61,7 @@ export function mergeOnlineInput(dashboard,online,localBalances) {
         }
         return adjusted;
       });
-      return {date:ticket.date,result:ticket.result,picks};
+      return {depositId:ticket.depositId,date:ticket.date,result:ticket.result,picks};
     })
   };
   dashboard.pool[online.edition] = totals;
@@ -129,7 +129,7 @@ function classify(selection,market,catalog) {
     [/180.*(?:elke set|iedere set)|(?:elke set|iedere set).*180/, both ? "Beide spelers min. 1 180'er in elke set" : "Min. 1 180'er in elke set"],
     [/set 2.*correct score|correct score.*set 2/, "Set 2 Correct Score"],
     [/correct score.*sets/, matchScore],
-    [/totaal aantal sets|total sets/, /^over\b|meer dan/.test(text) ? "Totaal aantal sets over" : ""],
+    [/totaal aantal sets|aantal sets.*over|total sets/, /^over\b|meer dan/.test(text) ? "Totaal aantal sets over" : ""],
     [/180.*(?:over\/under|aantal|total)|(?:aantal|total).*180/, /^under\b|minder dan/.test(text) ? "Aantal 180's - Under" : /^over\b|meer dan/.test(text) ? "Aantal 180's - Over" : ""],
     [/180.*match bet|meeste 180/, "180's Match Bet"],
     [/\b120\b.*(?:of hoger|\+)|uitgooi.*\b120\b/, both ? "Beide spelers min. 1 uitgooi van 120 of hoger" : ""],
@@ -161,8 +161,9 @@ function parseBlock(lines,catalog) {
     const pick = blankPick();
     const chosen = mentionedPlayer(selection,pair) || mentionedPlayer(market,pair);
     const isWinner = /^(wedstrijd|winnaar(?: - vroege uitbetaling)?)$/i.test(market) && !!chosen;
-    pick.detail = isWinner ? "Wedstrijd zonder handicap" : classify(selection,market,catalog);
-    if (catalog.markets.find(entry => entry.detail === pick.detail)?.scopes.includes("session")) pick.detail = "";
+    pick.detail = /^\d+\+ checkouts? van 100/i.test(selection) ? checkoutMarket : isWinner ? "Wedstrijd zonder handicap" : classify(selection,market,catalog);
+    if (pick.detail===checkoutMarket) {pick.checkoutScope="match";pick.line=selection.match(/(\d+)\+.*checkout/i)?.[1]||"";}
+    else if (catalog.markets.find(entry => entry.detail === pick.detail)?.scopes.includes("session")) pick.detail = "";
     if (pick.detail === setHandicapMarket) {
       pick.handicap = (market + " " + selection).match(/[+\-−]\s*\d+[.,]5\b/)?.[0].replace(/[−\s]/g,character => character === "−" ? "-" : "") || "";
     }
@@ -250,11 +251,11 @@ function select(label,name,items,current,required=false) {
 function formPick(pick,i,catalog) {
   const label = name => "p" + i + "-" + name;
   const market = catalog.markets.find(entry => entry.detail === pick.detail);
-  const sessionMarket = market?.scopes.length === 1 && market.scopes[0] === "session";
+  const sessionMarket = pick.detail === checkoutMarket ? pick.checkoutScope !== "match" : market?.scopes.length === 1 && market.scopes[0] === "session";
   const types = ["Wedstrijd","Match Specials"];
   const scopes = [["match","Bij een wedstrijd"],["session","Over een hele sessie"]];
   const categories = types.map(type => scopes.map(([key,caption]) => {
-    const options = catalog.markets.filter(entry => entry.type === type && entry.scopes.includes(key));
+    const options = catalog.markets.filter(entry => entry.type === type && entry.scopes.includes(key) && (entry.detail!==checkoutMarket || key==="session"));
     return options.length ? '<optgroup label="' + safe(type + (type === "Match Specials" ? " · " + caption : "")) + '">' +
       options.map(entry => option(entry.detail,entry.detail,pick.detail)).join("") + '</optgroup>' : "";
   }).join("")).join("");
@@ -267,7 +268,7 @@ function formPick(pick,i,catalog) {
     select("Ingezet tegen (tegenstander)",label("against"),choose(availableOpponents),pick.against,true);
   return '<fieldset class="receipt-pick"><legend>Selectie ' + (i+1) + '</legend><div class="entry-fields">' +
     '<label class="entry-category">Bettype<select name="' + label("detail") + '" required>' +
-    option("","Kies een bestaand bettype",pick.detail) + categories + '</select></label>' + playerFields +
+    option("","Kies een bestaand bettype",pick.detail) + categories + '</select></label>' + (pick.detail===checkoutMarket ? select("Checkouts tellen",label("checkoutScope"),[["session","Elke wedstrijd van de sessie"],["match","Eén wedstrijd"]],pick.checkoutScope||"session",true):"") + playerFields +
     (pick.detail === checkoutMarket ? input("Minimum 100+ per wedstrijd",label("line"),pick.line ?? "",'required inputmode="numeric"') : "") +
     (pick.detail === session180Market ? select("Speler met meeste 180’ers",label("most180sPlayer"),
       [["","Geen speler gekozen"],...catalog.players.filter(name => name !== catalog.sessionPlayer).map(name => [name,name])],pick.most180sPlayer) : "") +
@@ -286,7 +287,7 @@ function formPick(pick,i,catalog) {
 function bindValues(form,ticket) {
   const values = new FormData(form);
   return {...ticket,date:values.get("date") || "",stake:values.get("stake") || "",gross:values.get("gross") || "",external:values.get("external") || "",
-    picks:ticket.picks.map((pick,i) => ({...pick,...Object.fromEntries(["detail","for","against","round","session","result","handicap","most180sPlayer","line","setScore","statScope"].map(field =>
+    picks:ticket.picks.map((pick,i) => ({...pick,...Object.fromEntries(["detail","checkoutScope","for","against","round","session","result","handicap","most180sPlayer","line","setScore","statScope"].map(field =>
       [field,values.get("p"+i+"-"+field) || ""]))}))};
 }
 function normalizedTicket(ticket,catalog) {
@@ -295,7 +296,7 @@ function normalizedTicket(ticket,catalog) {
   return {...ticket,stake,gross,picks:ticket.picks.map(({source,handicap,most180sPlayer,line,setScore,statScope,...pick},index) => {
     const market = catalog.markets.find(entry => entry.detail === pick.detail);
     if (!market) throw new Error("Kies een bestaand bettype bij selectie " + (index+1) + ".");
-    const scope = market.scopes.length === 1 ? market.scopes[0] : pick.for || pick.against ? "match" : "session";
+    const scope = pick.detail===checkoutMarket ? pick.checkoutScope || "session" : market.scopes.length === 1 ? market.scopes[0] : pick.for || pick.against ? "match" : "session";
     if (scope === "session") {
       if (!pick.session) throw new Error("Kies het dagdeel bij selectie " + (index+1) + ".");
       if (pick.detail === checkoutMarket && (!Number.isSafeInteger(Number(line)) || Number(line)<1)) throw new Error("Vul het minimum per wedstrijd in.");
@@ -306,6 +307,7 @@ function normalizedTicket(ticket,catalog) {
     if (pick.for === pick.against || !catalog.players.includes(pick.for) || !catalog.players.includes(pick.against)) {
       throw new Error("Kies twee verschillende spelers uit de lijst bij selectie " + (index+1) + ".");
     }
+    if (pick.detail===checkoutMarket) { if(!Number.isSafeInteger(Number(line))||Number(line)<1) throw new Error("Vul het minimum per wedstrijd in."); return {...pick,type:market.type,scope,line:Number(line)}; }
     if (pick.detail === setHandicapMarket) {
       const twice = Number(String(handicap || "").trim().replace(",",".")) * 2;
       if (!Number.isInteger(twice) || Math.abs(twice) > 13 || twice % 2 === 0) {
@@ -341,14 +343,13 @@ function exportFacts(online, table) {
   const flag = status => ({won:"Ja",lost:"Nee"})[status] || "";
   const decimal = value => value == null ? "" : (value/100).toFixed(2).replace(".",",");
   let sub = 105;
-  const rows = table === "FactBets" ?
+  const rows = table === "FactDeposits" ? [["DepositID","Editie","PotNumber","Datum","ParticipantCount","Bedrag","Inleg p.p."],...online.deposits.map(d=>[d.id,online.edition,d.potNumber,d.date,d.participantCount,decimal(d.amount),decimal(d.amount/d.participantCount)])] : table === "FactBets" ?
     [["BetID","SubBetID","BetVoor","BetTegen","Datum","Dagdeel","Ronde","Type Bet Categorie","Type Bet Categorie Detail","BetWon","BetWonCategorie","SubBetWon","Grens","Sethandicap","Exacte setstand","Sessievoorspelling","Totaal voor"],
       ...online.tickets.flatMap(ticket => ticket.picks.map(pick =>
         [ticket.id,++sub,pick.for,pick.against,ticket.date,pick.session,pick.round,pick.type,pick.detail,flag(ticket.result),
           ticket.picks.some(item => item.result === "open") ? "" : ticket.picks.filter(item => item.result === "won").length + "/" + ticket.picks.length,flag(pick.result),
-          String(pick.line ?? "").replace(".",","),pick.handicap,pick.setScore,pick.most180sPlayer,pick.statScope]))] :
-    [["BetID","Inleg","Te winnen bedrag","Uitbetaald bedrag"],...online.tickets.map(ticket =>
-      [ticket.id,decimal(ticket.stake),decimal(ticket.gross),decimal(ticket.payout)])];
+          String(pick.line ?? "").replace(".",","),pick.handicap,pick.setScore,pick.most180sPlayer || pick.selectedPlayers?.join(", "),pick.statScope]))] :
+    [["BetID","Inleg","Te winnen bedrag","Uitbetaald bedrag","DepositID","Datum","Deelnemers","Inzet p.p.","Uitbetaald p.p."],...online.tickets.map(ticket => { const count=online.deposits.find(d=>d.id===ticket.depositId).participantCount; return [ticket.id,decimal(ticket.stake),decimal(ticket.gross),decimal(ticket.payout),ticket.depositId,ticket.date,count,decimal(ticket.stake/count),ticket.payout==null?"":decimal(ticket.payout/count)]})];
   const quote = value => {
     let text = String(value ?? "");
     if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
@@ -374,8 +375,8 @@ export function mountInput(root,catalog,onSaved,seed) {
     '<div class="entry-metrics" aria-label="Saldo">' + totalsMarkup(online) + '</div>' +
     '<p class="fine">Registreer het geld dat de groep inlegt. Een storting werkt het beschikbare saldo bij.</p>' +
     '<form id="entry-deposit" class="entry-fields">' + input("Datum","date",amsterdamDay(),'type="date" required') +
-    input("Bedrag (€)","amount","",'inputmode="decimal" required placeholder="0,00"') +
-    '<button type="submit" class="entry-primary">Storting vastleggen</button></form><p data-deposit-notice class="entry-notice" role="status"></p>' +
+    input("Aantal deelnemers","participantCount","","type=number min=1 step=1 required") + input("Totale inleg (€)","amount","",'inputmode="decimal" required placeholder="0,00"') +
+    '<button type="submit" class="entry-primary">Nieuwe pot starten</button></form><p data-deposit-notice class="entry-notice" role="status"></p>' +
     '<div data-deposits></div></section><section class="card entry-code">' + input("Groepscode","entry-group",codeMemo,
     'type="password" id="entry-group" autocomplete="off" placeholder="Vul de code van de groep in"') + '</section>' +
     '<section class="card"><h2>Screenshot toevoegen</h2><p class="fine">Selecteer screenshots van geplaatste tickets. Controleer de uitgelezen gegevens vóór opslag.</p>' +
@@ -383,7 +384,7 @@ export function mountInput(root,catalog,onSaved,seed) {
     '<button type="button" class="text-button" id="entry-manual">Ticket handmatig invoeren</button></div>' +
     '<p class="entry-notice" data-receipt-notice role="status"></p><div id="entry-review"></div><div class="entry-actions" data-facts hidden>' +
     '<button class="text-button" type="button" data-export="FactBets">FactBets exporteren</button>' +
-    '<button class="text-button" type="button" data-export="FactSaldo">FactSaldo exporteren</button></div>' +
+    '<button class="text-button" type="button" data-export="FactSaldo">FactSaldo exporteren</button><button type="button" class="text-button" data-export="FactDeposits">FactDeposits exporteren</button></div>' +
     '<div data-session-predictions></div></section></div>';
   const review = root.querySelector("#entry-review");
   const receiptNotice = root.querySelector("[data-receipt-notice]");
@@ -397,10 +398,10 @@ export function mountInput(root,catalog,onSaved,seed) {
     const latest = online?.deposits?.slice(-5).reverse() || [];
     root.querySelector("[data-deposits]").innerHTML = latest.length ? '<h3>Laatste stortingen</h3><ul class="entry-deposits">' +
       latest.map(item => '<li><time datetime="' + safe(item.date) + '">' + safe(item.date.split("-").reverse().join("-")) +
-      '</time><strong>' + cash(item.amount) + '</strong></li>').join("") + '</ul>' : "";
+      '</time> Pot ' + item.potNumber + ' · ' + item.participantCount + ' deelnemers · ' + cash(item.amount/item.participantCount) + ' p.p.<strong>' + cash(item.amount) + '</strong></li>').join("") + '</ul>' : "";
     const predictions = (online?.tickets || []).slice().reverse().flatMap(ticket => ticket.picks
-      .filter(pick => pick.most180sPlayer).map(pick => '<li><strong>' + safe(pick.most180sPlayer) +
-        ' gooit de meeste 180’ers van de sessie</strong> <span class="fine">(ticket ' + safe(ticket.id) + ')</span></li>'));
+      .filter(pick => pick.most180sPlayer || pick.selectedPlayers).map(pick => '<li><strong>' + safe(pick.most180sPlayer || pick.selectedPlayers.join(", ")) +
+        (pick.selectedPlayers?' · ieder minimaal één 100+ finish':' gooit de meeste 180’ers van de sessie') + '</strong> <span class="fine">(ticket ' + safe(ticket.id) + ')</span></li>'));
     root.querySelector("[data-session-predictions]").innerHTML = predictions.length ?
       '<h3>Opgeslagen sessievoorspellingen</h3><ul>' + predictions.join("") + '</ul>' : "";
     const details = (online?.tickets || []).slice().reverse().flatMap(ticket => ticket.picks
@@ -501,7 +502,7 @@ export function mountInput(root,catalog,onSaved,seed) {
       void extract([...files.files]);
       return;
     }
-    const changed = event.target.name?.match(/^p(\d+)-(detail|for|round)$/);
+    const changed = event.target.name?.match(/^p(\d+)-(detail|for|round|checkoutScope)$/);
     if (!changed) return;
     const [field,index,key] = changed;
     const current = queue[active];
@@ -534,7 +535,7 @@ export function mountInput(root,catalog,onSaved,seed) {
         const amount = cents(data.get("amount"));
         if (amount === null) throw new Error("Vul een geldig stortingsbedrag in.");
         depositId ||= crypto.randomUUID();
-        await request("/api/deposits",{id:depositId,date:data.get("date"),amount});
+        await request("/api/deposits",{id:depositId,date:data.get("date"),amount,participantCount:Number(data.get("participantCount"))});
         depositId = "";
         form.elements.amount.value = "";
         say(notice,"Storting vastgelegd.","success");

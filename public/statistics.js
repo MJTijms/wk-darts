@@ -1,4 +1,4 @@
-import { balancePanels, currentEdition, mountBalanceCharts } from "./balance-chart.js";
+import { onlineBalance, balancePanels, currentEdition, mountBalanceCharts } from "./balance-chart.js";
 
 const nl = new Intl.NumberFormat("nl-NL");
 const dates = new Intl.DateTimeFormat("nl-NL", { day:"numeric", month:"short", timeZone:"UTC" });
@@ -225,22 +225,29 @@ export function mountStatistics(root, analytics, balances, page) {
   const { editions = {}, players = {} } = analytics || {};
   const defaultEdition = page === "statistieken" ? currentEdition : "all";
   scope.edition = chosenEdition ?? defaultEdition;
+  let pot="all";
   function display(focus = "") {
     const filterMarkup = filters(editions);
-    const tickets = selectedTickets(editions);
+    const online = page==="statistieken" && scope.edition===currentEdition && balances[currentEdition]?.online;
+    const deposit = online && online.deposits.find(d=>String(d.potNumber)===pot);
+    const visible = deposit ? {...balances,[currentEdition]:onlineBalance(online,false,pot)} : balances;
+    const pots = online ? '<label class="filter-field">Speelpot<select id="filter-pot" data-filter="pot"><option value="all">Alle potten</option>'+online.deposits.map(d=>'<option value="'+d.potNumber+'" '+(deposit===d?'selected':'')+'>Pot '+d.potNumber+' · '+d.participantCount+' deelnemers</option>').join("")+'</select></label>' : "";
+    const tickets = selectedTickets(editions).filter(t=>!deposit || t.depositId===deposit.id);
     const picks = tickets.flatMap(ticket => ticket.picks);
     const menu = '<nav class="analytics-nav rounds" aria-label="Statistiekpagina’s">' + subpages.map(([key,label]) =>
       '<a href="#' + key + '"' + (page === key ? ' aria-current="page"' : '') + '>' + label + '</a>').join("") + '</nav>';
     const dashboards = page === "statistieken" ?
-      '<div class="analytics-stack">' + balancePanels(balances,scope.edition) + daily(tickets) + '</div>' :
+      '<div class="analytics-stack">' + balancePanels(visible,scope.edition) + daily(tickets) + '</div>' :
       page === "statistieken-type" ? typePanels(tickets,picks) : playersPanels(picks,players);
-    root.innerHTML = menu + filterMarkup + kpis(tickets,picks,page) + dashboards;
-    mountBalanceCharts(root,balances);
+    root.innerHTML = menu + filterMarkup + pots + kpis(tickets,picks,page) + dashboards;
+    mountBalanceCharts(root,visible);
     if (focus) root.querySelector(focus)?.focus({ preventScroll:true });
   }
   root.addEventListener("change", event => {
     const key = event.target.dataset.filter;
     if (!key) return;
+    if(key==="pot"){pot=event.target.value;display("#filter-pot");return;}
+    if(key==="edition") pot="all";
     scope[key] = event.target.value;
     if (key === "type") scope.detail = "all";
     if (key === "edition") {
@@ -256,7 +263,7 @@ export function mountStatistics(root, analytics, balances, page) {
     const css = value => CSS.escape(value);
     if (button.hasAttribute("data-reset")) {
       for (const key of Object.keys(scope)) scope[key] = "all";
-      chosenEdition = undefined;
+      pot="all"; chosenEdition = undefined;
       scope.edition = defaultEdition;
       region = "all";
       opponentOf = "";

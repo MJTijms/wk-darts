@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from functools import partial
 from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -24,7 +24,8 @@ ROUND_HEADINGS = {
     "round one": 1, "round two": 2, "round three": 3, "round four": 4,
     "quarter-finals": 5, "semi-finals": 6, "final": 7, "finals": 7,
 }
-WINNING_SETS = [3, 3, 4, 4, 5, 6, 7]
+import dartscores
+from dartscores import WINNING_SETS
 DATE = re.compile(r"^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+(December|January)\s+(\d{1,2})", re.I)
 SESSION = re.compile(r"^(Afternoon|Evening) Session\s*\(([^)]+)\)", re.I)
 SCORE = re.compile(r"^(.+?)\s+(\d)\s*[-–—]\s*(\d)\s+(.+)$")
@@ -202,6 +203,18 @@ def update_scores(html, draw, previous=None, year=2026):
     records = read_article(html, sessions)
     if {pair_key(item["players"]) for item in records.get(1, [])} != set(map(pair_key, draw)):
         raise ValueError("Openingsronde komt niet overeen met de officiële loting")
+    # Repeated schedule listings without scores must not erase confirmed matches.
+    for n, items in records.items():
+        by_pair = {}
+        for m in items:
+            k = pair_key(m["players"])
+            old = by_pair.get(k)
+            if old and (old["score"] or old.get("walkover")):
+                if (m["score"] or m.get("walkover")) and old != m:
+                    raise ValueError("Tegenstrijdige standen")
+                continue
+            by_pair[k] = m
+        records[n] = list(by_pair.values())
     rounds = make_bracket(draw, records, sessions)
     # A fixture-only snapshot can correct the calendar without erasing confirmed scores.
     if previous and not any(m["winner"] for stage in rounds for m in stage):
@@ -338,6 +351,54 @@ def save(data, path):
     temp.write_text(contents, encoding="utf-8")
     temp.replace(path)
 
+def merge_finals(data, draw, results, now):
+    """Match both players and the scheduled day. Preserve the draw's display names."""
+    records = defaultdict(list)
+    for n, stage in enumerate(data["rounds"], 1):
+        for m in stage:
+            if m["winner"]:
+                records[n].append(dict(m, walkover=m["winner"] if m.get("walkover") else None))
+    used = set()
+    warnings = []
+    # Alexandra Palace programme 2026/27. Bracket positions keep DimPlayers spelling.
+    round_two = iter([(3,14,6,2),(4,5,1,12),(10,16,11,8),(15,13,9,7),
+                      (18,22,19,23),(24,20,17,21),(26,30,25,28),(31,27,29,32)])
+    for slot in data["sessions"]:
+        if [tuple(r) for r in slot["rounds"]] == [(2,4)]:
+            positions = next(round_two)
+            if not slot["matches"]:
+                bracket = make_bracket(draw, records, data["sessions"])[1]
+                if all(all(bracket[i-1]["players"]) for i in positions):
+                    slot["matches"] = [dict(bracket[i-1], **{"round":2}) for i in positions]
+        start = datetime.fromisoformat(slot["starts"])
+        day = start.date().isoformat()
+        for m in slot["matches"]:
+            idx = (day, dartscores.pair(m["players"]))
+            if idx not in results or m.get("walkover"):
+                continue
+            final = dartscores.match_result(m, day, results)
+            if final is None:
+                continue
+            used.add(idx)
+            if not m.get("score"):
+                m["score"] = [final[dartscores.key(name)]["sets"] for name in m["players"]]
+                records[m["round"]].append(m)
+        expected = sum(count for _, count in slot["rounds"])
+        decided = sum(bool(m.get("score") or m.get("walkover")) for m in slot["matches"])
+        if now >= start + timedelta(hours=5) and decided < expected:
+            warnings.append(f"{start.isoformat()} {decided}/{expected} beslist")
+    if len(used) < len(results):
+        warnings.append(f"{len(results)-len(used)} ongekoppelde of tegenstrijdige uitslagen")
+    if not results:
+        warnings.append("Geen definitieve DartScores-gegevens")
+    updated = make_bracket(draw, records, data["sessions"])
+    for before, after in zip(data["rounds"], updated):
+        if any(m["winner"] and m["winner"] != new["winner"] for m, new in zip(before, after)):
+            raise ValueError("Bevestigde winnaar zou wijzigen")
+    data["rounds"] = updated
+    return warnings
+
+
 def load_dashboard(workbook=None, local_html=None, no_network=False):
     draw = read_json(ROOT / "scripts" / "draw.json")
     cached = read_json(OUT) if OUT.exists() else None
@@ -351,6 +412,20 @@ def load_dashboard(workbook=None, local_html=None, no_network=False):
         except (OSError, ValueError) as error:
             print(f"Uitslagenbron: {error}", flush=True)
             data["status"]["scores"] = "last-known"
+    if not no_network and not local_html:
+        import copy
+        candidate = copy.deepcopy(data)
+        try:
+            finals = dartscores.final_results(dartscores.fetch(dartscores.EVENT))
+            alerts = merge_finals(candidate, draw, finals, datetime.now(timezone.utc))
+            data = candidate
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            alerts = [f"DartScores niet bijgewerkt: {error}"]
+        if data["status"]["scores"] == "last-known":
+            alerts.append("Controleer de bron voor het programma")
+        for alert in alerts:
+            print(f"::warning::{alert}")
+        data["status"]["scores"] = "incomplete" if alerts else "checked"
     if workbook:
         try:
             data["pool"], data["analytics"] = pool_summary(workbook)

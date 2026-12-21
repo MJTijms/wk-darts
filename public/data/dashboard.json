@@ -20,8 +20,11 @@
           "Maik Kuivenhoven",
           "Adam Sevada"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          2,
+          3
+        ],
+        "winner": "Adam Sevada",
         "walkover": false
       },
       {
@@ -43,8 +46,11 @@
           "Scott Williams",
           "Jeffrey de Zwaan"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Scott Williams",
         "walkover": false
       },
       {
@@ -53,8 +59,11 @@
           "Chris Dobey",
           "Cor Dekker"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          2,
+          3
+        ],
+        "winner": "Cor Dekker",
         "walkover": false
       },
       {
@@ -63,8 +72,11 @@
           "Ian White",
           "Kam Weng Cheng"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Ian White",
         "walkover": false
       },
       {
@@ -73,8 +85,11 @@
           "Kevin Doets",
           "Dawid Herberg"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Kevin Doets",
         "walkover": false
       },
       {
@@ -83,8 +98,11 @@
           "Connor Scutt",
           "Carl Wilson"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          1
+        ],
+        "winner": "Connor Scutt",
         "walkover": false
       },
       {
@@ -93,8 +111,11 @@
           "James Wade",
           "Beau Greaves"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          0,
+          3
+        ],
+        "winner": "Beau Greaves",
         "walkover": false
       },
       {
@@ -103,8 +124,11 @@
           "Gabriel Clemens",
           "Mal Cuming"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          2
+        ],
+        "winner": "Gabriel Clemens",
         "walkover": false
       },
       {
@@ -113,8 +137,11 @@
           "Cameron Menzies",
           "Jack Drayton"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          0,
+          3
+        ],
+        "winner": "Jack Drayton",
         "walkover": false
       },
       {
@@ -136,8 +163,11 @@
           "Nathan Aspinall",
           "Jimmy van Schie"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          1
+        ],
+        "winner": "Nathan Aspinall",
         "walkover": false
       },
       {
@@ -146,8 +176,11 @@
           "Callan Rydz",
           "Kaya Baysal"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Callan Rydz",
         "walkover": false
       },
       {
@@ -156,8 +189,11 @@
           "Rob Cross",
           "Derek Coulson"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Rob Cross",
         "walkover": false
       },
       {
@@ -166,8 +202,11 @@
           "Ricardo Pietreczko",
           "Daniel Klose"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Ricardo Pietreczko",
         "walkover": false
       },
       {
@@ -176,8 +215,11 @@
           "Luke Humphries",
           "Owen Bates"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Luke Humphries",
         "walkover": false
       },
       {
@@ -186,8 +228,11 @@
           "Bradley Brooks",
           "Paul Krohne"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          2
+        ],
+        "winner": "Bradley Brooks",
         "walkover": false
       },
       {
@@ -196,8 +241,11 @@
           "William O’Connor",
           "Lihao Wen"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "William O’Connor",
         "walkover": false
       },
       {
@@ -206,8 +254,11 @@
           "Ritchie Edhouse",
           "Darius Labanauskas"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          1
+        ],
+        "winner": "Ritchie Edhouse",
         "walkover": false
       },
       {
@@ -216,8 +267,11 @@
           "Josh Rock",
           "Adam Gawlas"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          1,
+          3
+        ],
+        "winner": "Adam Gawlas",
         "walkover": false
       },
       {
@@ -226,8 +280,11 @@
           "James Hurrell",
           "Charlie Manby"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          2,
+          3
+        ],
+        "winner": "Charlie Manby",
         "walkover": false
       },
       {
@@ -236,8 +293,11 @@
           "Jermaine Wattimena",
           "Jesus Salate"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Jermaine Wattimena",
         "walkover": false
       },
       {
@@ -246,8 +306,11 @@
           "Ricky Evans",
           "Darryl Pilgrim"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Ricky Evans",
         "walkover": false
       },
       {
@@ -256,8 +319,11 @@
           "Jonny Clayton",
           "Joe Hunt"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          2,
+          3
+        ],
+        "winner": "Joe Hunt",
         "walkover": false
       },
       {
@@ -266,8 +332,11 @@
           "Cristo Reyes",
           "Archie Self"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          1,
+          3
+        ],
+        "winner": "Archie Self",
         "walkover": false
       },
       {
@@ -276,8 +345,11 @@
           "Andrew Gilding",
           "Lok Yin Lee"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Andrew Gilding",
         "walkover": false
       },
       {
@@ -286,8 +358,11 @@
           "Kim Huybrechts",
           "Haruki Muramatsu"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          0,
+          3
+        ],
+        "winner": "Haruki Muramatsu",
         "walkover": false
       },
       {
@@ -296,8 +371,11 @@
           "Martin Schindler",
           "Mario Vandenbogaerde"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          1
+        ],
+        "winner": "Martin Schindler",
         "walkover": false
       },
       {
@@ -306,8 +384,11 @@
           "Karel Sedlacek",
           "David Munyua"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Karel Sedlacek",
         "walkover": false
       },
       {
@@ -316,8 +397,11 @@
           "Krzysztof Ratajski",
           "Jim Long"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Krzysztof Ratajski",
         "walkover": false
       },
       {
@@ -326,8 +410,11 @@
           "Sebastian Bialecki",
           "Christian Perez"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          1,
+          3
+        ],
+        "winner": "Christian Perez",
         "walkover": false
       },
       {
@@ -336,8 +423,11 @@
           "Gian van Veen",
           "Fred Krueger"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Gian van Veen",
         "walkover": false
       },
       {
@@ -346,8 +436,11 @@
           "Peter Wright",
           "Henry Coates"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          1,
+          3
+        ],
+        "winner": "Henry Coates",
         "walkover": false
       },
       {
@@ -356,8 +449,11 @@
           "Daryl Gurney",
           "Andras Borbely"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Daryl Gurney",
         "walkover": false
       },
       {
@@ -366,8 +462,11 @@
           "Mensur Suljovic",
           "Stef Kosters"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Mensur Suljovic",
         "walkover": false
       },
       {
@@ -376,8 +475,11 @@
           "Danny Noppert",
           "Brayden Hall"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          2
+        ],
+        "winner": "Danny Noppert",
         "walkover": false
       },
       {
@@ -386,8 +488,11 @@
           "Justin Hood",
           "Daniel Larsson"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          1
+        ],
+        "winner": "Justin Hood",
         "walkover": false
       },
       {
@@ -396,8 +501,11 @@
           "Gary Anderson",
           "Jurjen van der Velde"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Gary Anderson",
         "walkover": false
       },
       {
@@ -406,8 +514,11 @@
           "Michael Smith",
           "Brody Klinge"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Michael Smith",
         "walkover": false
       },
       {
@@ -416,8 +527,11 @@
           "Ross Smith",
           "Rusty-Jake Rodriguez"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          1
+        ],
+        "winner": "Ross Smith",
         "walkover": false
       },
       {
@@ -426,8 +540,11 @@
           "Rob Owen",
           "David Cameron"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Rob Owen",
         "walkover": false
       },
       {
@@ -436,8 +553,11 @@
           "Niels Zonneveld",
           "Gary Mawson"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Niels Zonneveld",
         "walkover": false
       },
       {
@@ -446,8 +566,11 @@
           "Madars Razma",
           "Paolo Nebrida"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          1,
+          3
+        ],
+        "winner": "Paolo Nebrida",
         "walkover": false
       },
       {
@@ -456,8 +579,11 @@
           "Stephen Bunting",
           "Motomu Sakai"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Stephen Bunting",
         "walkover": false
       },
       {
@@ -466,8 +592,11 @@
           "Lukas Wenig",
           "Vicky Pruim"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Lukas Wenig",
         "walkover": false
       },
       {
@@ -476,8 +605,11 @@
           "Dirk van Duijvenbode",
           "Rudie van Staden"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          1
+        ],
+        "winner": "Dirk van Duijvenbode",
         "walkover": false
       },
       {
@@ -486,8 +618,11 @@
           "Raymond van Barneveld",
           "Gemma Hayter"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          1
+        ],
+        "winner": "Raymond van Barneveld",
         "walkover": false
       },
       {
@@ -496,8 +631,11 @@
           "Gerwyn Price",
           "Raymond Smith"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          2,
+          3
+        ],
+        "winner": "Raymond Smith",
         "walkover": false
       },
       {
@@ -506,8 +644,11 @@
           "Alan Soutar",
           "Alexander Merkx"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Alan Soutar",
         "walkover": false
       },
       {
@@ -516,8 +657,11 @@
           "Niko Springer",
           "Tom Bissell"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          2
+        ],
+        "winner": "Niko Springer",
         "walkover": false
       },
       {
@@ -526,8 +670,11 @@
           "Brendan Dolan",
           "Ryuta Arihara"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          2,
+          3
+        ],
+        "winner": "Ryuta Arihara",
         "walkover": false
       },
       {
@@ -536,8 +683,11 @@
           "Ryan Searle",
           "Tom Sykes"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          2
+        ],
+        "winner": "Ryan Searle",
         "walkover": false
       },
       {
@@ -546,8 +696,11 @@
           "Mickey Mansell",
           "Cam Crabtree"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          0,
+          3
+        ],
+        "winner": "Cam Crabtree",
         "walkover": false
       },
       {
@@ -556,8 +709,11 @@
           "Luke Woodhouse",
           "Ben Robb"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          1
+        ],
+        "winner": "Luke Woodhouse",
         "walkover": false
       },
       {
@@ -566,8 +722,11 @@
           "Richard Veenstra",
           "Man Lok Leung"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          0,
+          3
+        ],
+        "winner": "Man Lok Leung",
         "walkover": false
       },
       {
@@ -576,8 +735,11 @@
           "Michael van Gerwen",
           "Jose Marques"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Michael van Gerwen",
         "walkover": false
       },
       {
@@ -586,8 +748,11 @@
           "Keane Barry",
           "Fallon Sherrock"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          1
+        ],
+        "winner": "Keane Barry",
         "walkover": false
       },
       {
@@ -596,8 +761,11 @@
           "Ryan Joyce",
           "Leon Weber"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          2
+        ],
+        "winner": "Ryan Joyce",
         "walkover": false
       },
       {
@@ -606,8 +774,11 @@
           "Mike De Decker",
           "Nitin Kumar"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          2,
+          3
+        ],
+        "winner": "Nitin Kumar",
         "walkover": false
       },
       {
@@ -616,8 +787,11 @@
           "Wessel Nijman",
           "Jamai van den Herik"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          2
+        ],
+        "winner": "Wessel Nijman",
         "walkover": false
       },
       {
@@ -639,8 +813,11 @@
           "Damon Heta",
           "Anton Ostlund"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          2
+        ],
+        "winner": "Damon Heta",
         "walkover": false
       },
       {
@@ -648,6 +825,358 @@
         "players": [
           "Dave Chisnall",
           "Lisa Ashton"
+        ],
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Dave Chisnall",
+        "walkover": false
+      }
+    ],
+    [
+      {
+        "number": 1,
+        "players": [
+          "Luke Littler",
+          "Adam Sevada"
+        ],
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Luke Littler",
+        "walkover": false
+      },
+      {
+        "number": 2,
+        "players": [
+          "Joe Cullen",
+          "Scott Williams"
+        ],
+        "score": [
+          0,
+          3
+        ],
+        "winner": "Scott Williams",
+        "walkover": false
+      },
+      {
+        "number": 3,
+        "players": [
+          "Cor Dekker",
+          "Ian White"
+        ],
+        "score": [
+          3,
+          1
+        ],
+        "winner": "Cor Dekker",
+        "walkover": false
+      },
+      {
+        "number": 4,
+        "players": [
+          "Kevin Doets",
+          "Connor Scutt"
+        ],
+        "score": [
+          3,
+          1
+        ],
+        "winner": "Kevin Doets",
+        "walkover": false
+      },
+      {
+        "number": 5,
+        "players": [
+          "Beau Greaves",
+          "Gabriel Clemens"
+        ],
+        "score": [
+          3,
+          2
+        ],
+        "winner": "Beau Greaves",
+        "walkover": false
+      },
+      {
+        "number": 6,
+        "players": [
+          "Jack Drayton",
+          "Jeffrey de Graaf"
+        ],
+        "score": [
+          3,
+          2
+        ],
+        "winner": "Jack Drayton",
+        "walkover": false
+      },
+      {
+        "number": 7,
+        "players": [
+          "Nathan Aspinall",
+          "Callan Rydz"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 8,
+        "players": [
+          "Rob Cross",
+          "Ricardo Pietreczko"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 9,
+        "players": [
+          "Luke Humphries",
+          "Bradley Brooks"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 10,
+        "players": [
+          "William O’Connor",
+          "Ritchie Edhouse"
+        ],
+        "score": [
+          2,
+          3
+        ],
+        "winner": "Ritchie Edhouse",
+        "walkover": false
+      },
+      {
+        "number": 11,
+        "players": [
+          "Adam Gawlas",
+          "Charlie Manby"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 12,
+        "players": [
+          "Jermaine Wattimena",
+          "Ricky Evans"
+        ],
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Jermaine Wattimena",
+        "walkover": false
+      },
+      {
+        "number": 13,
+        "players": [
+          "Joe Hunt",
+          "Archie Self"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 14,
+        "players": [
+          "Andrew Gilding",
+          "Haruki Muramatsu"
+        ],
+        "score": [
+          3,
+          1
+        ],
+        "winner": "Andrew Gilding",
+        "walkover": false
+      },
+      {
+        "number": 15,
+        "players": [
+          "Martin Schindler",
+          "Karel Sedlacek"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 16,
+        "players": [
+          "Krzysztof Ratajski",
+          "Christian Perez"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 17,
+        "players": [
+          "Gian van Veen",
+          "Henry Coates"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 18,
+        "players": [
+          "Daryl Gurney",
+          "Mensur Suljovic"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 19,
+        "players": [
+          "Danny Noppert",
+          "Justin Hood"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 20,
+        "players": [
+          "Gary Anderson",
+          "Michael Smith"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 21,
+        "players": [
+          "Ross Smith",
+          "Rob Owen"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 22,
+        "players": [
+          "Niels Zonneveld",
+          "Paolo Nebrida"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 23,
+        "players": [
+          "Stephen Bunting",
+          "Lukas Wenig"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 24,
+        "players": [
+          "Dirk van Duijvenbode",
+          "Raymond van Barneveld"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 25,
+        "players": [
+          "Raymond Smith",
+          "Alan Soutar"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 26,
+        "players": [
+          "Niko Springer",
+          "Ryuta Arihara"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 27,
+        "players": [
+          "Ryan Searle",
+          "Cam Crabtree"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 28,
+        "players": [
+          "Luke Woodhouse",
+          "Man Lok Leung"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 29,
+        "players": [
+          "Michael van Gerwen",
+          "Keane Barry"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 30,
+        "players": [
+          "Ryan Joyce",
+          "Nitin Kumar"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 31,
+        "players": [
+          "Wessel Nijman",
+          "Max Hopp"
+        ],
+        "score": null,
+        "winner": null,
+        "walkover": false
+      },
+      {
+        "number": 32,
+        "players": [
+          "Damon Heta",
+          "Dave Chisnall"
         ],
         "score": null,
         "winner": null,
@@ -659,7 +1188,7 @@
         "number": 1,
         "players": [
           "Luke Littler",
-          null
+          "Scott Williams"
         ],
         "score": null,
         "winner": null,
@@ -668,8 +1197,8 @@
       {
         "number": 2,
         "players": [
-          "Joe Cullen",
-          null
+          "Cor Dekker",
+          "Kevin Doets"
         ],
         "score": null,
         "winner": null,
@@ -678,8 +1207,8 @@
       {
         "number": 3,
         "players": [
-          null,
-          null
+          "Beau Greaves",
+          "Jack Drayton"
         ],
         "score": null,
         "winner": null,
@@ -699,7 +1228,7 @@
         "number": 5,
         "players": [
           null,
-          null
+          "Ritchie Edhouse"
         ],
         "score": null,
         "winner": null,
@@ -709,7 +1238,7 @@
         "number": 6,
         "players": [
           null,
-          "Jeffrey de Graaf"
+          "Jermaine Wattimena"
         ],
         "score": null,
         "winner": null,
@@ -719,329 +1248,7 @@
         "number": 7,
         "players": [
           null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 8,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 9,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 10,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 11,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 12,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 13,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 14,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 15,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 16,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 17,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 18,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 19,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 20,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 21,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 22,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 23,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 24,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 25,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 26,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 27,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 28,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 29,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 30,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 31,
-        "players": [
-          null,
-          "Max Hopp"
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 32,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      }
-    ],
-    [
-      {
-        "number": 1,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 2,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 3,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 4,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 5,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 6,
-        "players": [
-          null,
-          null
-        ],
-        "score": null,
-        "winner": null,
-        "walkover": false
-      },
-      {
-        "number": 7,
-        "players": [
-          null,
-          null
+          "Andrew Gilding"
         ],
         "score": null,
         "winner": null,
@@ -1371,7 +1578,10 @@
             "Scott Williams",
             "Jeffrey de Zwaan"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1380,7 +1590,10 @@
             "Cameron Menzies",
             "Jack Drayton"
           ],
-          "score": null,
+          "score": [
+            0,
+            3
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1389,7 +1602,10 @@
             "Callan Rydz",
             "Kaya Baysal"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1398,7 +1614,10 @@
             "Wessel Nijman",
             "Jamai van den Herik"
           ],
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "round": 1,
           "walkover": false
         }
@@ -1418,7 +1637,10 @@
             "Maik Kuivenhoven",
             "Adam Sevada"
           ],
-          "score": null,
+          "score": [
+            2,
+            3
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1427,7 +1649,10 @@
             "Niels Zonneveld",
             "Gary Mawson"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1436,7 +1661,10 @@
             "James Wade",
             "Beau Greaves"
           ],
-          "score": null,
+          "score": [
+            0,
+            3
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1445,7 +1673,10 @@
             "Gabriel Clemens",
             "Mal Cuming"
           ],
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "round": 1,
           "walkover": false
         }
@@ -1465,7 +1696,10 @@
             "Ian White",
             "Kam Weng Cheng"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1474,7 +1708,10 @@
             "Connor Scutt",
             "Carl Wilson"
           ],
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1483,7 +1720,10 @@
             "Andrew Gilding",
             "Lok Yin Lee"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1492,7 +1732,10 @@
             "Chris Dobey",
             "Cor Dekker"
           ],
-          "score": null,
+          "score": [
+            2,
+            3
+          ],
           "round": 1,
           "walkover": false
         }
@@ -1512,7 +1755,10 @@
             "Madars Razma",
             "Paolo Nebrida"
           ],
-          "score": null,
+          "score": [
+            1,
+            3
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1521,7 +1767,10 @@
             "Lukas Wenig",
             "Vicky Pruim"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1530,7 +1779,10 @@
             "Gian van Veen",
             "Fred Krueger"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1539,7 +1791,10 @@
             "Gary Anderson",
             "Jurjen van der Velde"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         }
@@ -1559,7 +1814,10 @@
             "Kim Huybrechts",
             "Haruki Muramatsu"
           ],
-          "score": null,
+          "score": [
+            0,
+            3
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1568,7 +1826,10 @@
             "Rob Cross",
             "Derek Coulson"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1577,7 +1838,10 @@
             "Ross Smith",
             "Rusty-Jake Rodriguez"
           ],
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1586,7 +1850,10 @@
             "Michael Smith",
             "Brody Klinge"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         }
@@ -1606,7 +1873,10 @@
             "Justin Hood",
             "Daniel Larsson"
           ],
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1615,7 +1885,10 @@
             "Daryl Gurney",
             "Andras Borbely"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1624,7 +1897,10 @@
             "Alan Soutar",
             "Alexander Merkx"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1633,7 +1909,10 @@
             "Ryan Searle",
             "Tom Sykes"
           ],
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "round": 1,
           "walkover": false
         }
@@ -1653,7 +1932,10 @@
             "Cristo Reyes",
             "Archie Self"
           ],
-          "score": null,
+          "score": [
+            1,
+            3
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1662,7 +1944,10 @@
             "James Hurrell",
             "Charlie Manby"
           ],
-          "score": null,
+          "score": [
+            2,
+            3
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1671,7 +1956,10 @@
             "Jonny Clayton",
             "Joe Hunt"
           ],
-          "score": null,
+          "score": [
+            2,
+            3
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1680,7 +1968,10 @@
             "Damon Heta",
             "Anton Ostlund"
           ],
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "round": 1,
           "walkover": false
         }
@@ -1700,7 +1991,10 @@
             "Sebastian Bialecki",
             "Christian Perez"
           ],
-          "score": null,
+          "score": [
+            1,
+            3
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1709,7 +2003,10 @@
             "Rob Owen",
             "David Cameron"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1718,7 +2015,10 @@
             "Kevin Doets",
             "Dawid Herberg"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1727,7 +2027,10 @@
             "Josh Rock",
             "Adam Gawlas"
           ],
-          "score": null,
+          "score": [
+            1,
+            3
+          ],
           "round": 1,
           "walkover": false
         }
@@ -1747,7 +2050,10 @@
             "Karel Sedlacek",
             "David Munyua"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1756,7 +2062,10 @@
             "Raymond van Barneveld",
             "Gemma Hayter"
           ],
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1765,7 +2074,10 @@
             "Luke Humphries",
             "Owen Bates"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1774,7 +2086,10 @@
             "Niko Springer",
             "Tom Bissell"
           ],
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "round": 1,
           "walkover": false
         }
@@ -1794,7 +2109,10 @@
             "Mensur Suljovic",
             "Stef Kosters"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1803,7 +2121,10 @@
             "Ritchie Edhouse",
             "Darius Labanauskas"
           ],
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1812,7 +2133,10 @@
             "Dirk van Duijvenbode",
             "Rudie van Staden"
           ],
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1821,7 +2145,10 @@
             "Stephen Bunting",
             "Motomu Sakai"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         }
@@ -1841,7 +2168,10 @@
             "Bradley Brooks",
             "Paul Krohne"
           ],
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1850,7 +2180,10 @@
             "Jermaine Wattimena",
             "Jesus Salate"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1859,7 +2192,10 @@
             "Gerwyn Price",
             "Raymond Smith"
           ],
-          "score": null,
+          "score": [
+            2,
+            3
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1868,7 +2204,10 @@
             "Ricky Evans",
             "Darryl Pilgrim"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         }
@@ -1888,7 +2227,10 @@
             "Brendan Dolan",
             "Ryuta Arihara"
           ],
-          "score": null,
+          "score": [
+            2,
+            3
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1897,7 +2239,10 @@
             "Ryan Joyce",
             "Leon Weber"
           ],
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1906,7 +2251,10 @@
             "Peter Wright",
             "Henry Coates"
           ],
-          "score": null,
+          "score": [
+            1,
+            3
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1915,7 +2263,10 @@
             "Martin Schindler",
             "Mario Vandenbogaerde"
           ],
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "round": 1,
           "walkover": false
         }
@@ -1935,7 +2286,10 @@
             "Mickey Mansell",
             "Cam Crabtree"
           ],
-          "score": null,
+          "score": [
+            0,
+            3
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1944,7 +2298,10 @@
             "Keane Barry",
             "Fallon Sherrock"
           ],
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1953,7 +2310,10 @@
             "Michael van Gerwen",
             "Jose Marques"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1962,7 +2322,10 @@
             "William O’Connor",
             "Lihao Wen"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         }
@@ -1982,7 +2345,10 @@
             "Richard Veenstra",
             "Man Lok Leung"
           ],
-          "score": null,
+          "score": [
+            0,
+            3
+          ],
           "round": 1,
           "walkover": false
         },
@@ -1991,7 +2357,10 @@
             "Dave Chisnall",
             "Lisa Ashton"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -2000,7 +2369,10 @@
             "Krzysztof Ratajski",
             "Jim Long"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -2009,7 +2381,10 @@
             "Danny Noppert",
             "Brayden Hall"
           ],
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "round": 1,
           "walkover": false
         }
@@ -2029,7 +2404,10 @@
             "Mike De Decker",
             "Nitin Kumar"
           ],
-          "score": null,
+          "score": [
+            2,
+            3
+          ],
           "round": 1,
           "walkover": false
         },
@@ -2038,7 +2416,10 @@
             "Ricardo Pietreczko",
             "Daniel Klose"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "round": 1,
           "walkover": false
         },
@@ -2047,7 +2428,10 @@
             "Nathan Aspinall",
             "Jimmy van Schie"
           ],
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "round": 1,
           "walkover": false
         },
@@ -2056,7 +2440,10 @@
             "Luke Woodhouse",
             "Ben Robb"
           ],
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "round": 1,
           "walkover": false
         }
@@ -2070,7 +2457,64 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "number": 3,
+          "players": [
+            "Cor Dekker",
+            "Ian White"
+          ],
+          "score": [
+            3,
+            1
+          ],
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 14,
+          "players": [
+            "Andrew Gilding",
+            "Haruki Muramatsu"
+          ],
+          "score": [
+            3,
+            1
+          ],
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 6,
+          "players": [
+            "Jack Drayton",
+            "Jeffrey de Graaf"
+          ],
+          "score": [
+            3,
+            2
+          ],
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 2,
+          "players": [
+            "Joe Cullen",
+            "Scott Williams"
+          ],
+          "score": [
+            0,
+            3
+          ],
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        }
+      ]
     },
     {
       "starts": "2026-12-20T19:00:00+00:00",
@@ -2080,7 +2524,64 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "number": 4,
+          "players": [
+            "Kevin Doets",
+            "Connor Scutt"
+          ],
+          "score": [
+            3,
+            1
+          ],
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 5,
+          "players": [
+            "Beau Greaves",
+            "Gabriel Clemens"
+          ],
+          "score": [
+            3,
+            2
+          ],
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 1,
+          "players": [
+            "Luke Littler",
+            "Adam Sevada"
+          ],
+          "score": [
+            3,
+            0
+          ],
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 12,
+          "players": [
+            "Jermaine Wattimena",
+            "Ricky Evans"
+          ],
+          "score": [
+            3,
+            0
+          ],
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        }
+      ]
     },
     {
       "starts": "2026-12-21T12:30:00+00:00",
@@ -2090,7 +2591,55 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "number": 10,
+          "players": [
+            "William O’Connor",
+            "Ritchie Edhouse"
+          ],
+          "score": [
+            2,
+            3
+          ],
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 16,
+          "players": [
+            "Krzysztof Ratajski",
+            "Christian Perez"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 11,
+          "players": [
+            "Adam Gawlas",
+            "Charlie Manby"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 8,
+          "players": [
+            "Rob Cross",
+            "Ricardo Pietreczko"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        }
+      ]
     },
     {
       "starts": "2026-12-21T19:00:00+00:00",
@@ -2100,7 +2649,52 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "number": 15,
+          "players": [
+            "Martin Schindler",
+            "Karel Sedlacek"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 13,
+          "players": [
+            "Joe Hunt",
+            "Archie Self"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 9,
+          "players": [
+            "Luke Humphries",
+            "Bradley Brooks"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 7,
+          "players": [
+            "Nathan Aspinall",
+            "Callan Rydz"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        }
+      ]
     },
     {
       "starts": "2026-12-22T12:30:00+00:00",
@@ -2110,7 +2704,52 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "number": 18,
+          "players": [
+            "Daryl Gurney",
+            "Mensur Suljovic"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 22,
+          "players": [
+            "Niels Zonneveld",
+            "Paolo Nebrida"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 19,
+          "players": [
+            "Danny Noppert",
+            "Justin Hood"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 23,
+          "players": [
+            "Stephen Bunting",
+            "Lukas Wenig"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        }
+      ]
     },
     {
       "starts": "2026-12-22T19:00:00+00:00",
@@ -2120,7 +2759,52 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "number": 24,
+          "players": [
+            "Dirk van Duijvenbode",
+            "Raymond van Barneveld"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 20,
+          "players": [
+            "Gary Anderson",
+            "Michael Smith"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 17,
+          "players": [
+            "Gian van Veen",
+            "Henry Coates"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 21,
+          "players": [
+            "Ross Smith",
+            "Rob Owen"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        }
+      ]
     },
     {
       "starts": "2026-12-23T12:30:00+00:00",
@@ -2130,7 +2814,52 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "number": 26,
+          "players": [
+            "Niko Springer",
+            "Ryuta Arihara"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 30,
+          "players": [
+            "Ryan Joyce",
+            "Nitin Kumar"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 25,
+          "players": [
+            "Raymond Smith",
+            "Alan Soutar"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 28,
+          "players": [
+            "Luke Woodhouse",
+            "Man Lok Leung"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        }
+      ]
     },
     {
       "starts": "2026-12-23T19:00:00+00:00",
@@ -2140,7 +2869,52 @@
           4
         ]
       ],
-      "matches": []
+      "matches": [
+        {
+          "number": 31,
+          "players": [
+            "Wessel Nijman",
+            "Max Hopp"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 27,
+          "players": [
+            "Ryan Searle",
+            "Cam Crabtree"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 29,
+          "players": [
+            "Michael van Gerwen",
+            "Keane Barry"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        },
+        {
+          "number": 32,
+          "players": [
+            "Damon Heta",
+            "Dave Chisnall"
+          ],
+          "score": null,
+          "winner": null,
+          "walkover": false,
+          "round": 2
+        }
+      ]
     },
     {
       "starts": "2026-12-27T12:30:00+00:00",
@@ -2284,7 +3058,7 @@
     }
   },
   "status": {
-    "scores": "checked",
+    "scores": "incomplete",
     "pool": "snapshot"
   },
   "analytics": {

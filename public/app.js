@@ -252,6 +252,7 @@ async function refresh(interactive = false) {
     render();
     void syncOnline();
     let status = interactive ? "Dashboardgegevens opgehaald." : "";
+    if (data.status?.scores === "incomplete") status = "De uitslagen of het programma zijn nog onvolledig. Alleen bevestigde standen zijn verwerkt.";
     if (data.status?.scores === "last-known") status = "De uitslagenbron was niet bereikbaar of leverde onvolledige gegevens. Je ziet de laatst bevestigde gegevens.";
     if (data.status?.pool === "last-known") status += " De poulegegevens komen uit de laatst leesbare export.";
     message(status.trim());
@@ -290,6 +291,7 @@ document.addEventListener("click", event => {
 });
 window.addEventListener("hashchange", render);
 refreshButton.addEventListener("click", () => refresh(true));
+setInterval(() => { if (!document.hidden && !refreshButton.disabled && ["overzicht","programma","afvalschema"].includes(route)) void refresh(); },300000);
 if (cloudAvailable()) setInterval(() => { if (!document.hidden) void syncOnline(); },30000);
 render();
 refresh();

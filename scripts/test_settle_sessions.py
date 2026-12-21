@@ -18,6 +18,22 @@ def match(names, scores, stats=None, match_class="is-final", date="Sat 12 Dec"):
 
 
 class SessionSettlementTests(unittest.TestCase):
+    def test_named_players(self):
+        pick = {"detail":"Alle spelers checkout 100+", "selectedPlayers":["A","C"]}
+        matches = {1:{"a":{"high_checkout":100},"b":{"high_checkout":50}},
+                   2:{"c":{"high_checkout":120},"d":{"high_checkout":75}}}
+        self.assertTrue(settlement.session_outcome(pick,matches))
+        self.assertFalse(settlement.session_outcome(dict(pick,selectedPlayers=["A","B"]),matches))
+        self.assertIsNone(settlement.session_outcome(dict(pick,selectedPlayers=["A","E"]),matches))
+
+    def test_combined_checkouts(self):
+        pick = {"detail":"Checkouts 100+ per wedstrijd","line":2,"for":"A","against":"B"}
+        result = {"a":{"sets":3,"checkout_100_plus":2},"b":{"sets":1,"checkout_100_plus":0}}
+        self.assertTrue(settlement.match_outcome(pick,result))
+        self.assertFalse(settlement.match_outcome(dict(pick,line=3),result))
+        del result["b"]["checkout_100_plus"]
+        self.assertIsNone(settlement.match_outcome(pick,result))
+
     def test_session_minimum(self):
         pick = {"detail":"Checkouts 100+ per wedstrijd", "line":2}
         matches = {i: {"a":{"checkout_100_plus":1},"b":{"checkout_100_plus":1}} for i in range(4)}

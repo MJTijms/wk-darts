@@ -2,98 +2,20 @@
 
 import argparse
 from datetime import datetime, timedelta
-from html.parser import HTMLParser
 import json
 import math
 from pathlib import Path
 import re
-from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from cloud_ticket import EDITION, TicketError, key, process, state
-from dashboard import WINNING_SETS
+from dartscores import EVENT, pair, fetch, final_results, match_result
 
 
 AMSTERDAM = ZoneInfo("Europe/Amsterdam")
 START = datetime(2026, 12, 11, tzinfo=AMSTERDAM)
 END = datetime(2027, 1, 5, 6, tzinfo=AMSTERDAM)
-EVENT = "https://dartscores.co.uk/events/2027/pdc-world-darts-championship"
 PROGRAM = "https://mjtijms.github.io/wk-darts/data/dashboard.json"
-STATS = ("180s", "high_checkout", "checkout_100_plus")
-
-
-def pair(names):
-    return tuple(sorted(map(key, names)))
-
-
-def number(value):
-    return int(value) if re.fullmatch(r"[0-9]{1,3}", str(value)) else None
-
-
-def fetch(url):
-    with urlopen(Request(url, headers={"User-Agent": "WKDarts/1.0"}), timeout=20) as response:
-        raw = response.read(4_000_001)
-    if len(raw) > 4_000_000:
-        raise ValueError("De bronrespons is te groot.")
-    return raw.decode("utf-8")
-
-
-class EventResults(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.final = False
-        self.results = {}
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        classes = set(attrs.get("class", "").split())
-        if tag == "article" and "darts-match-card" in classes:
-            self.final = "is-final" in classes
-        if not (self.final and tag == "details" and attrs.get("data-match-share")):
-            return
-        item = json.loads(attrs["data-match-share"])
-        if item.get("event") != "PDC World Darts Championship" or " sets" not in item.get("format", ""):
-            return
-        home, away = item["home"], item["away"]
-        date = item["date"].split()
-        if len(date) != 3 or date[2] not in {"Dec", "Jan"} or number(date[1]) is None:
-            return
-        matchday = f"{'2026-12' if date[2] == 'Dec' else '2027-01'}-{int(date[1]):02}"
-        match_key = (matchday, pair((home["name"], away["name"])))
-        result = {key(player["name"]): {
-            "sets": number(player["score"]),
-            **{name: number(item.get("stats", {}).get(f"{side}_{name}")) for name in STATS},
-        } for side, player in (("home", home), ("away", away))}
-        if match_key in self.results and self.results[match_key] != result:
-            self.results[match_key] = None
-        else:
-            self.results[match_key] = result
-
-
-def final_results(html):
-    parser = EventResults()
-    parser.feed(html)
-    return parser.results
-
-
-def match_result(match, date, results):
-    if match.get("walkover"):
-        return {}
-    players = tuple(map(key, match["players"]))
-    target = WINNING_SETS[match["round"] - 1]
-    indexed = (date, tuple(sorted(players)))
-    result = results.get(indexed)
-    official = match.get("score")
-    if result is None:
-        if indexed in results or not official:
-            return None
-        result = {name: {"sets": score} for name, score in zip(players, official, strict=True)}
-    scores = [result[player]["sets"] for player in players]
-    if any(score is None for score in scores) or max(scores) != target or min(scores) >= target:
-        return None
-    if official is not None and list(official) != scores:
-        return None
-    return result
 
 
 def comparison(value, other):
@@ -119,6 +41,12 @@ def match_outcome(pick, result):
     won = player["sets"] > opponent["sets"]
     high, other_high = player.get("high_checkout"), opponent.get("high_checkout")
     most_180s = comparison(player.get("180s"), opponent.get("180s"))
+    if detail == "Checkouts 100+ per wedstrijd":
+        counts = [p.get("checkout_100_plus") for p in (player, opponent)]
+        minimum = pick.get("line")
+        if type(minimum) is int and minimum > 0 and all(type(n) is int and n >= 0 for n in counts):
+            return sum(counts) >= minimum
+        return None
     if detail == "Correct Score (Sets)":
         score = pick.get("setScore") or ""
         if None in (player.get("sets"), opponent.get("sets")) or not re.fullmatch(r"[0-7]-[0-7]", score):
@@ -193,6 +121,12 @@ def session_outcome(pick, matches):
         if all(matches.values()) and others and all(value is not None and value < chosen for value in others):
             return True
     if pick["detail"] == "Alle spelers checkout 100+" and all(matches.values()):
+        if "selectedPlayers" in pick:
+            by_name = {name: stats for match in matches.values() for name,stats in match.items()}
+            names = list(map(key, pick["selectedPlayers"]))
+            if not names or not all(n in by_name for n in names):
+                return None
+            only_players = [by_name[n] for n in names]
         return all_conditions(at_least(stats.get("high_checkout"), 100) for stats in only_players)
     return None
 

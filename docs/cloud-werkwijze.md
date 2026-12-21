@@ -76,3 +76,11 @@ De workflow **WK Darts afrekenen** controleert de bestaande tickets op de gebrui
 De workflow gebruikt het gepubliceerde speelschema en de definitieve wedstrijdstatistieken van DartScores. Hij herkent wedstrijdwinnaars, sethandicaps, een aantal bekende checkout- en 180-markten en de speler met de meeste 180’ers in een sessie als het bewijs daarvoor toereikend is. Ontbrekende marktparameters, onbesliste gelijke standen en markten die volledige informatie per set of leg vereisen blijven open. Werk deze zo nodig via een cloudtaak af zodra het bewijs er is.
 
 Het afrekenrapport van een run bevat alleen aantallen en, waar nodig, het BetID, selectienummer en een korte foutcategorie. De database bewaart eerdere definitieve resultaten. Een tweede run kan alleen nog openstaande selecties afrekenen.
+
+Dashboard en afrekening lezen dezelfde definitieve DartScores-kaarten. Sporting Life levert het programma en een extra controle. Gebruik voor invoer de DimPlayers-namen Michael Smith en Tom Sykes. Bij tegenstrijdige standen blijft de partij ter controle staan.
+
+## Speelpotten
+
+Elke storting opent een nieuwe pot in de editie. Registreer het totale bedrag in centen en participantCount (positief geheel). Geen individuele deelnemers. Controleer vóór registratie de bestaande stortingen. De server koppelt nieuwe tickets aan de laatste storting op of vóór de ticketdatum. Controleer depositId na opslag. Een afrekening behoudt de oorspronkelijke koppeling. Saldo per persoon is de som van de saldi per pot gedeeld door de respectieve groepsgroottes.
+
+Bij Alle spelers checkout 100+ met expliciet genoemde namen gebruik je scope session en selectedPlayers als lijst van de exacte DimPlayers-namen. Bij een gezamenlijk minimum in één partij gebruik je Checkouts 100+ per wedstrijd met scope match, beide spelers en line.

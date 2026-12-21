@@ -12,30 +12,42 @@ const colors = {
 };
 const tone = value => value > 0 ? "gain" : value < 0 ? "loss" : "even";
 
-export function onlineBalance(online) {
+export function onlineBalance(online, personal=false, pot="all") {
+  const deposits = online.deposits.filter(d=>pot==="all" || String(d.potNumber)===String(pot));
+  const links = new Map(deposits.map(d=>[d.id,d]));
   const flows = new Map();
-  function getDay(day) {
-    if (!flows.has(day)) flows.set(day,{funding:0,net:0});
-    return flows.get(day);
+  function day(date) {
+    if (!flows.has(date)) flows.set(date,{funding:0,net:0});
+    return flows.get(date);
   }
-  online.deposits.forEach(entry => { getDay(entry.date).funding += entry.amount; });
-  online.tickets.forEach(ticket => { getDay(ticket.date).net += (ticket.payout || 0) - ticket.stake; });
-  const earliest = online.deposits.map(entry => entry.date).sort()[0];
-  const opening = online.opening || 0;
-  const baseline = opening + (flows.get(earliest)?.funding || 0);
-  let actual = opening;
-  let funding = opening;
-  const days = [...flows].sort(([a],[b]) => a.localeCompare(b));
-  const points = days.map(([day,{funding:deposit,net}]) => {
-    funding += deposit;
-    actual += deposit + net;
-    return [day,actual - Math.max(0,funding - baseline),actual];
-  });
-  if (points.length) points.unshift(["start",baseline,baseline]);
-  return {points,baseline,adjusted:funding > baseline,source:"online"};
+  for (const d of deposits) day(d.date).funding += d.amount/(personal?d.participantCount:1);
+  for (const t of online.tickets) {
+    const d=links.get(t.depositId);
+    if (!d) continue;
+    day(t.date).net += ((t.payout||0)-t.stake)/(personal?d.participantCount:1);
+  }
+  let funding=0,actual=0;
+  const points=[];
+  for(const [date,flow] of [...flows].sort(([a],[b])=>a.localeCompare(b))) {
+    funding+=flow.funding;
+    actual+=flow.funding;
+    if(flow.funding) points.push([points.length?date:"start",actual,actual,funding]);
+    if(flow.net || !flow.funding) {
+      actual+=flow.net;
+      if(Math.abs(actual)<1e-8) actual=0;
+      points.push([date,actual,actual,funding]);
+    }
+  }
+  const series={points,baseline:funding,source:"online",personal,pot};
+  if(!personal && deposits.length && deposits.every(d=>d.participantCount>0)) {
+    series.personalSeries=onlineBalance(online,true,pot);
+    series.online=online;
+  }
+  return series;
 }
 
 function seriesFor(edition, balance) {
+  if (edition.endsWith("-pp")) return balance;
   if (!Array.isArray(balance)) return balance;
   const archive = edition === "2025/26";
   return {points:balance,baseline:archive && balance[0]?.[0] === 0 ? balance[0][1] : 0,
@@ -49,31 +61,32 @@ function label(point, axis = false) {
 }
 
 function context(series) {
+  if (series.personal) return series.pot==="all" ? "Per persoon die vanaf pot 1 meedoet" : "Per deelnemer aan deze pot";
   if (series.source === "archive") return "Op ticketvolgorde";
   if (series.source === "local") return "Nettoresultaat uit het lokale werkboek";
   return series.adjusted ? "Saldo gecorrigeerd voor latere stortingen" : "Beschikbaar saldo per dag";
 }
 
 function inlegLabel(series) {
-  return series.source === "local" ? "Nulpunt" : "Startinleg";
+  return series.source === "local" ? "Nulpunt" : "Inleg";
 }
 
 function amountSummary(series) {
   const [,plotted,actual = plotted] = series.points.at(-1);
-  const difference = plotted - series.baseline;
+  const difference = Math.round(plotted - series.baseline);
   return {difference,amount:signedEuro.format(difference / 100),actual};
 }
 
 export function balancePanels(balances,edition,{home = false} = {}) {
   const editions = edition === "all" ? Object.keys(balances || {}).sort() : [edition];
-  const available = editions.map(key => [key,seriesFor(key,balances?.[key])]).filter(([,series]) => series?.points.length);
+  const available = editions.flatMap(key => { const s=seriesFor(key,balances?.[key]); return s?.personalSeries ? [...(home?[]:[[key,s]]),[key+"-pp",s.personalSeries]] : [[key,s]]; }).filter(([,series]) => series?.points.length);
   return '<section class="card balance-card' + (home ? ' home-balance' : '') + '"><h2>Saldoverloop</h2>' +
     (available.length ? available.map(([key,series]) => {
       const {amount,difference,actual} = amountSummary(series);
-      const comparable = series.adjusted ? '<th scope="col">Saldo op de lijn</th>' : '';
-      return '<div class="balance-series"><div class="balance-head"><div><h3>' + safe(key) + '</h3><p class="fine">' + context(series) +
+      const comparable = series.source==="online" ? '<th scope="col">Inleg</th><th scope="col">Resultaat</th>' : '';
+      return '<div class="balance-series"><div class="balance-head"><div><h3>' + safe(key.replace(/-pp$/,'')) + (series.personal ? ' · Per persoon' : ' · Totaal') + '</h3><p class="fine">' + context(series) +
         '</p><p class="balance-current">' + (series.source === "local" ? "Resultaat " : "Saldo ") + '<strong>' + cash(actual) + '</strong></p></div>' +
-        '<div class="balance-kpi ' + tone(difference) + '"><span>Winst / verlies</span><strong>' + amount + '</strong></div></div>' +
+        '<div class="balance-kpi ' + tone(difference) + '"><span>Winst / verlies' + (series.personal ? ' p.p.' : '') + '</span><strong>' + amount + '</strong></div></div>' +
         '<canvas class="balance-plot" data-balance="' + safe(key) + '" aria-hidden="true"></canvas>' +
         '<div class="balance-foot"><div><div class="balance-legend"><span class="balance-guide">' + inlegLabel(series) + ' ' + cash(series.baseline) +
         '</span><span class="balance-key-gain">Boven de inleg</span><span class="balance-key-loss">Onder de inleg</span></div>' +
@@ -82,8 +95,8 @@ export function balancePanels(balances,edition,{home = false} = {}) {
         '<p class="fine" data-balance-export-status role="status" hidden></p>' +
         '<details class="balance-details"><summary>Bekijk saldowaarden</summary><table><thead><tr><th scope="col">' +
         (series.source === "archive" ? "Volgnr." : "Datum") + '</th><th scope="col">Saldo</th>' + comparable + '</tr></thead><tbody>' +
-        series.points.map(([point,shown,actual = shown]) => '<tr><th scope="row">' + safe(label(point)) + '</th><td>' + cash(actual) + '</td>' +
-          (series.adjusted ? '<td>' + cash(shown) + '</td>' : '') + '</tr>').join("") + '</tbody></table></details></div>';
+        series.points.map(([point,shown,actual = shown,funded]) => '<tr><th scope="row">' + safe(label(point)) + '</th><td>' + cash(actual) + '</td>' +
+          (series.source==="online" ? '<td>' + cash(funded) + '</td><td>' + cash(actual-funded) + '</td>' : '') + '</tr>').join("") + '</tbody></table></details></div>';
     }).join("") : '<p class="fine">Voor deze editie zijn nog geen saldogegevens beschikbaar.</p>') + '</section>';
 }
 
@@ -91,8 +104,9 @@ function chart(ctx,series,width,height) {
   const {points,baseline} = series;
   const amounts = points.map(([,value]) => value/100);
   const base = baseline/100;
-  const minimum = Math.min(base,...amounts);
-  const maximum = Math.max(base,...amounts);
+  const bases=points.map(p=>(p[3] ?? baseline)/100);
+  const minimum = Math.min(...bases,...amounts);
+  const maximum = Math.max(...bases,...amounts);
   const range = Math.max(maximum - minimum,10);
   const approximate = range / 4;
   const magnitude = 10 ** Math.floor(Math.log10(approximate));
@@ -115,21 +129,6 @@ function chart(ctx,series,width,height) {
     ctx.strokeStyle = color;
     ctx.stroke();
   }
-  function trace() {
-    ctx.moveTo(x(0),y(amounts[0]));
-    amounts.slice(1).forEach((value,i) => ctx.lineTo(x(i+1),y(value)));
-  }
-  function clipped(color,clipTop,clipBottom,draw) {
-    if (clipBottom <= clipTop) return;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(0,clipTop,width,clipBottom-clipTop);
-    ctx.clip();
-    ctx.beginPath();
-    draw(color);
-    ctx.restore();
-  }
-
   ctx.font = "12px Segoe UI, sans-serif";
   ctx.textBaseline = "middle";
   ctx.fillStyle = colors.muted;
@@ -140,32 +139,34 @@ function chart(ctx,series,width,height) {
     line(colors.grid,left,y(value),right,y(value));
   }
   ctx.fillText(axisEuro.format(base),left-8,baseY);
-  const areas = [["gain",0,baseY],["loss",baseY,height]];
-  for (const [area,from,to] of areas) {
-    clipped(colors[area+"Fill"],from,to,color => {
-      trace();
-      ctx.lineTo(x(points.length-1),baseY);
-      ctx.lineTo(x(0),baseY);
-      ctx.closePath();
-      ctx.fillStyle = color;
-      ctx.fill();
-    });
+  const segments=[];
+  for(let i=1;i<points.length;i++){
+    const x0=x(i-1),x1=x(i),a=amounts[i-1],b=amounts[i],lo=bases[i-1],hi=bases[i];
+    if(lo!==hi) {
+      segments.push([x0,x1,a,a,lo]);
+      segments.push([x1,x1,a,b,hi]);
+    } else if((a-lo)*(b-lo)<0){
+      const cross=x0+(x1-x0)*(lo-a)/(b-a);
+      segments.push([x0,cross,a,lo,lo],[cross,x1,lo,b,lo]);
+    } else segments.push([x0,x1,a,b,lo]);
   }
-
+  for(const [x0,x1,a,b,ref] of segments){
+    ctx.beginPath();ctx.moveTo(x0,y(ref));ctx.lineTo(x0,y(a));ctx.lineTo(x1,y(b));ctx.lineTo(x1,y(ref));ctx.closePath();
+    ctx.fillStyle=colors[(a+b>=2*ref?"gain":"loss")+"Fill"];ctx.fill();
+  }
+  for(let i=1;i<bases.length;i++) if(bases[i]!==bases[i-1]){
+    ctx.setLineDash([2,4]);line(colors.muted,x(i),top,x(i),bottom);ctx.setLineDash([]);
+  }
+  ctx.lineWidth=2.8;
+  for(const [x0,x1,a,b,ref] of segments) line(colors[tone((x0===x1?b:(a+b)/2)-ref)],x0,y(a),x1,y(b));
+  ctx.lineWidth=1.5;
   ctx.setLineDash([5,4]);
-  line(colors.baseline,left,baseY,right,baseY);
-  ctx.setLineDash([]);
-  ctx.lineWidth = 2.8;
-  ctx.lineJoin = "round";
-  ctx.lineCap = "round";
-  for (const [area,from,to] of areas) {
-    clipped(colors[area],from,to,color => {
-      trace();
-      ctx.strokeStyle = color;
-      ctx.stroke();
-    });
+  if(points.length===1) line(colors.baseline,left,baseY,right,baseY);
+  for(let i=1;i<points.length;i++){
+    line(colors.baseline,x(i-1),y(bases[i-1]),x(i),y(bases[i-1]));
+    if(bases[i]!==bases[i-1]) line(colors.baseline,x(i),y(bases[i-1]),x(i),y(bases[i]));
   }
-
+  ctx.setLineDash([]);
   ctx.fillStyle = colors[tone(amounts.at(-1)-base)];
   ctx.beginPath();
   ctx.arc(x(points.length-1),y(amounts.at(-1)),4,0,Math.PI*2);
@@ -192,7 +193,7 @@ function exportCard(series,edition) {
   ctx.fillText("DBDI WK DARTS  " + edition,30,39);
   ctx.fillStyle = colors.ink;
   ctx.font = "42px Georgia, serif";
-  ctx.fillText("Saldoverloop",28,88);
+  ctx.fillText(series.personal ? "Saldo per persoon" : "Saldoverloop",28,88);
   ctx.fillStyle = colors.muted;
   ctx.font = "16px Segoe UI, sans-serif";
   const {difference,amount,actual} = amountSummary(series);
@@ -235,6 +236,8 @@ export function unmountBalanceCharts() {
 
 export function mountBalanceCharts(root,balances) {
   unmountBalanceCharts();
+  balances={...balances};
+  for(const [id,s] of Object.entries(balances)) if(s?.personalSeries) balances[id+"-pp"]=s.personalSeries;
   const canvases = [...root.querySelectorAll("canvas[data-balance]")];
   function draw(canvas) {
     const {clientWidth:width,clientHeight:height} = canvas;
@@ -255,7 +258,7 @@ export function mountBalanceCharts(root,balances) {
     const edition = button.dataset.balanceDownload;
     button.addEventListener("click",() => {
       const notice = button.closest(".balance-series").querySelector("[data-balance-export-status]");
-      exportCard(seriesFor(edition,balances[edition]),edition).toBlob(blob => {
+      exportCard(seriesFor(edition,balances[edition]),edition.replace(/-pp$/, " p.p.")).toBlob(blob => {
         if (!blob) {
           notice.textContent = "Downloaden is niet gelukt. Probeer het opnieuw.";
           notice.hidden = false;
