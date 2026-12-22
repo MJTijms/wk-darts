@@ -1059,8 +1059,11 @@
           "Daryl Gurney",
           "Mensur Suljovic"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          2
+        ],
+        "winner": "Daryl Gurney",
         "walkover": false
       },
       {
@@ -1099,8 +1102,11 @@
           "Niels Zonneveld",
           "Paolo Nebrida"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          2
+        ],
+        "winner": "Niels Zonneveld",
         "walkover": false
       },
       {
@@ -1289,7 +1295,7 @@
         "number": 9,
         "players": [
           null,
-          null
+          "Daryl Gurney"
         ],
         "score": null,
         "winner": null,
@@ -1309,7 +1315,7 @@
         "number": 11,
         "players": [
           null,
-          null
+          "Niels Zonneveld"
         ],
         "score": null,
         "winner": null,
@@ -2753,7 +2759,10 @@
             "Daryl Gurney",
             "Mensur Suljovic"
           ],
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "winner": null,
           "walkover": false,
           "round": 2
@@ -2764,7 +2773,10 @@
             "Niels Zonneveld",
             "Paolo Nebrida"
           ],
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "winner": null,
           "walkover": false,
           "round": 2
