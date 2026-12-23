@@ -1153,8 +1153,11 @@
           "Raymond Smith",
           "Alan Soutar"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          2,
+          3
+        ],
+        "winner": "Alan Soutar",
         "walkover": false
       },
       {
@@ -1163,8 +1166,11 @@
           "Niko Springer",
           "Ryuta Arihara"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          1
+        ],
+        "winner": "Niko Springer",
         "walkover": false
       },
       {
@@ -1203,8 +1209,11 @@
           "Ryan Joyce",
           "Nitin Kumar"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Ryan Joyce",
         "walkover": false
       },
       {
@@ -1352,8 +1361,8 @@
       {
         "number": 13,
         "players": [
-          null,
-          null
+          "Alan Soutar",
+          "Niko Springer"
         ],
         "score": null,
         "winner": null,
@@ -1373,7 +1382,7 @@
         "number": 15,
         "players": [
           null,
-          null
+          "Ryan Joyce"
         ],
         "score": null,
         "winner": null,
@@ -2911,7 +2920,10 @@
             "Niko Springer",
             "Ryuta Arihara"
           ],
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "winner": null,
           "walkover": false,
           "round": 2
@@ -2922,7 +2934,10 @@
             "Ryan Joyce",
             "Nitin Kumar"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "winner": null,
           "walkover": false,
           "round": 2
@@ -2933,7 +2948,10 @@
             "Raymond Smith",
             "Alan Soutar"
           ],
-          "score": null,
+          "score": [
+            2,
+            3
+          ],
           "winner": null,
           "walkover": false,
           "round": 2
