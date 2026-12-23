@@ -1049,8 +1049,11 @@
           "Gian van Veen",
           "Henry Coates"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          0
+        ],
+        "winner": "Gian van Veen",
         "walkover": false
       },
       {
@@ -1098,8 +1101,11 @@
           "Ross Smith",
           "Rob Owen"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          1
+        ],
+        "winner": "Ross Smith",
         "walkover": false
       },
       {
@@ -1306,7 +1312,7 @@
       {
         "number": 9,
         "players": [
-          null,
+          "Gian van Veen",
           "Daryl Gurney"
         ],
         "score": null,
@@ -1326,7 +1332,7 @@
       {
         "number": 11,
         "players": [
-          null,
+          "Ross Smith",
           "Niels Zonneveld"
         ],
         "score": null,
@@ -2866,7 +2872,10 @@
             "Gian van Veen",
             "Henry Coates"
           ],
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "winner": null,
           "walkover": false,
           "round": 2
@@ -2877,7 +2886,10 @@
             "Ross Smith",
             "Rob Owen"
           ],
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "winner": null,
           "walkover": false,
           "round": 2
