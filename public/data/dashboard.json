@@ -1179,8 +1179,11 @@
           "Ryan Searle",
           "Cam Crabtree"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          1,
+          3
+        ],
+        "winner": "Cam Crabtree",
         "walkover": false
       },
       {
@@ -1189,8 +1192,11 @@
           "Luke Woodhouse",
           "Man Lok Leung"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          2,
+          3
+        ],
+        "winner": "Man Lok Leung",
         "walkover": false
       },
       {
@@ -1222,8 +1228,11 @@
           "Wessel Nijman",
           "Max Hopp"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          0,
+          3
+        ],
+        "winner": "Max Hopp",
         "walkover": false
       },
       {
@@ -1371,8 +1380,8 @@
       {
         "number": 14,
         "players": [
-          null,
-          null
+          "Cam Crabtree",
+          "Man Lok Leung"
         ],
         "score": null,
         "winner": null,
@@ -1391,7 +1400,7 @@
       {
         "number": 16,
         "players": [
-          null,
+          "Max Hopp",
           null
         ],
         "score": null,
@@ -2962,7 +2971,10 @@
             "Luke Woodhouse",
             "Man Lok Leung"
           ],
-          "score": null,
+          "score": [
+            2,
+            3
+          ],
           "winner": null,
           "walkover": false,
           "round": 2
@@ -2984,7 +2996,10 @@
             "Wessel Nijman",
             "Max Hopp"
           ],
-          "score": null,
+          "score": [
+            0,
+            3
+          ],
           "winner": null,
           "walkover": false,
           "round": 2
@@ -2995,7 +3010,10 @@
             "Ryan Searle",
             "Cam Crabtree"
           ],
-          "score": null,
+          "score": [
+            1,
+            3
+          ],
           "winner": null,
           "walkover": false,
           "round": 2
