@@ -1205,8 +1205,11 @@
           "Michael van Gerwen",
           "Keane Barry"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          3,
+          1
+        ],
+        "winner": "Michael van Gerwen",
         "walkover": false
       },
       {
@@ -1241,8 +1244,11 @@
           "Damon Heta",
           "Dave Chisnall"
         ],
-        "score": null,
-        "winner": null,
+        "score": [
+          1,
+          3
+        ],
+        "winner": "Dave Chisnall",
         "walkover": false
       }
     ],
@@ -1390,7 +1396,7 @@
       {
         "number": 15,
         "players": [
-          null,
+          "Michael van Gerwen",
           "Ryan Joyce"
         ],
         "score": null,
@@ -1401,7 +1407,7 @@
         "number": 16,
         "players": [
           "Max Hopp",
-          null
+          "Dave Chisnall"
         ],
         "score": null,
         "winner": null,
@@ -3024,7 +3030,10 @@
             "Michael van Gerwen",
             "Keane Barry"
           ],
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "winner": null,
           "walkover": false,
           "round": 2
@@ -3035,7 +3044,10 @@
             "Damon Heta",
             "Dave Chisnall"
           ],
-          "score": null,
+          "score": [
+            1,
+            3
+          ],
           "winner": null,
           "walkover": false,
           "round": 2
