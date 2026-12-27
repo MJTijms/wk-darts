@@ -132,6 +132,7 @@ function classify(selection,market,catalog) {
     [/correct score.*sets/, matchScore],
     [/totaal aantal sets|aantal sets.*over|total sets/, /^over\b|meer dan/.test(text) ? "Totaal aantal sets over" : ""],
     [/180.*(?:over\/under|aantal|total)|(?:aantal|total).*180/, /^under\b|minder dan/.test(text) ? "Aantal 180's - Under" : /^over\b|meer dan/.test(text) ? "Aantal 180's - Over" : ""],
+    [/180.*draw no bet/, "Meeste 180's - Draw No Bet"],
     [/180.*match bet|meeste 180/, "180's Match Bet"],
     [/\b120\b.*(?:of hoger|\+)|uitgooi.*\b120\b/, both ? "Beide spelers min. 1 uitgooi van 120 of hoger" : ""],
     [/100|100\+/, both && /meer dan 1|min(?:imaal|\.)?\s*2/.test(text) ? "Beide spelers min. 2 uitgooien van 100 of hoger" :

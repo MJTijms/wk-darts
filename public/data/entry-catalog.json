@@ -565,6 +565,13 @@
       "scopes": [
         "match"
       ]
+    },
+    {
+      "type": "Match Specials",
+      "detail": "Meeste 180's - Draw No Bet",
+      "scopes": [
+        "match"
+      ]
     }
   ]
 }
