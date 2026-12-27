@@ -420,6 +420,13 @@
     },
     {
       "type": "Match Specials",
+      "detail": "2 of meer bullseye uitgooien in de wedstrijd",
+      "scopes": [
+        "match"
+      ]
+    },
+    {
+      "type": "Match Specials",
       "detail": "180 in elke set van elke wedstrijd",
       "scopes": [
         "session"

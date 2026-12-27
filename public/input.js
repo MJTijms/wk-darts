@@ -121,6 +121,7 @@ function classify(selection,market,catalog) {
     [/(alle spelers|each player).*checkout|alle spelers.*uitgooi/, "Alle spelers checkout 100+"],
     [/\d+.*checkout.*100.*(?:per|elke|iedere) wedstr/, checkoutMarket],
     [/(hele avond|hele sessie).*180|180.*(hele avond|hele sessie)|meeste 180.*(?:van|in) de sessie/, session180Market],
+    [/\b2 of meer bullseye uitgooien in de wedstrijd\b(?!\s*:\s*nee)/, "2 of meer bullseye uitgooien in de wedstrijd"],
     [/9[- ]?dart/, "9-dart finish in partij"],
     [/\b170\b.*(?:uitgooi|checkout|finish)/, "170 uitgooi in de partij"],
     [/hoogste uitgooi.*meeste 180/, /wint|winst/.test(text) ? "Winst, hoogste uitgooi en meeste 180ers" : "Hoogste uitgooi en meeste 180ers"],
