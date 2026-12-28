@@ -69,7 +69,7 @@ def pick_identity(pick):
 
 def verify(current, ticket_id, source, check_results=False):
     ticket = next((entry for entry in current["tickets"] if entry.get("id") == ticket_id), None)
-    if ticket is None or any(ticket.get(field) != source.get(field) for field in ("date", "stake", "gross")):
+    if ticket is None or any(ticket.get(field) != source.get(field) for field in ("date", "stake", "gross", "freeBet")):
         raise TicketError("Het teruggelezen ticket wijkt af in datum of bedragen.")
     picks = {pick_identity(pick): pick for pick in ticket["picks"]}
     if len(picks) != len(source["picks"]):

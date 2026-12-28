@@ -84,3 +84,7 @@ Dashboard en afrekening lezen dezelfde definitieve DartScores-kaarten. Sporting 
 Elke storting opent een nieuwe pot in de editie. Registreer het totale bedrag in centen en participantCount (positief geheel). Geen individuele deelnemers. Controleer vóór registratie de bestaande stortingen. De server koppelt nieuwe tickets aan de laatste storting op of vóór de ticketdatum. Controleer depositId na opslag. Een afrekening behoudt de oorspronkelijke koppeling. Saldo per persoon is de som van de saldi per pot gedeeld door de respectieve groepsgroottes.
 
 Bij Alle spelers checkout 100+ met expliciet genoemde namen gebruik je scope session en selectedPlayers als lijst van de exacte DimPlayers-namen. Bij een gezamenlijk minimum in één partij gebruik je Checkouts 100+ per wedstrijd met scope match, beide spelers en line.
+
+## Free bet
+
+Bij een volledig met bonus betaalde inzet is `stake` nul. Zet de bonuswaarde in eurocenten in `freeBet` en de getoonde mogelijke uitbetaling in `gross`. Behoud deze velden bij afrekening.

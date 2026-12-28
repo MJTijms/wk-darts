@@ -174,7 +174,7 @@ def prepare(ticket, sessions, fixtures, review, pending=None):
             picks[-1]["result"] = "won" if value else "lost"
     if picks == ticket["picks"]:
         return None
-    return {**{field: ticket[field] for field in ("date", "stake", "gross")}, "picks": picks}
+    return {**{field: ticket[field] for field in ("date", "stake", "gross", "freeBet") if field in ticket}, "picks": picks}
 
 
 def run(now, mode):
